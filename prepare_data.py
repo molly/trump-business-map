@@ -11,8 +11,8 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DB_PATH = ROOT / "trump_crypto.db"
-SVG_PATH = ROOT / "base.svg"
+DB_PATH = ROOT / "data" / "trump_crypto.db"
+SVG_PATH = ROOT / "data" / "base.svg"
 PUBLIC_DIR = ROOT / "public"
 
 PUBLIC_DIR.mkdir(exist_ok=True)
