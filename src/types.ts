@@ -24,6 +24,17 @@ export interface Edge {
   date_start: string | null
   date_end: string | null
   date_note: string | null
+  label_x: number | null
+  label_y: number | null
+}
+
+export interface EdgeLabel {
+  id: string
+  source: string
+  target: string
+  label: string | null
+  label_x: number | null
+  label_y: number | null
 }
 
 export interface Citation {
@@ -55,4 +66,10 @@ export interface PortraitNode {
   id: string
   label: string
   image_path: string
+}
+
+export interface LabelNode {
+  id: string
+  label: string
+  type: 'person' | 'business' | 'intermediary' | 'group'
 }

@@ -389,11 +389,26 @@
       "date_founded": null,
       "date_dissolved": null,
       "notes": null
+    },
+    {
+      "id": "celebration-cards-llc",
+      "label": "Celebration Cards LLC",
+      "type": "intermediary",
+      "parent": null,
+      "description": null,
+      "url": null,
+      "image_path": null,
+      "image_credit": null,
+      "image_credit_url": null,
+      "image_license": null,
+      "date_founded": null,
+      "date_dissolved": null,
+      "notes": null
     }
   ],
   "edges": [
     {
-      "id": 1,
+      "id": "donald-trump-donald-trump-jr",
       "source": "donald-trump",
       "target": "donald-trump-jr",
       "label": "father",
@@ -402,10 +417,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 2,
+      "id": "donald-trump-eric-trump",
       "source": "donald-trump",
       "target": "eric-trump",
       "label": "father",
@@ -414,10 +431,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 3,
+      "id": "donald-trump-barron-trump",
       "source": "donald-trump",
       "target": "barron-trump",
       "label": "father",
@@ -426,10 +445,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 4,
+      "id": "donald-trump-melania-trump",
       "source": "donald-trump",
       "target": "melania-trump",
       "label": "spouse",
@@ -438,10 +459,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 5,
+      "id": "melania-trump-barron-trump",
       "source": "melania-trump",
       "target": "barron-trump",
       "label": "mother",
@@ -450,10 +473,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 6,
+      "id": "steve-witkoff-zach-witkoff",
       "source": "steve-witkoff",
       "target": "zach-witkoff",
       "label": "father",
@@ -462,10 +487,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 7,
+      "id": "steve-witkoff-alex-witkoff",
       "source": "steve-witkoff",
       "target": "alex-witkoff",
       "label": "father",
@@ -474,10 +501,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 8,
+      "id": "weike-sun-justin-sun",
       "source": "weike-sun",
       "target": "justin-sun",
       "label": "father",
@@ -486,10 +515,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 9,
+      "id": "donald-trump-jr-djt-revocable-trust",
       "source": "donald-trump-jr",
       "target": "djt-revocable-trust",
       "label": "controls",
@@ -498,10 +529,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 10,
+      "id": "djt-revocable-trust-djt-holdings-managing-member-llc",
       "source": "djt-revocable-trust",
       "target": "djt-holdings-managing-member-llc",
       "label": "owns",
@@ -510,10 +543,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 11,
+      "id": "djt-revocable-trust-djt-holdings-llc",
       "source": "djt-revocable-trust",
       "target": "djt-holdings-llc",
       "label": "99% owns",
@@ -522,10 +557,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 12,
+      "id": "djt-holdings-managing-member-llc-djt-holdings-llc",
       "source": "djt-holdings-managing-member-llc",
       "target": "djt-holdings-llc",
       "label": "1% owns",
@@ -534,10 +571,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 13,
+      "id": "djt-holdings-managing-member-llc-dttm-operations-managing-member-corp",
       "source": "djt-holdings-managing-member-llc",
       "target": "dttm-operations-managing-member-corp",
       "label": "owns",
@@ -546,10 +585,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 14,
+      "id": "djt-holdings-llc-dttm-operations-llc",
       "source": "djt-holdings-llc",
       "target": "dttm-operations-llc",
       "label": "99% owns",
@@ -558,10 +599,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 15,
+      "id": "dttm-operations-managing-member-corp-dttm-operations-llc",
       "source": "dttm-operations-managing-member-corp",
       "target": "dttm-operations-llc",
       "label": "1% owns",
@@ -570,10 +613,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 16,
+      "id": "djt-revocable-trust-trump-organization",
       "source": "djt-revocable-trust",
       "target": "trump-organization",
       "label": "owns",
@@ -582,10 +627,12 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     },
     {
-      "id": 17,
+      "id": "djt-revocable-trust-donald-trump",
       "source": "djt-revocable-trust",
       "target": "donald-trump",
       "label": "beneficiary",
@@ -594,18 +641,20 @@
       "date_start": null,
       "date_end": null,
       "date_note": null,
-      "notes": null
+      "notes": null,
+      "label_x": null,
+      "label_y": null
     }
   ],
   "citations": [
     {
       "id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
       "url": "https://www.whitehouse.gov/wp-content/uploads/2025/06/President-Donald-J.-Trump.pdf",
-      "title": "Donald Trump's Executive Branch Personnel Public Financial Disclosure Report, certified on June 13, 2025",
+      "title": "Donald Trump's Executive Branch Personnel Public Financial Disclosure Report",
       "author": null,
       "work": null,
-      "publisher": null,
-      "date_published": null,
+      "publisher": "White House",
+      "date_published": "",
       "quote": null,
       "notes": null
     }
@@ -614,14 +663,37 @@
     {
       "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
       "entity_type": "edge",
-      "entity_id": "e11",
-      "context": null
+      "entity_id": "djt-revocable-trust-djt-holdings-llc"
     },
     {
       "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
       "entity_type": "edge",
-      "entity_id": "e12",
-      "context": null
+      "entity_id": "djt-holdings-managing-member-llc-djt-holdings-llc"
+    },
+    {
+      "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
+      "entity_type": "edge",
+      "entity_id": "djt-holdings-llc-dttm-operations-llc"
+    },
+    {
+      "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
+      "entity_type": "edge",
+      "entity_id": "djt-revocable-trust-trump-organization"
+    },
+    {
+      "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
+      "entity_type": "edge",
+      "entity_id": "djt-revocable-trust-djt-holdings-managing-member-llc"
+    },
+    {
+      "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
+      "entity_type": "edge",
+      "entity_id": "djt-holdings-managing-member-llc-dttm-operations-managing-member-corp"
+    },
+    {
+      "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
+      "entity_type": "edge",
+      "entity_id": "dttm-operations-managing-member-corp-dttm-operations-llc"
     }
   ]
 }

@@ -6,6 +6,7 @@ Usage: python prepare_data.py
 """
 
 import json
+import re
 import shutil
 import sqlite3
 from pathlib import Path
@@ -39,5 +40,19 @@ out.write_text(json.dumps(data, indent=2))
 print(f"✓ {out}  ({len(data['nodes'])} nodes, {len(data['edges'])} edges, "
       f"{len(data['citations'])} citations)")
 
-shutil.copy(SVG_PATH, PUBLIC_DIR / "diagram.svg")
+def copy_labels_to_ids(svg_text):
+    def replace_path(m):
+        element = m.group(0)
+        label_match = re.search(r'inkscape:label="([^"]*)"', element)
+        if not label_match:
+            return element
+        label = label_match.group(1)
+        if re.search(r'\bid="[^"]*"', element):
+            return re.sub(r'\bid="[^"]*"', f'id="{label}"', element)
+        return element.replace('<path', f'<path id="{label}"', 1)
+    return re.sub(r'<path\b[^/]*/>', replace_path, svg_text, flags=re.DOTALL)
+
+svg_text = SVG_PATH.read_text()
+svg_out = copy_labels_to_ids(svg_text)
+(PUBLIC_DIR / "diagram.svg").write_text(svg_out)
 print(f"✓ {PUBLIC_DIR / 'diagram.svg'}")

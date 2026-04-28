@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'preact/hooks'
-import type { DiagramData, PortraitNode } from './types'
+import type { DiagramData, EdgeLabel, LabelNode, PortraitNode } from './types'
 import { DiagramCanvas } from './components/DiagramCanvas'
 import { SidePanel } from './components/SidePanel'
 import { SearchBar } from './components/SearchBar'
@@ -35,6 +35,19 @@ export function App() {
     .filter((n): n is typeof n & { image_path: string } => Boolean(n.image_path))
     .map(n => ({ id: n.id, label: n.label, image_path: n.image_path! }))
 
+  const labelNodes: LabelNode[] = (data?.nodes ?? [])
+    .filter(n => n.label != null)
+    .map(n => ({ id: n.id, label: n.label, type: n.type }))
+
+  const edgeLabels: EdgeLabel[] = (data?.edges ?? []).map(e => ({
+    id: e.id,
+    source: e.source,
+    target: e.target,
+    label: e.label,
+    label_x: e.label_x,
+    label_y: e.label_y,
+  }))
+
   const handleNodeSelect = useCallback((id: string | null) => {
     setSelectedNodeId(id)
   }, [])
@@ -67,6 +80,8 @@ export function App() {
           selectedNodeId={selectedNodeId}
           searchMatches={searchMatches}
           portraitNodes={portraitNodes}
+          labelNodes={labelNodes}
+          edgeLabels={edgeLabels}
           nodeIds={nodeIds}
           onNodeClick={handleNodeSelect}
           onRegisterPanTo={registerPanTo}

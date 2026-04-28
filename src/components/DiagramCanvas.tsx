@@ -1,15 +1,169 @@
-import { useEffect, useRef, memo } from 'preact/compat'
-import svgPanZoom from 'svg-pan-zoom'
-import type { PortraitNode } from '../types'
+import { memo, useEffect, useRef } from "preact/compat";
+import svgPanZoom from "svg-pan-zoom";
+import type { EdgeLabel, LabelNode, PortraitNode } from "../types";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const FONT_SIZE_PORTRAIT = 12;
+const FONT_SIZE_GROUP = 16;
+const FONT_SIZE_ENTITY = 20;
+
+function getElementTranslate(el: Element): [number, number] {
+  const t = el.getAttribute("transform");
+  if (!t) return [0, 0];
+  const m = t.match(/translate\s*\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+  return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+}
+
+function splitLabel(label: string, maxChars: number): string[] {
+  if (label.length <= maxChars) return [label];
+  const words = label.split(" ");
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (cur && next.length > maxChars) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
+  const g = document.createElementNS(SVG_NS, "g");
+  g.setAttribute("id", "label-layer");
+
+  for (const node of nodes) {
+    const pathEl = svgEl.querySelector(`[id="${CSS.escape(node.id)}"]`) as SVGGraphicsElement | null;
+    if (!pathEl) continue;
+
+    const bbox = pathEl.getBBox();
+    const [tx, ty] = getElementTranslate(pathEl);
+    const rx = bbox.x + tx;
+    const ry = bbox.y + ty;
+    const rw = bbox.width;
+    const rh = bbox.height;
+    const cx = rx + rw / 2;
+
+    const text = document.createElementNS(SVG_NS, "text") as SVGTextElement;
+    text.setAttribute("class", `node-label label-${node.type}`);
+    text.setAttribute("data-label-for", node.id);
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("font-family", "system-ui, 'Segoe UI', Roboto, sans-serif");
+    text.setAttribute("font-weight", "500");
+    text.setAttribute("fill", "#1a1a1a");
+    text.setAttribute("pointer-events", "none");
+
+    if (node.type === "person") {
+      text.setAttribute("font-size", String(FONT_SIZE_PORTRAIT));
+      text.setAttribute("x", String(cx));
+      text.setAttribute("y", String(ry - FONT_SIZE_PORTRAIT * 0.25));
+      text.textContent = node.label;
+    } else if (node.type === "group") {
+      text.setAttribute("font-size", String(FONT_SIZE_GROUP));
+      text.setAttribute("font-weight", "bold");
+      text.setAttribute("x", String(cx));
+      text.setAttribute("y", String(ry + rh * 0.07 + FONT_SIZE_GROUP));
+      text.textContent = node.label;
+    } else {
+      // business / intermediary: centered, multi-line if needed
+      const lineHeight = FONT_SIZE_ENTITY * 1.3;
+      const maxChars = Math.max(8, Math.floor(rw / (FONT_SIZE_ENTITY * 0.55)));
+      const lines = splitLabel(node.label, maxChars);
+      const totalTextH = (lines.length - 1) * lineHeight;
+
+      text.setAttribute("font-size", String(FONT_SIZE_ENTITY));
+      text.setAttribute("dominant-baseline", "middle");
+      text.setAttribute("x", String(cx));
+      text.setAttribute("y", String(ry + rh / 2 - totalTextH / 2));
+
+      if (lines.length === 1) {
+        text.textContent = node.label;
+      } else {
+        lines.forEach((line, i) => {
+          const ts = document.createElementNS(SVG_NS, "tspan") as SVGTSpanElement;
+          ts.setAttribute("x", String(cx));
+          ts.setAttribute("dy", i === 0 ? "0" : String(lineHeight));
+          ts.textContent = line;
+          text.appendChild(ts);
+        });
+      }
+    }
+
+    g.appendChild(text);
+  }
+
+  svgEl.appendChild(g);
+}
+
+const EDGE_COLOR_DIM = "#999";
+const EDGE_COLOR_LIT = "#000";
+
+type EdgeElMap = Map<string, { path: SVGPathElement; text: SVGTextElement | null }>;
+
+function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeElMap) {
+  elMap.clear();
+  const g = document.createElementNS(SVG_NS, "g");
+  g.setAttribute("id", "edge-label-layer");
+
+  for (const edge of edges) {
+    const pathEl = svgEl.querySelector(`[id="${CSS.escape(edge.id)}"]`) as SVGPathElement | null;
+    if (!pathEl) continue;
+
+    pathEl.style.stroke = EDGE_COLOR_DIM;
+
+    let textEl: SVGTextElement | null = null;
+
+    if (edge.label) {
+      let x: number, y: number;
+      if (edge.label_x !== null && edge.label_y !== null) {
+        x = edge.label_x;
+        y = edge.label_y;
+      } else {
+        const mid = pathEl.getPointAtLength(pathEl.getTotalLength() / 2);
+        x = mid.x;
+        y = mid.y;
+      }
+
+      textEl = document.createElementNS(SVG_NS, "text") as SVGTextElement;
+      textEl.setAttribute("class", "edge-label");
+      textEl.setAttribute("x", String(x));
+      textEl.setAttribute("y", String(y));
+      textEl.setAttribute("text-anchor", "middle");
+      textEl.setAttribute("dominant-baseline", "middle");
+      textEl.setAttribute("font-family", "system-ui, 'Segoe UI', Roboto, sans-serif");
+      textEl.setAttribute("font-size", "14");
+      textEl.setAttribute("font-weight", "500");
+      textEl.setAttribute("fill", EDGE_COLOR_DIM);
+      textEl.setAttribute("stroke", "#f5f5f4");
+      textEl.setAttribute("stroke-width", "5");
+      textEl.setAttribute("stroke-linejoin", "round");
+      textEl.setAttribute("paint-order", "stroke");
+      textEl.setAttribute("pointer-events", "none");
+      textEl.textContent = edge.label;
+      g.appendChild(textEl);
+    }
+
+    elMap.set(edge.id, { path: pathEl, text: textEl });
+  }
+
+  svgEl.appendChild(g);
+}
 
 interface Props {
-  svgContent: string
-  selectedNodeId: string | null
-  searchMatches: string[]
-  portraitNodes: PortraitNode[]
-  nodeIds: Set<string>
-  onNodeClick: (id: string | null) => void
-  onRegisterPanTo: (fn: (id: string) => void) => void
+  svgContent: string;
+  selectedNodeId: string | null;
+  searchMatches: string[];
+  portraitNodes: PortraitNode[];
+  labelNodes: LabelNode[];
+  edgeLabels: EdgeLabel[];
+  nodeIds: Set<string>;
+  onNodeClick: (id: string | null) => void;
+  onRegisterPanTo: (fn: (id: string) => void) => void;
 }
 
 export const DiagramCanvas = memo(function DiagramCanvas({
@@ -17,47 +171,52 @@ export const DiagramCanvas = memo(function DiagramCanvas({
   selectedNodeId,
   searchMatches,
   portraitNodes,
+  labelNodes,
+  edgeLabels,
   nodeIds,
   onNodeClick,
   onRegisterPanTo,
 }: Props) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const portraitLayerRef = useRef<HTMLDivElement>(null)
-  const panZoomRef = useRef<ReturnType<typeof svgPanZoom> | null>(null)
-  // Map from nodeId → portrait overlay div
-  const portraitDivs = useRef<Map<string, HTMLDivElement>>(new Map())
+  const containerRef = useRef<HTMLDivElement>(null);
+  const portraitLayerRef = useRef<HTMLDivElement>(null);
+  const panZoomRef = useRef<ReturnType<typeof svgPanZoom> | null>(null);
+  const portraitDivs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const edgeEls = useRef<EdgeElMap>(new Map());
 
   // ── Update portrait overlay positions ──────────────────────────────────────
   const updatePortraits = () => {
-    const container = containerRef.current
-    if (!container) return
-    const containerRect = container.getBoundingClientRect()
+    const container = containerRef.current;
+    if (!container) return;
+    const containerRect = container.getBoundingClientRect();
 
     for (const [nodeId, div] of portraitDivs.current) {
-      const svgEl = container.querySelector(`[id="${CSS.escape(nodeId)}"]`)
-      if (!svgEl) continue
-      const r = svgEl.getBoundingClientRect()
-      div.style.left   = `${r.left   - containerRect.left}px`
-      div.style.top    = `${r.top    - containerRect.top}px`
-      div.style.width  = `${r.width}px`
-      div.style.height = `${r.height}px`
+      const svgEl = container.querySelector(`[id="${CSS.escape(nodeId)}"]`);
+      if (!svgEl) continue;
+      const r = svgEl.getBoundingClientRect();
+      div.style.left = `${r.left - containerRect.left}px`;
+      div.style.top = `${r.top - containerRect.top}px`;
+      div.style.width = `${r.width}px`;
+      div.style.height = `${r.height}px`;
     }
-  }
+  };
 
-  // ── Inject SVG + init pan-zoom ──────────────────────────────────────────────
+  // ── Inject SVG + labels + init pan-zoom ────────────────────────────────────
   useEffect(() => {
-    const container = containerRef.current
-    if (!svgContent || !container) return
+    const container = containerRef.current;
+    if (!svgContent || !container) return;
 
-    container.innerHTML = svgContent
-    const svgEl = container.querySelector('svg')
-    if (!svgEl) return
+    container.innerHTML = svgContent;
+    const svgEl = container.querySelector("svg");
+    if (!svgEl) return;
 
-    // Remove fixed dimensions so the SVG fills the container
-    svgEl.removeAttribute('width')
-    svgEl.removeAttribute('height')
+    svgEl.removeAttribute("width");
+    svgEl.removeAttribute("height");
 
-    panZoomRef.current?.destroy()
+    // Labels go in before svgPanZoom so they're included in its viewport wrapper
+    injectSvgLabels(svgEl as SVGSVGElement, labelNodes);
+    injectEdgeLabels(svgEl as SVGSVGElement, edgeLabels, edgeEls.current);
+
+    panZoomRef.current?.destroy();
     panZoomRef.current = svgPanZoom(svgEl, {
       zoomEnabled: true,
       controlIconsEnabled: false,
@@ -66,145 +225,162 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       minZoom: 0.08,
       maxZoom: 12,
       zoomScaleSensitivity: 0.3,
-      onPan: updatePortraits,
-      onZoom: updatePortraits,
-    })
+      onUpdatedCTM: updatePortraits,
+    });
 
-    // Register pan-to-node for the search bar
     onRegisterPanTo((id: string) => {
-      const el = container.querySelector(`[id="${CSS.escape(id)}"]`) as SVGGraphicsElement | null
-      if (!el || !panZoomRef.current) return
-      const bbox = el.getBBox()
-      const cx = bbox.x + bbox.width / 2
-      const cy = bbox.y + bbox.height / 2
-      const sizes = panZoomRef.current.getSizes()
-      const { width: vw, height: vh } = sizes
+      const el = container.querySelector(`[id="${CSS.escape(id)}"]`) as SVGGraphicsElement | null;
+      if (!el || !panZoomRef.current) return;
+      const bbox = el.getBBox();
+      const cx = bbox.x + bbox.width / 2;
+      const cy = bbox.y + bbox.height / 2;
+      const sizes = panZoomRef.current.getSizes();
+      const { width: vw, height: vh } = sizes;
 
-      // Aim for node ~1/3 of viewport width
-      const targetZoom = Math.min(
-        2,
-        Math.max(0.5, Math.min(vw / (bbox.width * 3), vh / (bbox.height * 3))),
-      )
-      panZoomRef.current.zoom(targetZoom)
-      const newRealZoom = panZoomRef.current.getSizes().realZoom
+      const targetZoom = Math.min(2, Math.max(0.5, Math.min(vw / (bbox.width * 3), vh / (bbox.height * 3))));
+      panZoomRef.current.zoom(targetZoom);
+      const newRealZoom = panZoomRef.current.getSizes().realZoom;
       panZoomRef.current.pan({
         x: vw / 2 - cx * newRealZoom,
         y: vh / 2 - cy * newRealZoom,
-      })
-      updatePortraits()
-    })
+      });
+      updatePortraits();
+    });
 
-    // Initial portrait positions (after browser has painted)
-    requestAnimationFrame(updatePortraits)
+    requestAnimationFrame(updatePortraits);
 
     return () => {
-      panZoomRef.current?.destroy()
-      panZoomRef.current = null
-    }
-  }, [svgContent]) // eslint-disable-line react-hooks/exhaustive-deps
+      panZoomRef.current?.destroy();
+      panZoomRef.current = null;
+    };
+  }, [svgContent]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ── Rebuild portrait overlay divs whenever portraitNodes changes ───────────
+  // ── Rebuild portrait overlay divs ──────────────────────────────────────────
   useEffect(() => {
-    const layer = portraitLayerRef.current
-    if (!layer) return
+    const layer = portraitLayerRef.current;
+    if (!layer) return;
 
-    // Clear previous
-    layer.innerHTML = ''
-    portraitDivs.current.clear()
+    layer.innerHTML = "";
+    portraitDivs.current.clear();
 
     for (const node of portraitNodes) {
-      const wrapper = document.createElement('div')
-      wrapper.className = 'portrait-overlay'
+      const wrapper = document.createElement("div");
+      wrapper.className = "portrait-overlay";
 
-      const img = document.createElement('img')
-      img.src = node.image_path
-      img.alt = node.label
-      img.draggable = false
-      wrapper.appendChild(img)
+      const img = document.createElement("img");
+      img.src = node.image_path;
+      img.alt = node.label;
+      img.draggable = false;
+      wrapper.appendChild(img);
 
-      layer.appendChild(wrapper)
-      portraitDivs.current.set(node.id, wrapper)
+      layer.appendChild(wrapper);
+      portraitDivs.current.set(node.id, wrapper);
     }
 
-    // If SVG is already loaded, compute positions
-    if (svgContent) requestAnimationFrame(updatePortraits)
-  }, [portraitNodes, svgContent]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (svgContent) requestAnimationFrame(updatePortraits);
+  }, [portraitNodes, svgContent]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ── Resize observer: keep pan-zoom and portraits in sync ───────────────────
+  // ── Resize observer ────────────────────────────────────────────────────────
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
+    const container = containerRef.current;
+    if (!container) return;
     const ro = new ResizeObserver(() => {
-      panZoomRef.current?.resize()
-      updatePortraits()
-    })
-    ro.observe(container)
-    return () => ro.disconnect()
-  }, [])
+      panZoomRef.current?.resize();
+      updatePortraits();
+    });
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, []);
 
   // ── Click handling ─────────────────────────────────────────────────────────
   useEffect(() => {
-    const container = containerRef.current
-    if (!container || !svgContent) return
+    const container = containerRef.current;
+    if (!container || !svgContent) return;
 
     const onClick = (e: MouseEvent) => {
-      let el: Element | null = e.target as Element
+      let el: Element | null = e.target as Element;
       while (el && el !== container) {
-        const id = (el as HTMLElement).id
+        const id = (el as HTMLElement).id;
         if (id && nodeIds.has(id)) {
-          onNodeClick(id)
-          return
+          onNodeClick(id);
+          return;
         }
-        el = el.parentElement
+        el = el.parentElement;
       }
-      onNodeClick(null)
-    }
+      onNodeClick(null);
+    };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return
-      const id = (e.target as HTMLElement).id
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const id = (e.target as HTMLElement).id;
       if (id && nodeIds.has(id)) {
-        onNodeClick(id)
-        e.preventDefault()
+        onNodeClick(id);
+        e.preventDefault();
       }
-    }
+    };
 
-    container.addEventListener('click', onClick)
-    container.addEventListener('keydown', onKeyDown)
+    container.addEventListener("click", onClick);
+    container.addEventListener("keydown", onKeyDown);
     return () => {
-      container.removeEventListener('click', onClick)
-      container.removeEventListener('keydown', onKeyDown)
-    }
-  }, [svgContent, nodeIds, onNodeClick])
+      container.removeEventListener("click", onClick);
+      container.removeEventListener("keydown", onKeyDown);
+    };
+  }, [svgContent, nodeIds, onNodeClick]);
 
   // ── Highlights ─────────────────────────────────────────────────────────────
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
+    const container = containerRef.current;
+    if (!container) return;
 
-    container.querySelectorAll('.node-selected, .node-search-match').forEach(el => {
-      el.classList.remove('node-selected', 'node-search-match')
-    })
+    container.querySelectorAll(".node-selected, .node-search-match").forEach((el) => {
+      el.classList.remove("node-selected", "node-search-match");
+    });
+
+    for (const div of portraitDivs.current.values()) {
+      div.classList.remove("portrait-selected", "portrait-search-match");
+    }
+
+    // Reset all edges to dim
+    for (const { path, text } of edgeEls.current.values()) {
+      path.style.stroke = EDGE_COLOR_DIM;
+      if (text) text.style.fill = EDGE_COLOR_DIM;
+    }
+
+    // Collect highlighted node IDs
+    const highlighted = new Set<string>();
+    if (selectedNodeId) highlighted.add(selectedNodeId);
+    for (const id of searchMatches) highlighted.add(id);
 
     if (selectedNodeId) {
-      container.querySelector(`[id="${CSS.escape(selectedNodeId)}"]`)
-        ?.classList.add('node-selected')
+      container.querySelector(`[id="${CSS.escape(selectedNodeId)}"]`)?.classList.add("node-selected");
+      container.querySelector(`[data-label-for="${CSS.escape(selectedNodeId)}"]`)?.classList.add("node-selected");
+      portraitDivs.current.get(selectedNodeId)?.classList.add("portrait-selected");
     }
 
     for (const id of searchMatches) {
-      container.querySelector(`[id="${CSS.escape(id)}"]`)
-        ?.classList.add('node-search-match')
+      container.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add("node-search-match");
+      container.querySelector(`[data-label-for="${CSS.escape(id)}"]`)?.classList.add("node-search-match");
+      portraitDivs.current.get(id)?.classList.add("portrait-search-match");
     }
-  }, [selectedNodeId, searchMatches])
+
+    // Lighten edges connected to highlighted nodes
+    if (highlighted.size > 0) {
+      for (const edge of edgeLabels) {
+        if (highlighted.has(edge.source) || highlighted.has(edge.target)) {
+          const els = edgeEls.current.get(edge.id);
+          if (els) {
+            els.path.style.stroke = EDGE_COLOR_LIT;
+            if (els.text) els.text.style.fill = EDGE_COLOR_LIT;
+          }
+        }
+      }
+    }
+  }, [selectedNodeId, searchMatches, edgeLabels]);
 
   return (
     <div class="diagram-wrapper">
       <div ref={containerRef} class="diagram-container" />
-      <div
-        ref={portraitLayerRef}
-        class="portrait-layer"
-        aria-hidden="true"
-      />
+      <div ref={portraitLayerRef} class="portrait-layer" aria-hidden="true" />
     </div>
-  )
-})
+  );
+});

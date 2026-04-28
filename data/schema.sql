@@ -1,5 +1,4 @@
 -- trump_crypto.db schema
--- Populate with: python seed.py
 
 CREATE TABLE nodes (
     id               TEXT PRIMARY KEY,
@@ -18,15 +17,15 @@ CREATE TABLE nodes (
 );
 
 CREATE TABLE edges (
-    id              TEXT PRIMARY KEY,
+    id              TEXT PRIMARY KEY,  -- convention: sourceid-targetid[-n]
     source          TEXT REFERENCES nodes(id),
     target          TEXT REFERENCES nodes(id),
     label           TEXT,
-    description     TEXT,         -- markdown
+    description     TEXT,              -- markdown
     directionality  TEXT DEFAULT 'forward',  -- "forward", "bidirectional", "none"
-    date_start      TEXT,         -- nullable
-    date_end        TEXT,         -- nullable
-    date_note       TEXT,         -- e.g. "announced", "approximately"
+    date_start      TEXT,              -- ISO 8601, nullable
+    date_end        TEXT,              -- nullable
+    date_note       TEXT,              -- e.g. "announced", "approximately"
     notes           TEXT
 );
 
@@ -35,17 +34,17 @@ CREATE TABLE citations (
     url             TEXT,
     title           TEXT,
     author          TEXT,
-    work            TEXT,         -- publication, e.g. "New York Times"
-    publisher       TEXT,         -- organization, e.g. "SEC"
-    date_published  TEXT,
+    work            TEXT,              -- publication, e.g. "New York Times"
+    publisher       TEXT,              -- organization, e.g. "SEC"
+    date_published  TEXT,              -- ISO 8601, nullable
     quote           TEXT,
     notes           TEXT
 );
 
 CREATE TABLE entity_citations (
     citation_id     TEXT REFERENCES citations(id),
-    entity_type     TEXT,         -- "node" or "edge"
-    entity_id       TEXT,         -- references nodes.id or edges.id
-    context         TEXT,         -- why this citation is relevant here
+    entity_type     TEXT,              -- "node" or "edge"
+    entity_id       TEXT,              -- references nodes.id or edges.id
+    context         TEXT,              -- why this citation is relevant here
     PRIMARY KEY (citation_id, entity_type, entity_id)
 );
