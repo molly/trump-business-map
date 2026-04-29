@@ -218,7 +218,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
     >
       <div class="panel-header-row">
         <NodeChip type={node.type} imagePath={node.image_path} />
-        <span class="panel-type-label">{typeLabel.toUpperCase()}</span>
+        <span class="panel-type-label">{typeLabel}</span>
         <button class="panel-close" onClick={onClose} aria-label="Close panel">
           ×
         </button>
@@ -245,7 +245,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
 
         {nodeCitations.length > 0 && (
           <section class="panel-section">
-            <h3>SOURCES</h3>
+            <h3>Sources</h3>
             <ol class="citations-list">
               {nodeCitations.map(({ ec, citation }) => (
                 <li key={ec.citation_id} class="citation-item">
@@ -266,14 +266,14 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
           <div class="panel-connections">
             {undirectedEdges.length > 0 && (
               <section class="panel-section">
-                <h3>CONNECTIONS</h3>
+                <h3>Connections</h3>
                 {renderConnectionList(undirectedEdges, true)}
               </section>
             )}
             {incomingEdges.length > 0 && (
               <section class="panel-section">
                 <h3>
-                  <span class="section-dir-arrow">←</span> INCOMING
+                  <span class="section-dir-arrow">←</span> Incoming
                 </h3>
                 {renderConnectionList(incomingEdges, false)}
               </section>
@@ -281,7 +281,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
             {outgoingEdges.length > 0 && (
               <section class="panel-section">
                 <h3>
-                  <span class="section-dir-arrow">→</span> OUTGOING
+                  <span class="section-dir-arrow">→</span> Outgoing
                 </h3>
                 {renderConnectionList(outgoingEdges, true)}
               </section>

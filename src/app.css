@@ -175,6 +175,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #9ca3af;
+  text-transform: uppercase;
 }
 
 .panel-close {
@@ -308,6 +309,7 @@
   color: #9ca3af;
   margin: 0;
   padding: 12px 20px 8px;
+  text-transform: uppercase;
 }
 
 .section-dir-arrow {
