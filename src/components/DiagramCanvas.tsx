@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef } from "preact/compat";
 import svgPanZoom from "svg-pan-zoom";
+import { NODE_TYPES } from "../nodeTypes";
 import type { EdgeLabel, LabelNode, PortraitNode } from "../types";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -58,16 +59,18 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     text.setAttribute("fill", "#1a1a1a");
     text.setAttribute("pointer-events", "none");
 
-    if (node.type === "person") {
+    const labelStyle = NODE_TYPES[node.type]?.labelStyle;
+
+    if (labelStyle === "person") {
       text.setAttribute("font-size", String(FONT_SIZE_PORTRAIT));
       text.setAttribute("x", String(cx));
       text.setAttribute("y", String(ry - FONT_SIZE_PORTRAIT * 0.25));
       text.textContent = node.label;
-    } else if (node.type === "group") {
+    } else if (labelStyle === "group") {
       text.setAttribute("font-size", String(FONT_SIZE_GROUP));
       text.setAttribute("font-weight", "bold");
       text.setAttribute("x", String(cx));
-      text.setAttribute("y", String(ry + rh * 0.07 + FONT_SIZE_GROUP));
+      text.setAttribute("y", String(ry + rh * 0.03 + FONT_SIZE_GROUP));
       text.textContent = node.label;
     } else {
       // business / intermediary: centered, multi-line if needed

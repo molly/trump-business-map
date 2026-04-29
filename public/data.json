@@ -305,13 +305,13 @@
       "label": "Donald J. Trump Revocable Trust",
       "type": "intermediary",
       "parent": null,
-      "description": null,
+      "description": "When Walter Shaub, then Director of the Office of Government Ethics, called on President Trump to divest from the Trump Organization during his first term, Trump instead transferred his operating businesses to the Donald J. Trump Revocable Trust.\n\nMany had urged him to use a blind trust. Critics argued the DJT Revocable Trust fell far short of that standard: Trump remained the sole beneficiary, his son controlled the assets, and Trump could revoke the arrangement at any time. Shaub later commented that the arrangement was \u201cmeaningless from a conflict of interest perspective\u201d and that \u201csetting up a trust to hold his operating businesses adds nothing to the equation. This is not a blind trust\u2014it\u2019s not even close.\u201d",
       "url": null,
       "image_path": null,
       "image_credit": null,
       "image_credit_url": null,
       "image_license": null,
-      "date_founded": null,
+      "date_founded": "2014",
       "date_dissolved": null,
       "notes": null
     },
@@ -404,6 +404,21 @@
       "date_founded": null,
       "date_dissolved": null,
       "notes": null
+    },
+    {
+      "id": "certain-trump-family-members",
+      "label": "\"certain family members of Donald J. Trump\"",
+      "type": "generic-group",
+      "parent": "trump-family",
+      "description": "The small print on the World Liberty Financial website refers repeatedly to \"certain family members\" of Donald Trump, without specifying who they are.",
+      "url": null,
+      "image_path": null,
+      "image_credit": null,
+      "image_credit_url": null,
+      "image_license": null,
+      "date_founded": null,
+      "date_dissolved": null,
+      "notes": null
     }
   ],
   "edges": [
@@ -418,8 +433,8 @@
       "date_end": null,
       "date_note": null,
       "notes": null,
-      "label_x": null,
-      "label_y": null
+      "label_x": 2610.0,
+      "label_y": 265.0
     },
     {
       "id": "donald-trump-eric-trump",
@@ -432,8 +447,8 @@
       "date_end": null,
       "date_note": null,
       "notes": null,
-      "label_x": null,
-      "label_y": null
+      "label_x": 2642.0,
+      "label_y": 284.0
     },
     {
       "id": "donald-trump-barron-trump",
@@ -474,8 +489,8 @@
       "date_end": null,
       "date_note": null,
       "notes": null,
-      "label_x": null,
-      "label_y": null
+      "label_x": 2540.0,
+      "label_y": 267.0
     },
     {
       "id": "steve-witkoff-zach-witkoff",
@@ -524,7 +539,7 @@
       "source": "donald-trump-jr",
       "target": "djt-revocable-trust",
       "label": "controls",
-      "description": null,
+      "description": "According to a 2024 regulatory filing, Donald Trump Jr. \"is the sole trustee and has sole voting and investment power over all securities owned by the Trust.\"",
       "directionality": "forward",
       "date_start": null,
       "date_end": null,
@@ -654,7 +669,62 @@
       "author": null,
       "work": null,
       "publisher": "White House",
-      "date_published": "",
+      "date_published": "2025-06-13",
+      "quote": null,
+      "notes": null
+    },
+    {
+      "id": "wlf-website",
+      "url": "https://worldlibertyfinancial.com/",
+      "title": "World Liberty Financial",
+      "author": null,
+      "work": null,
+      "publisher": null,
+      "date_published": null,
+      "quote": null,
+      "notes": null
+    },
+    {
+      "id": "djt-revocable-trust-form-4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1849635/000147450624000290/xslF345X05/primary_doc.xml",
+      "title": "Statement of changes in beneficial ownership (SEC Form 4)",
+      "author": "Trump, Donald Jr.",
+      "work": null,
+      "publisher": "U.S. Securities and Exchange Commission\t\t",
+      "date_published": "2024-12-19",
+      "quote": null,
+      "notes": null
+    },
+    {
+      "id": "brookings-djt-revocable-trust",
+      "url": "https://www.brookings.edu/articles/oge-director-warns-trumps-plan-insufficient/",
+      "title": "\"OGE Director warns Trump\u2019s business plan insufficient\"",
+      "author": "Stenglein, Christine",
+      "work": null,
+      "publisher": "The Brookings Institution",
+      "date_published": "2017-01-11",
+      "quote": null,
+      "notes": null
+    },
+    {
+      "id": "nyt-djt-revocable-trust",
+      "url": "https://www.nytimes.com/2017/02/03/us/politics/donald-trump-business.html?_r=0",
+      "title": "\"Trust Records Show Trump Is Still Closely Tied to His Empire\"",
+      "author": "Craig, Susanne, and Eric Lipton",
+      "work": "The New York Times",
+      "publisher": null,
+      "date_published": "2017-02-03",
+      "quote": null,
+      "notes": null
+    },
+    {
+      "id": "propublica-djt-revocable-trust",
+      "url": "https://www.propublica.org/article/trump-pull-money-his-businesses-whenever-he-wants-without-telling-us",
+      "title": "\"Trump Lawyer Confirms President Can Pull Money From His Businesses Whenever He Wants\"",
+      "author": "Kravitz, Derek, and Al Shaw",
+      "work": "ProPublica",
+      "publisher": null,
+      "date_published": "2017-04-04",
       "quote": null,
       "notes": null
     }
@@ -694,6 +764,31 @@
       "citation_id": "whitehouse-gov-wp-content-uploads-2025-06-president-donald-j-trump-pdf",
       "entity_type": "edge",
       "entity_id": "dttm-operations-managing-member-corp-dttm-operations-llc"
+    },
+    {
+      "citation_id": "djt-revocable-trust-form-4",
+      "entity_type": "edge",
+      "entity_id": "donald-trump-jr-djt-revocable-trust"
+    },
+    {
+      "citation_id": "wlf-website",
+      "entity_type": "node",
+      "entity_id": "certain-trump-family-members"
+    },
+    {
+      "citation_id": "brookings-djt-revocable-trust",
+      "entity_type": "node",
+      "entity_id": "djt-revocable-trust"
+    },
+    {
+      "citation_id": "nyt-djt-revocable-trust",
+      "entity_type": "node",
+      "entity_id": "djt-revocable-trust"
+    },
+    {
+      "citation_id": "propublica-djt-revocable-trust",
+      "entity_type": "node",
+      "entity_id": "djt-revocable-trust"
     }
   ]
 }

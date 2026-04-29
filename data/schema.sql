@@ -3,7 +3,7 @@
 CREATE TABLE nodes (
     id               TEXT PRIMARY KEY,
     label            TEXT,
-    type             TEXT,        -- "person", "business", "intermediary", "group"
+    type             TEXT,        -- "person", "business", "intermediary", "group", "generic-group"
     parent           TEXT REFERENCES nodes(id),
     description      TEXT,        -- markdown
     url              TEXT,

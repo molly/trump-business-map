@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'preact/hooks'
+import { NODE_TYPES } from '../nodeTypes'
 import type { Node } from '../types'
 
 interface Props {
@@ -75,7 +76,12 @@ export function SearchBar({ nodes, onSelect, onSearch }: Props) {
               onMouseDown={() => handleSelect(node.id)}
             >
               <span class="result-label">{node.label}</span>
-              <span class={`result-type type-${node.type}`}>{node.type}</span>
+              <span
+                class="result-type"
+                style={`background:${NODE_TYPES[node.type]?.color};color:${NODE_TYPES[node.type]?.textColor}`}
+              >
+                {NODE_TYPES[node.type]?.label ?? node.type}
+              </span>
             </li>
           ))}
         </ul>

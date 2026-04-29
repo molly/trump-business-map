@@ -1,7 +1,10 @@
+import type { NodeType } from './nodeTypes'
+export type { NodeType }
+
 export interface Node {
   id: string
   label: string
-  type: 'person' | 'business' | 'intermediary' | 'group'
+  type: NodeType
   parent: string | null
   description: string | null
   url: string | null
@@ -71,5 +74,5 @@ export interface PortraitNode {
 export interface LabelNode {
   id: string
   label: string
-  type: 'person' | 'business' | 'intermediary' | 'group'
+  type: NodeType
 }

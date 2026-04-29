@@ -142,19 +142,24 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="0.44385486"
-     inkscape:cx="2451.2518"
-     inkscape:cy="1791.126"
-     inkscape:window-width="1512"
-     inkscape:window-height="916"
-     inkscape:window-x="0"
-     inkscape:window-y="38"
+     inkscape:zoom="1.7754194"
+     inkscape:cx="1365.3112"
+     inkscape:cy="2003.1886"
+     inkscape:window-width="2560"
+     inkscape:window-height="1387"
+     inkscape:window-x="2560"
+     inkscape:window-y="25"
      inkscape:window-maximized="0"
-     inkscape:current-layer="svg1028" />
+     inkscape:current-layer="layer1" />
   <g
      inkscape:groupmode="layer"
      id="layer1"
      inkscape:label="Groups">
+    <path
+       d="m 3028.5526,351.64728 c 0,174.34384 -166.9,315.69113 -372.8,315.69113 -205.9,0 -372.82,-141.34729 -372.82,-315.69113 0,-174.35418 166.9,-315.691124 372.8,-315.691124 205.9,0 372.82,141.336944 372.82,315.691124 z"
+       fill-opacity="0.05"
+       id="trump-family"
+       style="stroke:#000000;stroke-width:1;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-opacity:1" />
     <path
        d="m -235.97,-284.8 c 0,81.3 -127.7,147.2 -285.25,147.2 -157.54,0 -285.25,-65.9 -285.25,-147.2 0,-81.3 127.7,-147.2 285.25,-147.2 157.54,0 285.25,65.9 285.25,147.2 z"
        fill-opacity=".05"
@@ -166,9 +171,9 @@
     <path
        d="m -217.08,-557.14 c 0,50.84 -52.43,92.05 -117.1,92.05 -64.7,0 -117.12,-41.2 -117.12,-92.04 0,-50.84 52.43,-92.05 117.1,-92.05 64.7,0 117.12,41.23 117.12,92.06 z"
        fill-opacity="0.05"
-       id="certain-family-trump"
+       id="certain-trump-family-members"
        style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       inkscape:label="certain-family-trump"
+       inkscape:label="certain-trump-family-members"
        transform="translate(3179.1826,787.48839)" />
     <path
        d="m -401.3,-274.82 c 0,59.32 -80.15,107.4 -179.03,107.4 -98.88,0 -179.04,-48.08 -179.04,-107.4 0,-59.32 80.16,-107.42 179.04,-107.42 98.88,0 179.04,48.1 179.04,107.42 z"
@@ -190,12 +195,6 @@
        id="sun-family"
        style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#000000;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
        inkscape:label="sun-family" />
-    <path
-       d="M-150.63-425.35c0 168.55-166.9 305.2-372.8 305.2s-372.82-136.65-372.82-305.2c0-168.56 166.9-305.2 372.8-305.2s372.82 136.64 372.82 305.2z"
-       fill-opacity=".05"
-       id="trump-family"
-       style="stroke:#000000;stroke-opacity:1;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-width:1"
-       transform="translate(3179.1826,787.48839)" />
   </g>
   <g
      transform="translate(3179.1826,787.48839)"
@@ -3467,17 +3466,15 @@
        id="donald-trump"
        transform="translate(3179.1826,787.48839)" />
     <path
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m -609.86,-566.67 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.8,-26.32 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.47,0 58.8,26.33 58.8,58.8 z"
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 2523.201,226.45086 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.8,-26.32 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.47,0 58.8,26.33 58.8,58.8 z"
        id="melania-trump"
-       inkscape:label="melania-trump"
-       transform="translate(3179.1826,787.48839)" />
+       inkscape:label="melania-trump" />
     <path
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m -591.2,-291.33 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 2588.1896,513.31839 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="donald-trump-jr"
-       inkscape:label="donald-trump-jr"
-       transform="translate(3179.1826,787.48839)" />
+       inkscape:label="donald-trump-jr" />
     <path
        style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
        d="m -456.63,-274.17 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.8,-26.32 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.47,0 58.8,26.32 58.8,58.8 z"
@@ -3539,16 +3536,15 @@
        inkscape:label="bill-zanker"
        transform="translate(3179.1826,787.48839)" />
     <path
-       d="m -1865.3,1182.63 c 0,5.8498 -0.837,11.5043 -2.3978,16.8504 -7.2842,24.9493 -30.332,43.1796 -57.6322,43.1796 -33.15,0 -60.03,-26.88 -60.03,-60.03 0,-33.15 26.88,-60.03 60.03,-60.03 33.15,0 60.03,26.88 60.03,60.03 z"
+       d="m 1313.3676,2010.3683 c 0,5.8498 -0.837,11.5043 -2.3978,16.8504 -7.2842,24.9493 -30.332,43.1796 -57.6322,43.1796 -33.15,0 -60.03,-26.88 -60.03,-60.03 0,-33.15 26.88,-60.03 60.03,-60.03 33.15,0 60.03,26.88 60.03,60.03 z"
        stroke="#000000"
        stroke-opacity="0"
        stroke-width="2"
        fill="#ced4db"
        id="weike-sun"
-       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#b3b7bf;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
        sodipodi:nodetypes="ssssss"
-       inkscape:label="weike-sun"
-       transform="translate(3179.1826,787.48839)" />
+       inkscape:label="weike-sun" />
     <path
        style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
        d="m -1868.52,1417 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.82,-26.32 -58.82,-58.8 0,-32.48 26.33,-58.8 58.8,-58.8 32.5,0 58.82,26.32 58.82,58.8 z"
@@ -3626,13 +3622,14 @@
      id="layer2"
      inkscape:label="Arrows">
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:;stop-color:#000000;stop-opacity:1"
-       d="m 2564.4855,197.42934 39.8357,-15.75618"
+       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 2517.8586,201.93059 c 26.1859,-14.75558 60.211,-6.27534 86.5737,-20.21888"
        id="donald-trump-melania-trump"
-       inkscape:label="donald-trump-melania-trump" />
+       inkscape:label="donald-trump-melania-trump"
+       sodipodi:nodetypes="cc" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 2623.02,201.99248 c 0,84.75049 -93.8374,148.68971 -93.8374,235.36591"
+       d="m 2623.0611,201.91593 c 0,90.29208 -97.1244,158.4121 -97.1244,250.75581"
        id="donald-trump-donald-trump-jr"
        sodipodi:nodetypes="cc"
        inkscape:label="donald-trump-donald-trump-jr" />
@@ -3644,15 +3641,16 @@
        sodipodi:nodetypes="cc" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 2645.5,211.94096 c -0.309,33.12674 69.346,192.4839 153.3303,242.44357"
+       d="m 2645.5,211.94096 c -7.9122,95.62438 140.1826,179.29806 153.3303,242.44357"
        id="donald-trump-barron-trump"
        sodipodi:nodetypes="cc"
        inkscape:label="donald-trump-barron-trump" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="M 2542,271.36839 2790.4173,468.8694"
+       d="m 2511.5987,261.52639 c 132.5141,31.6265 242.0812,102.45359 278.7796,207.33329"
        id="melania-trump-barron-trump"
-       inkscape:label="melania-trump-barron-trump" />
+       inkscape:label="melania-trump-barron-trump"
+       sodipodi:nodetypes="cc" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2953.9626,882.10839 c 67.9011,-0.485 98.3156,20 170.7,20"
@@ -3697,7 +3695,7 @@
        inkscape:label="dttm-operations-managing-member-corp-dttm-operations-llc" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 2528.5926,554.93839 c 29.7691,48.5735 205.4644,132.84762 273.76,168.97 35.0557,18.54142 70.7172,29.38001 71.61,78.2"
+       d="m 2542.1626,571.06839 c 28.5994,45.40365 197.3915,124.17815 263.0037,157.94323 33.6783,17.33143 67.9386,27.46271 68.7963,73.09677"
        id="donald-trump-jr-djt-revocable-trust"
        inkscape:label="donald-trump-jr-djt-revocable-trust"
        sodipodi:nodetypes="csc" />
@@ -3715,7 +3713,7 @@
        inkscape:label="steve-witkoff-alex-witkoff" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 1253.3626,2030.1284 -1.52,115.56"
+       d="m 1253.3626,2071.9773 -1.52,73.4477"
        id="weike-sun-justin-sun"
        inkscape:label="weike-sun-justin-sun" />
     <path

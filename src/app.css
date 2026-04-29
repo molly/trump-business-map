@@ -1,10 +1,6 @@
 /* ── Node type colors ────────────────────────────────────────────────────────── */
 
 :root {
-  --color-person: #ced4db;
-  --color-business: #9be7a2;
-  --color-intermediary: #e4fae3;
-  --color-group: #d1d5db;
   --color-chip-border: rgba(0, 0, 0, 0.08);
 }
 
@@ -227,11 +223,6 @@
   border: 1px solid var(--color-chip-border);
 }
 
-.node-type-square.type-person       { background: var(--color-person); }
-.node-type-square.type-business     { background: var(--color-business); }
-.node-type-square.type-intermediary { background: var(--color-intermediary); }
-.node-type-square.type-group        { background: var(--color-group); }
-
 /* ── Panel content ───────────────────────────────────────────────────────────── */
 
 .panel-content {
@@ -270,6 +261,7 @@
   font-size: 13px;
   color: #6b7280;
   margin: 0 20px 20px;
+  font-style: italic;
 }
 
 .panel-meta a {
@@ -283,8 +275,30 @@
 
 /* ── Panel sections ──────────────────────────────────────────────────────────── */
 
-.panel-section {
+.panel-connections {
   margin-top: 8px;
+  border-top: 1px solid #e8e8e8;
+  background: #f2f2f2;
+  padding-bottom: 8px;
+}
+
+.panel-connections .connections-list {
+  padding: 0 8px;
+  gap: 2px;
+}
+
+.panel-connections .connection-item {
+  background: #fff;
+  border-radius: 4px;
+  border-top: none;
+}
+
+.panel-connections .connection-item:last-child {
+  border-bottom: none;
+}
+
+.panel-section {
+  margin-top: 0;
 }
 
 .panel-section h3 {
@@ -292,7 +306,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #9ca3af;
-  margin: 0 0 4px;
+  margin: 0;
   padding: 12px 20px 8px;
 }
 
@@ -347,6 +361,18 @@
   padding-left: 22px;
 }
 
+.connection-edge-description {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: 3px;
+  padding-left: 22px;
+}
+
+.connection-edge-description p {
+  margin: 0;
+}
+
 .citation-arrow {
   font-size: 13px;
   font-weight: 700;
@@ -356,19 +382,47 @@
 }
 
 .connection-citation {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
+  position: relative;
+  display: flex;
+  align-items: baseline;
   font-size: 11px;
   color: #7aaad4;
-  text-decoration: none;
   margin-top: 3px;
   padding-left: 22px;
   font-style: italic;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   max-width: 100%;
+}
+
+.citation-link-nav {
+  color: inherit;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.citation-link-nav:hover {
+  color: #1a73e8;
+}
+
+.citation-text-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-style: italic;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.citation-text-btn:hover {
+  color: #1a73e8;
+}
+
+.citation-text-btn:hover .citation-text {
+  text-decoration-color: #1a73e8;
 }
 
 .citation-text {
@@ -377,12 +431,69 @@
   text-underline-offset: 2px;
 }
 
-.connection-citation:hover {
-  color: #1a73e8;
+.citation-text-btn .citation-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.connection-citation:hover .citation-text {
+.citation-tooltip {
+  background: #fff;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-size: 11px;
+  font-style: normal;
+  padding: 8px 10px;
+  border-radius: 5px;
+  white-space: normal;
+  max-width: 300px;
+  line-height: 1.5;
+  z-index: 20;
+}
+
+.citation-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 12px;
+  border: 5px solid transparent;
+  border-top-color: #d1d5db;
+}
+
+.citation-tooltip::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 12px;
+  border: 5px solid transparent;
+  border-top-color: #fff;
+  z-index: 1;
+}
+
+.citation-tooltip .citation-tooltip-title {
+  display: inline;
+  font-style: normal;
+  color: #7aaad4;
+  text-decoration: underline;
+  text-decoration-color: #b8d4ea;
+  text-underline-offset: 2px;
+}
+
+.citation-tooltip .citation-tooltip-title:hover {
+  color: #1a73e8;
   text-decoration-color: #1a73e8;
+}
+
+.citation-tooltip-quote {
+  margin: 6px 0 0;
+  padding: 4px 8px;
+  border-left: 2px solid #e5e7eb;
+  font-style: italic;
+  color: #4b5563;
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 /* ── Citations ───────────────────────────────────────────────────────────────── */
@@ -390,10 +501,13 @@
 .citations-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 20px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+}
+
+.panel-section:has(.citations-list) {
+  padding-bottom: 16px;
 }
 
 .citation-item {
@@ -402,6 +516,9 @@
 }
 
 .citation-item a {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
   color: #7aaad4;
   font-style: italic;
   text-decoration: none;
@@ -426,39 +543,11 @@
   color: #7aaad4;
 }
 
-.citation-meta {
-  color: #6b7280;
-  font-size: 12px;
-  margin-top: 2px;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.citation-meta em {
-  font-style: normal;
-}
-
-.citation-date {
-  color: #9ca3af;
-  font-size: 12px;
-  margin-top: 2px;
-}
-
-.citation-quote {
+.citation-tooltip-context {
   margin: 6px 0 0;
-  padding: 8px 12px;
-  border-left: 3px solid #e5e7eb;
-  font-style: italic;
-  color: #4b5563;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.citation-context {
-  margin-top: 4px;
-  font-size: 12px;
+  font-size: 10px;
   color: #6b7280;
+  font-style: normal;
 }
 
 /* ── Search ──────────────────────────────────────────────────────────────────── */
@@ -539,25 +628,8 @@
   border-radius: 3px;
 }
 
-.result-type.type-person {
-  background: var(--color-person);
+.result-type {
   border: 1px solid var(--color-chip-border);
-  color: #374151;
-}
-.result-type.type-business {
-  background: var(--color-business);
-  border: 1px solid var(--color-chip-border);
-  color: #166534;
-}
-.result-type.type-intermediary {
-  background: var(--color-intermediary);
-  border: 1px solid var(--color-chip-border);
-  color: #166534;
-}
-.result-type.type-group {
-  background: var(--color-group);
-  border: 1px solid var(--color-chip-border);
-  color: #374151;
 }
 
 /* ── Mobile ──────────────────────────────────────────────────────────────────── */
