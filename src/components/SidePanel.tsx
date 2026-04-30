@@ -11,12 +11,23 @@ interface Props {
 }
 
 function formatDate(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+  const parts = iso.split("-").map(Number);
+  if (parts.length === 1) return String(parts[0]);
+  if (parts.length === 2) {
+    return new Date(parts[0], parts[1] - 1).toLocaleDateString("en-US", { year: "numeric", month: "long" });
+  }
+  return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
+}
+
+function formatDateRange(start: string | null, end: string | null): string | null {
+  if (start && end) return `${formatDate(start)} – ${formatDate(end)}`;
+  if (start) return `Since ${formatDate(start)}`;
+  if (end) return `Until ${formatDate(end)}`;
+  return null;
 }
 
 function parseMarkdown(text: string): string {
@@ -94,6 +105,24 @@ function CitationLink({
           {citation.publisher && <>, {citation.publisher}</>}
           {citation.date_published && <>, {formatDate(citation.date_published)}</>}
           {"."}
+          {(citation.date_accessed || citation.archive_url) && (
+            <span class="citation-tooltip-access">
+              {citation.date_accessed && <> Accessed {formatDate(citation.date_accessed)}.</>}
+              {citation.archive_url && (
+                <>
+                  {" "}
+                  <a
+                    class="citation-tooltip-archive"
+                    href={citation.archive_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Archived{citation.archive_date ? ` ${formatDate(citation.archive_date)}` : ""} ↗
+                  </a>
+                </>
+              )}
+            </span>
+          )}
           {citation.quote && <blockquote class="citation-tooltip-quote">"{citation.quote}"</blockquote>}
           {context && <p class="citation-tooltip-context">{context}</p>}
         </div>
@@ -124,21 +153,12 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
   }, [node.id]);
 
   const edges = useMemo(
-    () => data.edges.filter((e) => e.source === node.id || e.target === node.id),
+    () =>
+      data.edges
+        .filter((e) => e.source === node.id || e.target === node.id)
+        .sort((a, b) => (a.date_end ? 1 : 0) - (b.date_end ? 1 : 0)),
     [data.edges, node.id],
   );
-
-  const outgoingEdges = useMemo(
-    () => edges.filter((e) => e.directionality !== "none" && e.source === node.id),
-    [edges, node.id],
-  );
-
-  const incomingEdges = useMemo(
-    () => edges.filter((e) => e.directionality !== "none" && e.target === node.id),
-    [edges, node.id],
-  );
-
-  const undirectedEdges = useMemo(() => edges.filter((e) => e.directionality === "none"), [edges]);
 
   const nodeCitations = useMemo(() => {
     const citationMap = new Map(data.citations.map((c) => [c.id, c]));
@@ -169,22 +189,36 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
 
   const typeLabel = NODE_TYPES[node.type]?.label ?? node.type;
 
-  function renderConnectionList(edgeList: typeof edges, isOutgoing: boolean | null) {
+  function renderConnections() {
     return (
       <ul class="connections-list">
-        {edgeList.map((edge) => {
-          const otherId = isOutgoing === false ? edge.source : edge.target;
+        {edges.map((edge) => {
+          const isSource = edge.source === node.id;
+          const isBidirectional = edge.directionality === "bidirectional";
+          const isOutgoing = edge.directionality !== "none" && isSource;
+          const isIncoming = edge.directionality !== "none" && !isSource;
+          const otherId = isSource ? edge.target : edge.source;
           const other = nodeMap.get(otherId);
           const cits = edgeCitationsMap.get(edge.id) ?? [];
+          const dirLabel = isSource ? edge.label_to : edge.label_from;
+          const arrow = isBidirectional ? "↔" : isOutgoing ? "→" : isIncoming ? "←" : null;
           return (
             <li key={edge.id} class="connection-item">
+              {dirLabel && (
+                <div class="connection-dir-label">
+                  {arrow && <span class="connection-dir-arrow">{arrow}</span>}
+                  {dirLabel}
+                </div>
+              )}
               <div class="connection-main">
                 <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
                 <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
                   {other?.label || otherId}
                 </button>
               </div>
-              {edge.label && <div class="connection-edge-label">{edge.label}</div>}
+              {formatDateRange(edge.date_start, edge.date_end) && (
+                <div class="connection-date-range">{formatDateRange(edge.date_start, edge.date_end)}</div>
+              )}
               {edge.description && (
                 <div
                   class="connection-edge-description"
@@ -217,78 +251,63 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
       aria-label={`Details for ${node.label || node.id}`}
     >
       <div class="panel-header-row">
-        <NodeChip type={node.type} imagePath={node.image_path} />
-        <span class="panel-type-label">{typeLabel}</span>
+        <div class="panel-header-text">
+          <span class="panel-entity-name">{node.label || node.id}</span>
+          <div class="panel-header-meta">
+            <NodeChip type={node.type} imagePath={node.image_path} />
+            <span class="panel-type-label">{typeLabel}</span>
+          </div>
+        </div>
         <button class="panel-close" onClick={onClose} aria-label="Close panel">
           ×
         </button>
       </div>
 
-      <div class="panel-content">
-        <h2 class="panel-title">{node.label || node.id}</h2>
+      {(node.description || node.date_start || node.date_end || node.url || nodeCitations.length > 0) && (
+        <div class="panel-content">
+          {node.description && (
+            <div class="panel-description" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.description) }} />
+          )}
 
-        {node.description && (
-          <div class="panel-description" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.description) }} />
-        )}
+          {(node.date_start || node.date_end || node.url) && (
+            <div class="panel-meta">
+              {node.date_start && (
+                <span>
+                  {node.date_note ? `${node.date_note}: ` : ""}
+                  {formatDate(node.date_start)}
+                </span>
+              )}
+              {node.date_end && <span>Dissolved: {formatDate(node.date_end)}</span>}
+              {node.url && (
+                <a href={node.url} target="_blank" rel="noopener noreferrer">
+                  Official website ↗
+                </a>
+              )}
+            </div>
+          )}
 
-        {(node.date_founded || node.date_dissolved || node.url) && (
-          <div class="panel-meta">
-            {node.date_founded && <span>Founded: {node.date_founded}</span>}
-            {node.date_dissolved && <span>Dissolved: {node.date_dissolved}</span>}
-            {node.url && (
-              <a href={node.url} target="_blank" rel="noopener noreferrer">
-                Official website ↗
-              </a>
-            )}
-          </div>
-        )}
+          {nodeCitations.length > 0 && (
+            <section class="panel-section">
+              <h3>Sources</h3>
+              <ol class="citations-list">
+                {nodeCitations.map(({ ec, citation }) => (
+                  <li key={ec.citation_id} class="citation-item">
+                    <CitationLink
+                      citation={citation}
+                      context={ec.context}
+                      tooltipId={`node-${ec.citation_id}`}
+                      activeTooltipId={activeTooltipId}
+                      setActiveTooltipId={setActiveTooltipId}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+        </div>
+      )}
 
-        {nodeCitations.length > 0 && (
-          <section class="panel-section">
-            <h3>Sources</h3>
-            <ol class="citations-list">
-              {nodeCitations.map(({ ec, citation }) => (
-                <li key={ec.citation_id} class="citation-item">
-                  <CitationLink
-                    citation={citation}
-                    context={ec.context}
-                    tooltipId={`node-${ec.citation_id}`}
-                    activeTooltipId={activeTooltipId}
-                    setActiveTooltipId={setActiveTooltipId}
-                  />
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-
-        {(undirectedEdges.length > 0 || outgoingEdges.length > 0 || incomingEdges.length > 0) && (
-          <div class="panel-connections">
-            {undirectedEdges.length > 0 && (
-              <section class="panel-section">
-                <h3>Connections</h3>
-                {renderConnectionList(undirectedEdges, true)}
-              </section>
-            )}
-            {incomingEdges.length > 0 && (
-              <section class="panel-section">
-                <h3>
-                  <span class="section-dir-arrow">←</span> Incoming
-                </h3>
-                {renderConnectionList(incomingEdges, false)}
-              </section>
-            )}
-            {outgoingEdges.length > 0 && (
-              <section class="panel-section">
-                <h3>
-                  <span class="section-dir-arrow">→</span> Outgoing
-                </h3>
-                {renderConnectionList(outgoingEdges, true)}
-              </section>
-            )}
-          </div>
-        )}
-      </div>
+      {edges.length > 0 && <div class="panel-connections">{renderConnections()}</div>}
     </aside>
   );
 }

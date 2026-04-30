@@ -58,7 +58,7 @@ def svg_names(svg_path):
 def main():
     conn = sqlite3.connect(DB_PATH)
     node_ids = {r[0] for r in conn.execute("SELECT id FROM nodes")}
-    edge_ids = {r[0] for r in conn.execute("SELECT id FROM edges")}
+    edge_ids = {r[0] for r in conn.execute("SELECT id FROM edges WHERE date_end IS NULL")}
     conn.close()
 
     names = svg_names(SVG_PATH)
@@ -89,7 +89,7 @@ def main():
         raise SystemExit(1)
 
     print(
-        f"OK — {len(node_ids)} nodes and {len(edge_ids)} edges "
+        f"OK — {len(node_ids)} nodes and {len(edge_ids)} current edges "
         f"all present in SVG, no duplicates"
     )
 

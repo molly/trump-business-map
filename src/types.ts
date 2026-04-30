@@ -12,8 +12,9 @@ export interface Node {
   image_credit: string | null
   image_credit_url: string | null
   image_license: string | null
-  date_founded: string | null
-  date_dissolved: string | null
+  date_start: string | null
+  date_end: string | null
+  date_note: string | null
   notes: string | null
 }
 
@@ -22,6 +23,8 @@ export interface Edge {
   source: string
   target: string
   label: string | null
+  label_to: string | null
+  label_from: string | null
   description: string | null
   directionality: 'forward' | 'bidirectional' | 'none'
   date_start: string | null
@@ -49,6 +52,9 @@ export interface Citation {
   publisher: string | null
   date_published: string | null
   quote: string | null
+  date_accessed: string | null
+  archive_url: string | null
+  archive_date: string | null
 }
 
 export interface EntityCitation {

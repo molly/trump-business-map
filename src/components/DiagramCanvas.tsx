@@ -108,6 +108,24 @@ const EDGE_COLOR_LIT = "#000";
 
 type EdgeElMap = Map<string, { path: SVGPathElement; text: SVGTextElement | null }>;
 
+function wrapLabel(text: string, maxChars = 14): string[] {
+  const words = text.split(" ");
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    if (!current) {
+      current = word;
+    } else if (current.length + 1 + word.length <= maxChars) {
+      current += " " + word;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeElMap) {
   elMap.clear();
   const g = document.createElementNS(SVG_NS, "g");
@@ -137,7 +155,6 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
       textEl.setAttribute("x", String(x));
       textEl.setAttribute("y", String(y));
       textEl.setAttribute("text-anchor", "middle");
-      textEl.setAttribute("dominant-baseline", "middle");
       textEl.setAttribute("font-family", "system-ui, 'Segoe UI', Roboto, sans-serif");
       textEl.setAttribute("font-size", "14");
       textEl.setAttribute("font-weight", "500");
@@ -147,7 +164,17 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
       textEl.setAttribute("stroke-linejoin", "round");
       textEl.setAttribute("paint-order", "stroke");
       textEl.setAttribute("pointer-events", "none");
-      textEl.textContent = edge.label;
+      const lines = wrapLabel(edge.label);
+      const lineHeight = 16;
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      for (const [i, line] of lines.entries()) {
+        const tspan = document.createElementNS(SVG_NS, "tspan");
+        tspan.setAttribute("x", String(x));
+        tspan.setAttribute("y", String(startY + i * lineHeight));
+        tspan.setAttribute("dominant-baseline", "middle");
+        tspan.textContent = line;
+        textEl.appendChild(tspan);
+      }
       g.appendChild(textEl);
     }
 

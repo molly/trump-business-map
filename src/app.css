@@ -163,14 +163,37 @@
   top: 0;
   z-index: 1;
   background: #fff;
+  border-bottom: 1px solid #e8e8e8;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 16px 16px 12px 20px;
 }
 
-.panel-type-label {
+.panel-header-text {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.panel-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-entity-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-type-label {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -227,15 +250,8 @@
 /* ── Panel content ───────────────────────────────────────────────────────────── */
 
 .panel-content {
-  padding: 0 0 32px;
-  flex: 1;
-}
-
-.panel-title {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 20px 16px;
+  padding: 20px 0 0 0;
+  background: #fff;
 }
 
 .panel-description {
@@ -277,25 +293,33 @@
 /* ── Panel sections ──────────────────────────────────────────────────────────── */
 
 .panel-connections {
+  padding-bottom: 32px;
+}
+
+.panel-content + .panel-connections {
   margin-top: 8px;
   border-top: 1px solid #e8e8e8;
-  background: #f2f2f2;
-  padding-bottom: 8px;
 }
 
 .panel-connections .connections-list {
-  padding: 0 8px;
-  gap: 2px;
-}
-
-.panel-connections .connection-item {
-  background: #fff;
-  border-radius: 4px;
-  border-top: none;
+  padding: 0;
 }
 
 .panel-connections .connection-item:last-child {
   border-bottom: none;
+}
+
+.connection-dir-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.connection-dir-arrow {
+  margin-right: 4px;
 }
 
 .panel-section {
@@ -310,10 +334,6 @@
   margin: 0;
   padding: 12px 20px 8px;
   text-transform: uppercase;
-}
-
-.section-dir-arrow {
-  margin-right: 2px;
 }
 
 /* ── Connections list ────────────────────────────────────────────────────────── */
@@ -354,6 +374,13 @@
 
 .connection-node:hover {
   color: #2563eb;
+}
+
+.connection-date-range {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+  padding-left: 22px;
 }
 
 .connection-edge-label {
@@ -484,6 +511,24 @@
 }
 
 .citation-tooltip .citation-tooltip-title:hover {
+  color: #1a73e8;
+  text-decoration-color: #1a73e8;
+}
+
+.citation-tooltip-access {
+  color: #6b7280;
+  font-style: normal;
+}
+
+.citation-tooltip-archive {
+  display: inline;
+  color: #7aaad4;
+  text-decoration: underline;
+  text-decoration-color: #b8d4ea;
+  text-underline-offset: 2px;
+}
+
+.citation-tooltip-archive:hover {
   color: #1a73e8;
   text-decoration-color: #1a73e8;
 }
