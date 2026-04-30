@@ -121,6 +121,12 @@
   display: block;
 }
 
+/* ── SVG misc layer (decorative, non-interactive) ───────────────────────────── */
+
+#layer5 {
+  pointer-events: none;
+}
+
 /* ── SVG node labels ──────────────────────────────────────────────────────────── */
 
 .node-label {
@@ -271,6 +277,23 @@
   color: #2563eb;
 }
 
+.panel-read-more {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #374151;
+  padding: 0 20px 8px;
+}
+
+.panel-read-more p {
+  margin: 0 0 0.6em;
+}
+.panel-read-more p:last-child {
+  margin-bottom: 0;
+}
+.panel-read-more a {
+  color: #7aaad4;
+}
+
 .panel-meta {
   display: flex;
   flex-direction: column;
@@ -282,12 +305,19 @@
 }
 
 .panel-meta a {
-  color: #2563eb;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #7aaad4;
   text-decoration: none;
 }
 
 .panel-meta a:hover {
-  text-decoration: underline;
+  color: #1a73e8;
+}
+
+.panel-meta a:hover .citation-text {
+  text-decoration-color: #1a73e8;
 }
 
 /* ── Panel sections ──────────────────────────────────────────────────────────── */
@@ -316,6 +346,10 @@
   color: #9ca3af;
   text-transform: uppercase;
   margin-bottom: 6px;
+}
+
+.connection-dir-label:only-child {
+  margin-bottom: 0;
 }
 
 .connection-dir-arrow {
@@ -478,8 +512,10 @@
   border-radius: 5px;
   white-space: normal;
   max-width: 300px;
+  max-height: 320px;
+  overflow-y: auto;
   line-height: 1.5;
-  z-index: 20;
+  z-index: 200;
 }
 
 .citation-tooltip::after {

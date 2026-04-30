@@ -1,4 +1,5 @@
 import { marked } from "marked";
+import { createPortal } from "preact/compat";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { NODE_TYPES } from "../nodeTypes";
 import type { Citation, DiagramData, EntityCitation, Node } from "../types";
@@ -34,6 +35,17 @@ function parseMarkdown(text: string): string {
   return marked.parse(text, { async: false }) as string;
 }
 
+function formatCitationText(citation: Citation): string {
+  const parts: string[] = [];
+  if (citation.author) parts.push(citation.author);
+  if (citation.title) parts.push(citation.title);
+  else if (citation.url) parts.push(citation.url);
+  if (citation.work) parts.push(citation.work);
+  if (citation.publisher) parts.push(citation.publisher);
+  if (citation.date_published) parts.push(formatDate(citation.date_published));
+  return parts.join(", ");
+}
+
 function CitationLink({
   citation,
   context,
@@ -60,13 +72,14 @@ function CitationLink({
   }, [isOpen]);
 
   if (!citation.url) return null;
-  const label = citation.title || citation.url;
+  const label = formatCitationText(citation);
 
   const show = () => {
     if (hideTimer.current) clearTimeout(hideTimer.current);
     if (containerRef.current) {
       const r = containerRef.current.getBoundingClientRect();
-      setTooltipPos({ bottom: window.innerHeight - r.top + 6, right: window.innerWidth - r.right });
+      const bottom = window.innerHeight - r.top + 6;
+      setTooltipPos({ bottom: Math.min(bottom, window.innerHeight - 320 - 12), right: window.innerWidth - r.right });
     }
     setActiveTooltipId(tooltipId);
   };
@@ -85,7 +98,7 @@ function CitationLink({
       <button class="citation-text-btn" onClick={() => (isOpen ? hide() : show())}>
         <span class="citation-text">{label}</span>
       </button>
-      {isOpen && tooltipPos && (
+      {isOpen && tooltipPos && createPortal(
         <div
           class="citation-tooltip"
           style={`position:fixed;bottom:${tooltipPos.bottom}px;right:${tooltipPos.right}px`}
@@ -117,15 +130,17 @@ function CitationLink({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Archived{citation.archive_date ? ` ${formatDate(citation.archive_date)}` : ""} ↗
+                    Archived
                   </a>
+                  {citation.archive_date ? ` ${formatDate(citation.archive_date)}` : ""}.
                 </>
               )}
             </span>
           )}
           {citation.quote && <blockquote class="citation-tooltip-quote">"{citation.quote}"</blockquote>}
           {context && <p class="citation-tooltip-context">{context}</p>}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
@@ -152,13 +167,19 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
     setActiveTooltipId(null);
   }, [node.id]);
 
-  const edges = useMemo(
-    () =>
-      data.edges
-        .filter((e) => e.source === node.id || e.target === node.id)
-        .sort((a, b) => (a.date_end ? 1 : 0) - (b.date_end ? 1 : 0)),
-    [data.edges, node.id],
-  );
+  const edges = useMemo(() => {
+    const unknownIds = new Set(data.nodes.filter((n) => n.type === "unknown").map((n) => n.id));
+    return data.edges
+      .filter((e) => e.source === node.id || e.target === node.id)
+      .sort((a, b) => {
+        const aOther = a.source === node.id ? a.target : a.source;
+        const bOther = b.source === node.id ? b.target : b.source;
+        const aUnknown = unknownIds.has(aOther) ? 0 : 1;
+        const bUnknown = unknownIds.has(bOther) ? 0 : 1;
+        if (aUnknown !== bUnknown) return aUnknown - bUnknown;
+        return (a.date_end ? 1 : 0) - (b.date_end ? 1 : 0);
+      });
+  }, [data.edges, data.nodes, node.id]);
 
   const nodeCitations = useMemo(() => {
     const citationMap = new Map(data.citations.map((c) => [c.id, c]));
@@ -200,22 +221,25 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
           const otherId = isSource ? edge.target : edge.source;
           const other = nodeMap.get(otherId);
           const cits = edgeCitationsMap.get(edge.id) ?? [];
-          const dirLabel = isSource ? edge.label_to : edge.label_from;
+          const dirLabel = isSource ? (edge.label_to ?? edge.label) : (edge.label_from ?? edge.label);
           const arrow = isBidirectional ? "↔" : isOutgoing ? "→" : isIncoming ? "←" : null;
+          const isUnknown = other?.type === "unknown";
           return (
             <li key={edge.id} class="connection-item">
               {dirLabel && (
                 <div class="connection-dir-label">
-                  {arrow && <span class="connection-dir-arrow">{arrow}</span>}
+                  <span class="connection-dir-arrow">{isUnknown ? "?" : arrow}</span>
                   {dirLabel}
                 </div>
               )}
-              <div class="connection-main">
-                <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
-                <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
-                  {other?.label || otherId}
-                </button>
-              </div>
+              {!isUnknown && (
+                <div class="connection-main">
+                  <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
+                  <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
+                    {other?.label || otherId}
+                  </button>
+                </div>
+              )}
               {formatDateRange(edge.date_start, edge.date_end) && (
                 <div class="connection-date-range">{formatDateRange(edge.date_start, edge.date_end)}</div>
               )}
@@ -263,7 +287,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
         </button>
       </div>
 
-      {(node.description || node.date_start || node.date_end || node.url || nodeCitations.length > 0) && (
+      {(node.description || node.date_start || node.date_end || node.url || node.read_more || nodeCitations.length > 0) && (
         <div class="panel-content">
           {node.description && (
             <div class="panel-description" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.description) }} />
@@ -272,18 +296,28 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
           {(node.date_start || node.date_end || node.url) && (
             <div class="panel-meta">
               {node.date_start && (
-                <span>
-                  {node.date_note ? `${node.date_note}: ` : ""}
-                  {formatDate(node.date_start)}
-                </span>
+                <span>{node.date_note && !node.date_end ? `${node.date_note}: ` : ""}{formatDate(node.date_start)}</span>
               )}
-              {node.date_end && <span>Dissolved: {formatDate(node.date_end)}</span>}
+              {node.date_end && (
+                <span>{node.date_note ? `${node.date_note}: ` : "Dissolved: "}{formatDate(node.date_end)}</span>
+              )}
               {node.url && (
                 <a href={node.url} target="_blank" rel="noopener noreferrer">
-                  Official website ↗
+                  <span class="citation-arrow">↗</span>
+                  <span class="citation-text">Official website</span>
                 </a>
               )}
             </div>
+          )}
+
+          {node.read_more && (
+            <section class="panel-section">
+              <h3>Read more</h3>
+              <div
+                class="panel-read-more"
+                dangerouslySetInnerHTML={{ __html: parseMarkdown(node.read_more) }}
+              />
+            </section>
           )}
 
           {nodeCitations.length > 0 && (

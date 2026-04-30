@@ -26,6 +26,10 @@ def main():
             WHERE ec.entity_type = 'edge' AND ec.entity_id = e.id
         )
           AND (e.label IS NULL OR e.label NOT IN (%s))
+          AND NOT EXISTS (
+            SELECT 1 FROM nodes n
+            WHERE n.type = 'unknown' AND (n.id = e.source OR n.id = e.target)
+          )
         ORDER BY e.id
         """
         % ",".join("?" * len(SKIP_LABELS)),

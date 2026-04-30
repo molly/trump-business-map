@@ -59,6 +59,8 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     text.setAttribute("fill", "#1a1a1a");
     text.setAttribute("pointer-events", "none");
 
+    if (node.type === "unknown") continue;
+
     const labelStyle = NODE_TYPES[node.type]?.labelStyle;
 
     if (labelStyle === "person") {
@@ -103,7 +105,7 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
   svgEl.appendChild(g);
 }
 
-const EDGE_COLOR_DIM = "#999";
+const EDGE_COLOR_DIM = "#777";
 const EDGE_COLOR_LIT = "#000";
 
 type EdgeElMap = Map<string, { path: SVGPathElement; text: SVGTextElement | null }>;
@@ -146,8 +148,9 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
         y = edge.label_y;
       } else {
         const mid = pathEl.getPointAtLength(pathEl.getTotalLength() / 2);
-        x = mid.x;
-        y = mid.y;
+        const [tx, ty] = getElementTranslate(pathEl);
+        x = mid.x + tx;
+        y = mid.y + ty;
       }
 
       textEl = document.createElementNS(SVG_NS, "text") as SVGTextElement;

@@ -131,6 +131,26 @@
          style="fill:context-stroke;fill-rule:evenodd;stroke:none"
          id="path18039-9-8-6" />
     </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-7-5"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-9-3" />
+    </marker>
   </defs>
   <sodipodi:namedview
      id="namedview1030"
@@ -142,15 +162,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="1.7754194"
-     inkscape:cx="2735.6916"
-     inkscape:cy="1284.4852"
+     inkscape:zoom="0.70710678"
+     inkscape:cx="1612.2035"
+     inkscape:cy="2468.5098"
      inkscape:window-width="2560"
      inkscape:window-height="1387"
      inkscape:window-x="2560"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
-     inkscape:current-layer="layer2" />
+     inkscape:current-layer="layer3" />
   <g
      inkscape:groupmode="layer"
      id="layer1"
@@ -203,13 +223,6 @@
      style="opacity:0.16851852"
      inkscape:label="Old">
     <path
-       d="M-1162.37 2359.45a6 6 0 0 1 6-6h274.66a6 6 0 0 1 6 6v108a6 6 0 0 1-6 6h-274.67a6 6 0 0 1-6-6z"
-       stroke="#000"
-       stroke-width="2"
-       fill="#cfe4ff"
-       id="path14"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M603.7 1413.45a6 6 0 0 1 6-6h206.66a6 6 0 0 1 6 6v76a6 6 0 0 1-6 6H609.7a6 6 0 0 1-6-6z"
        stroke="#000"
        stroke-width="2"
@@ -244,24 +257,11 @@
        id="path24"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-649.72-232.1l1.48 2.23 2.08 2.9 2.5 3.15 3 3.5 3.64 3.9 4.5 4.43 5.6 5.1 7.15 5.94 9.37 7.15 12.74 8.9 18.43 11.74 30.4 17.62 172 91.96 17.2 10.97 11.76 8.2 8.56 6.54 6.5 5.4 5.05 4.6 4.03 3.95 3.26 3.5 2.67 3.1 2.22 2.8 1.84 2.55 1.55 2.34 1.3 2.16 1.1 2 .94 1.9.54 1.23"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path26"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-650-232.53h.56l.12.17-.8.53-.47-.72z"
        stroke="#3a414a"
        stroke-width=".05"
        fill="#3a414a"
        id="path28"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-305.53 12.03l-7.27-13.1 9.1-1.8z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path30"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-386.73 94.63l-20.83.44-20.72 1.3-20.18 2.12-19.68 2.9-19.2 3.66-18.8 4.4-18.4 5.14-18.04 5.86-17.7 6.6-17.4 7.3-17.08 8.04-16.8 8.8-16.54 9.54-16.27 10.32-16 11.12-15.74 11.95-15.47 12.8-15.17 13.65-14.87 14.56-14.54 15.5-14.2 16.42-13.77 17.4-13.37 18.4-12.88 19.38-12.35 20.4-11.77 21.4-11.12 22.4-10.4 23.4-9.64 24.35-8.8 25.26-7.88 26.12-6.9 26.93-5.9 27.67-4.77 28.32-3.64 28.86-2.47 29.36-1.2 28.3"
@@ -284,25 +284,13 @@
        id="path40"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-386.73 121.63l-10.44.22-10.7.67-10.47 1.1-10.28 1.52-10.12 1.93-9.96 2.34-9.84 2.75-9.73 3.16-9.63 3.6-9.55 4-9.48 4.48-9.43 4.93-9.38 5.42-9.33 5.93-9.3 6.46-9.25 7.04-9.22 7.63-9.18 8.26-9.12 8.94-9.06 9.64-8.97 10.4-8.86 11.2-8.72 12-8.54 12.87-8.32 13.75-8.05 14.65-7.73 15.57-7.33 16.48-6.88 17.38-6.36 18.23-5.74 19.04-5.08 19.78-4.34 20.42-3.54 20.97-2.7 21.4-1.82 21.72-.92 21.9v21.95l.92 21.92 1.82 21.73 2.72 21.48 3.57 21.13 4.4 20.72 5.2 20.25 5.97 19.74 6.68 19.2 7.38 18.64 8.05 18.08 8.7 17.5 9.3 16.93 9.9 16.36 10.5 15.8 11.1 15.26 11.66 14.73 12.26 14.2 12.87 13.7 13.48 13.2 14.13 12.73 14.8 12.25 15.52 11.77 16.26 11.3 15.17 9.62"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path42"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-386.22 122.1h-.5l-.03-.94.53-.02z"
        stroke="#3a414a"
        stroke-width=".05"
        fill="#3a414a"
        id="path44"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-449.05 927.04l-14.64-3.28 4.74-7.98z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path46"
-       style="stroke:#000000;stroke-opacity:1" />
+       style="stroke:#000000;stroke-opacity:1"
+       inkscape:label="path44" />
     <path
        d="M787.5 792.45l-.2 8.56-.53 8.58-.85 8.16-1.15 7.8-1.44 7.53-1.7 7.27-1.98 7.08-2.25 6.92-2.53 6.8-2.84 6.75-3.15 6.7-3.52 6.72-3.9 6.77-4.38 6.88-4.9 7.05-5.56 7.3-6.34 7.67-7.37 8.18-8.74 8.93-10.78 10.12-14.27 12.3-23.26 18.35-74.44 56.38-14.27 12.3-10.8 10.1-8.74 8.93-7.37 8.18-6.35 7.66-5.55 7.3-4.9 7.07-4.37 6.87-3.92 6.77-3.5 6.72-3.17 6.7-2.83 6.75-2.53 6.82-2.24 6.93-1.98 7.08-1.7 7.27-1.44 7.5-1.15 7.82-.87 8.16-.08 1.27"
        stroke="#3a414a"
@@ -558,148 +546,10 @@
        id="path126"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-1125.55 2030.9a6 6 0 0 1 6-6h148a6 6 0 0 1 6 6v108a6 6 0 0 1-6 6h-148a6 6 0 0 1-6-6z"
-       stroke="#000"
-       stroke-width="2"
-       fill="#e3fae3"
-       id="path128"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-462.3 1478.22l-26.9 17.24-24.65 17.28-22.33 17.1-20.37 17-18.67 16.95-17.2 17-15.95 17.12-14.84 17.34-13.9 17.68-13.06 18.15-12.36 18.77-11.78 19.65-11.33 20.84-11.03 22.5-11 25-11.4 29.27-13.42 39.25-38.97 125.3-6.56 16.86-5.6 12.72-5.05 10.32-4.74 8.72-4.53 7.57-4.4 6.7-4.33 6-4.3 5.48-4.27 5-4.32 4.64-4.36 4.3-4.46 4.05-4.55 3.8-4.7 3.6-4.85 3.4-5.05 3.23-5.3 3.08-5.55 2.94-5.9 2.8-6.26 2.67-6.73 2.53-7.25 2.4-7.88 2.23-8.64 2.06-9.54 1.85-10.65 1.62-12 1.3-13.68.92-1.3.03"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path130"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-462.3 1478.23l.44-.28"
-       stroke="#3a414a"
-       fill="none"
-       id="path132"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-962.93 2084.86l14.15-4.96.2 9.27z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path134"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-874.6 2412.96l13.4-59.23 29.48-108.84 80.55-253.47 320.56-924.04.5-1.77"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path136"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-874.13 2413.05l-.58 2.56v-2.68z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path138"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-426.06 1051.43l.55 15-8.92-2.55z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path140"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-948.17 2105.13l33.38.27 14.63.9 10.8 1.12 8.57 1.26 7.08 1.35 6 1.4 5.17 1.44 4.5 1.47 4 1.47 3.54 1.5 3.17 1.5 2.88 1.5 2.62 1.52 2.4 1.52 2.2 1.52 2.02 1.54 1.87 1.56 1.74 1.57 1.64 1.6 1.52 1.6 1.42 1.65 1.33 1.68 1.26 1.72 1.17 1.77 1.1 1.82 1.03 1.87.97 1.95.9 2 .83 2.12.77 2.2.7 2.32.63 2.45.55 2.6.48 2.75.37 2.95.27 3.18.14 3.43v3.74l-.17 4.07-.4 4.5-.63 5-.94 5.56-1.34 6.28-1.85 7.16-2.5 8.24-1.73 5.12"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path142"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-962.93 2105.02l14.3-4.53-.07 9.26z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path144"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-824.08 2220.85l-.16.5"
-       stroke="#3a414a"
-       fill="none"
-       id="path146"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-874.2 2433.13l3-.06 3.47-.22 3.42-.36 3.38-.5 3.38-.65 3.37-.8 3.37-.94 3.38-1.08 3.4-1.27 3.45-1.45 3.48-1.64 3.54-1.84 3.6-2.1 3.68-2.32 3.76-2.62 3.87-2.93 3.98-3.3 4.1-3.7 4.24-4.15 4.4-4.7 4.57-5.28 4.75-6 4.93-6.8 5.14-7.75 5.35-8.83 5.53-10.1 5.72-11.5 5.85-13.16 5.9-14.96 5.9-16.93 5.7-18.96 5.38-20.9 4.8-22.6 4-23.77 3.07-24.23 2-23.87.96-22.7v-20.98l-.77-18.87-1.4-16.65-.4-3.62-1.8-13.17-2.5-14.03-3.33-14.87-4.2-15.64-5.1-16.3-6.04-16.82-6.98-17.12-7.85-17.15-8.6-16.9-9.24-16.42-9.68-15.65-9.98-14.7-10.08-13.6-10.07-12.43-9.9-11.24-9.64-10.08-9.35-8.97-9-7.94-8.62-7-8.25-6.13-7.88-5.36-7.52-4.67-7.2-4.06-6.88-3.5-6.58-3.02-6.32-2.6-6.07-2.18-5.84-1.84-5.65-1.5-5.46-1.24-5.3-.95-2.43-.33"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path148"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-874.18 2433.6l-.53.02v-.95h.5z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path150"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-962.94 1779.58l14.56-3.6-.66 9.24z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path152"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-469.88 1066l-2.18 11.85-6.27 27.57-7.4 27.2-8.53 26.87-9.68 26.55-10.83 26.26-12 25.97-13.2 25.63-14.36 25.27-15.55 24.86-16.68 24.36-17.77 23.72-18.74 22.96-19.55 22-20.13 20.84-20.4 19.42-1 .9-5.03 4.78-5.65 5.84-6.4 7.18-7.3 8.9-8.35 11.14-9.6 14-11.05 17.6-12.57 22.03-14 27.14-14.94 32.17-14.87 35.87-13.46 36.7-10.93 34.1-8 29.13-5.42 23.5-3.43 18.38-2.05 14.25-1.13 11.08-.5 8.7-.13 6.9.14 5.57.3 4.54.4 3.77.5 3.13.5 2.66.55 2.26.55 1.95.56 1.7.56 1.47.55 1.3.56 1.17.55 1.04.54.93.53.84.53.76.53.7.5.62.53.57.52.53.52.48.1.08"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path154"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-467.2 1051.47l1.97 14.87-9.12-1.68z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path156"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-828.94 1853.63l.4.34"
        stroke="#3a414a"
        fill="none"
        id="path158"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1045.54 2146.4l.42 21.33 1.06 16.97 1.48 14.15 1.88 12.8 2.5 13.02 14.3 62.04 1.9 12.8 1.47 14.15 1.06 16.97.1 5.45"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path160"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1045.07 2146.4l-.95.02v-.53h.94z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path162"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1019.07 2350.84l-4.92-14.17 9.28-.2z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path164"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-339.17 699.46l-.5 2.4-.8 3.1-1.04 3.47-1.38 3.93-1.8 4.52-2.32 5.26-3.1 6.22-4.12 7.5-5.62 9.3-7.9 11.88-11.53 15.87-18.06 22.77-32.25 37.28-106.9 112.53-208.2 218.33-73.42 85-50.92 64.27-38.04 52.38-29.42 44.33-23.24 38.4-18.58 33.85-15 30.24-12.12 27.3-9.84 24.9-7.94 22.86-6.38 21.18-5.05 19.74-3.92 18.5-2.93 17.44-2.08 16.53-1.3 15.76-.24 5.63"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path168"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-338.4 686.04l6.75 13.4-14.98-.86zM-1045.5 1716.85l-4.24-14.4 9.26.26z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path170"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-230.92 603.27l28.44-14.44 24.52-13.78 21.12-13.05 18.42-12.5 16.25-12.04 14.48-11.7 13-11.42 11.76-11.26 10.7-11.14 9.83-11.1 9.02-11.15 8.36-11.25 7.77-11.4 7.23-11.66 6.77-12 6.34-12.4 5.93-12.95 5.57-13.63 5.22-14.47 4.87-15.52 4.52-16.86L13.38 319l3.76-20.82 3.27-23.9 2.7-28.3 1.84-35.22.3-18.76"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path172"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-230.7 603.7l-.67.33v-1.06l.25-.13z"
@@ -707,12 +557,6 @@
        stroke-width=".05"
        fill="#3a414a"
        id="path174"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M25.45 177.24l4.42 14.33-9.27-.14z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path176"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-344.1 988.88l9.05.2 8.8.54 8.18.86 7.62 1.12 7.13 1.36 6.72 1.57 6.35 1.78 6.02 1.96 5.75 2.14 5.5 2.3 5.3 2.5 5.08 2.66 4.93 2.85 4.78 3.04 4.66 3.24 4.55 3.45 4.46 3.68 4.37 3.94 4.3 4.22 4.25 4.52 4.2 4.87 4.16 5.25 4.14 5.7 4.12 6.2 4.1 6.78 4.1 7.46 4.1 8.25 4.07 9.17 4.08 10.3 4.06 11.68 4.04 13.36 3.97 15.5 3.88 18.27 3.7 22 3.43 27.3 2.96 35.62 2.08 51.56-1.25 180.9"
@@ -919,26 +763,6 @@
        stroke="#3a414a"
        fill="#3a414a"
        id="path238"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-409.73 1504.43l-.14 7.02-.43 6.82-.66 6.26-.85 5.8-1.05 5.44-1.2 5.15-1.38 4.94-1.56 4.77-1.73 4.68-1.95 4.66-2.22 4.7-2.55 4.9-3.02 5.22-3.78 5.95-5.42 7.77-23.93 32.3-3.77 5.95-3.03 5.23-2.55 4.88-2.22 4.7-1.95 4.67-1.75 4.68-1.55 4.78-1.37 4.93-1.2 5.17-1.04 5.44-.85 5.8-.44 4.25"
-       stroke="#ced4db"
-       stroke-linejoin="round"
-       fill="none"
-       id="path240"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-409.72 1503.93h.48v.53l-.96-.02v-.53z"
-       stroke="#ced4db"
-       stroke-width=".05"
-       fill="#ced4db"
-       id="path242"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-484.05 1696l-3.94-14.48 9.27.45z"
-       stroke="#ced4db"
-       fill="#ced4db"
-       id="path244"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-1435.68 374.84a6 6 0 0 1 6-6h143.35a6 6 0 0 1 6 6v75.4a6 6 0 0 1-6 6h-143.35a6 6 0 0 1-6-6z"
@@ -1177,12 +1001,6 @@
        id="path314"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-1045.55 2022.28l-4.64-14.27h9.28z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path316"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M266.35 1280.84l.62 9.98.95 9.12 1.5 9.98 5.24 31.4 1.35 12.9 1.1 17.5.53 28.6-.35 27.13"
        stroke="#3a414a"
        stroke-linejoin="round"
@@ -1302,24 +1120,11 @@
        id="path352"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-244.03 13.13l-.13-.58-.22-1.2-.18-1.4-.15-1.58-.1-1.86-.02-2.18.1-2.66.23-3.27.5-4.16.9-5.5 1.58-7.76 3.06-12.3 8.84-29.7 25.58-83.57 6.5-26.18 4.08-19.97 2.62-16.33 1.63-13.84.9-12 .35-10.57-.08-9.42-.43-8.5-.72-7.74-.95-7.1-1.17-6.53-1.34-6.06-1.5-5.66-1.67-5.3-1.8-5.02-1.93-4.74-2.05-4.5-2.18-4.3-2.3-4.1-2.45-3.96-2.58-3.8-2.73-3.68-2.88-3.56-3.05-3.46-3.22-3.37-3.42-3.3-3.64-3.22-3.9-3.15-4.13-3.1-3.3-2.27-27.23-17.33-30.55-17.68-38.33-20.05-112.7-54.64-12.15-7.02-8.87-5.63-6.96-4.84-5.72-4.34-4.8-4-4.15-3.74-3.62-3.55-3.2-3.42-2.85-3.3-2.57-3.25-2.32-3.2-2.1-3.2-1.94-3.2-1.76-3.2-1.6-3.25-1.47-3.3-1.35-3.4-1.2-3.5-1.1-3.63-.96-3.77-.85-3.97-.7-4.18-.55-4.45-.07-.78"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path354"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-243.44 13.62h-.97l-.1-.4.93-.2z"
        stroke="#3a414a"
        stroke-width=".05"
        fill="#3a414a"
        id="path356"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-523.4-573.93l5.05 14.12-9.26.26z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path358"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M871.75 1690.77a6 6 0 0 1 6-6h148a6 6 0 0 1 6 6v108a6 6 0 0 1-6 6h-148a6 6 0 0 1-6-6z"
@@ -1400,24 +1205,11 @@
        id="path382"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M86.74 176.13l-.67 32.2-1.92 30.63-3.02 28.8-4 27.17-4.9 25.67-5.7 24.3-6.44 23.1-7.13 21.93-7.77 20.88-8.36 19.92-8.94 18.98-9.46 18.12-9.98 17.27-10.44 16.46-10.9 15.67-11.3 14.9-11.65 14.1-11.73 13.02-8.7 8.9-10.35 9.72-12.62 10.9-15.9 12.6-21.38 15.52-33.93 22.47-142.97 89.6-22.48 16.3-16.9 13.4-13.5 11.66-11.16 10.5-9.46 9.66-8.12 9.02-7.06 8.54-6.18 8.16-5.46 7.86-4.83 7.62-4.28 7.43-3.8 7.3-3.4 7.2-3 7.15-2.63 7.12-2.3 7.13-2 7.18-1.7 7.25-1.4 7.36-1.1 7.5-.75 7.2"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path386"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M87.2 176.15l-.94-.02v-.5h.96z"
        stroke="#3a414a"
        stroke-width=".05"
        fill="#3a414a"
        id="path388"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-425.55 926.25l-4-14.45 9.25.4z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path390"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M834.56 494.32a6 6 0 0 1 6-6h185.2a6 6 0 0 1 6 6v88.58a6 6 0 0 1-6 6h-185.2a6 6 0 0 1-6-6z"
@@ -1492,94 +1284,16 @@
        stroke="#3a414a"
        fill="#3a414a"
        id="path412"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-504.26 499.73v.16l.05.32.04.32.06.33.07.32.1.32.1.34.13.33.14.34.17.35.2.35.2.37.26.38.28.4.3.42.38.44.4.46.5.5.55.5.65.57.76.6.9.65 1.1.72 1.3.8 1.63.9 2.04 1 2.6 1.15 3.4 1.35 4.66 1.6 6.65 2 10.33 2.64 19.24 4.04 92.75 16.83 10.33 2.63 6.65 2 4.65 1.6 3.42 1.36 2.6 1.15 2.02 1"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path416"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-503.8 499.74l-.94.02v-.53h.94z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path418"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-313.44 561.83l-12.9-7.67 6.98-6.1z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path420"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-258.64 488.8l-.1 2.98-.3 3.1-.5 2.85-.62 2.64-.77 2.5-.93 2.42-1.1 2.37-1.34 2.4-1.62 2.54-2.07 2.82-2.95 3.48-16.18 17.03-2.08 2.8-1.63 2.53-1.32 2.42-1.1 2.38-.38.95"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path424"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-258.17 488.83l-.94-.03v-.5h.95z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path426"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-296.2 561.45l-2.06-14.86 9.13 1.63z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path428"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-323.75 332.02l.02.3.04.4.06.4.08.4.1.38.1.4.13.38.15.4.17.4.18.4.22.43.25.44.28.45.32.44.36.48.42.5.47.52.53.55.62.57.72.62.84.66 1 .72 1.2.8 1.43.86 1.77.97 2.2 1.1 2.85 1.26 3.78 1.5 5.32 1.84 8.28 2.48 19.17 4.83 35.84 8.7 8.28 2.48 5.32 1.85 3.78 1.5 2.84 1.25 2.2 1.1 1.78.97.1.06"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path432"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-323.28 332.02l-.95.02v-.52h.94z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path434"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-201.96 386.9l-12.4-8.44 7.32-5.7z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path436"
-       style="stroke:#000000;stroke-opacity:1" />
+       style="stroke:#000000;stroke-opacity:1"
+       inkscape:label="path412" />
     <path
        d="M-386.22 140.4h-.5l-.02-.95h.52z"
        stroke="#3a414a"
        stroke-width=".05"
        fill="#3a414a"
        id="path446"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-323.8 332.02v.06l-.03.2-.04.18-.04.2-.06.18-.07.2-.07.2-.1.2-.08.2-.1.2-.14.23-.15.23-.16.24-.2.24-.2.27-.26.27-.28.3-.33.3-.4.35-.47.37-.55.4-.67.44-.8.5-1 .54-1.26.62-1.6.72-2.13.84-2.88 1-4.1 1.23-6.17 1.57-10.3 2.17-22.12 3.66-81.1 11.75-10.28 2.17-6.17 1.57-4.1 1.23-1.84.64"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path450"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-323.3 332.04l-.95-.02v-.5h.96z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path452"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-495.05 376.24l8.42-12.42 5.7 7.32z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path454"
-       style="stroke:#000000;stroke-opacity:1" />
+       style="stroke:#000000;stroke-opacity:1"
+       inkscape:label="path446" />
     <path
        d="M-114.44 438.24l117.8 2.33 88.53 5.5 73.65 7.7 70.48 10.43 317.02 58.87 73.66 7.7 88.55 5.5 101.93 2.02"
        stroke="#3a414a"
@@ -1915,60 +1629,6 @@
        id="path554"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-576.38 1704.6a6 6 0 0 1 6-6h172.5a6 6 0 0 1 6 6v144a6 6 0 0 1-6 6h-172.5a6 6 0 0 1-6-6z"
-       stroke="#ced4db"
-       stroke-width="2"
-       fill="#cfe4ff"
-       id="path556"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1428.05 2166.33a6 6 0 0 1 6-6h166.67a6 6 0 0 1 6 6v57.12a6 6 0 0 1-6 6h-166.66a6 6 0 0 1-6-6z"
-       stroke="#000"
-       stroke-width="2"
-       fill="#ffd9d9"
-       id="path558"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1334.37 2244.05l.65.92.84 1.1.96 1.17 1.1 1.2 1.24 1.3 1.44 1.34 1.67 1.44 1.95 1.54 2.3 1.67 2.74 1.82 3.32 2 4.07 2.24 5.14 2.53 6.64 2.95 8.97 3.54 13.08 4.53 23 6.88 92.67 25.33 13.08 4.53 8.97 3.53 6.64 2.95 5.12 2.53 4.07 2.25 3.3 2 2.75 1.83 2.3 1.66 1.95 1.55 1.67 1.43 1.44 1.35 1.26 1.27 1.1 1.22.95 1.15.4.5"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path560"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1338.4 2231.4l11.1 10.1-14.3 4.56zM-1102.7 2350.93l-9.2-11.85 8.72-3.14z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path562"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1689.35 2156.7a6 6 0 0 1 6-6h130.62a6 6 0 0 1 6 6v76.38a6 6 0 0 1-6 6h-130.62a6 6 0 0 1-6-6z"
-       stroke="#000"
-       stroke-width="2"
-       fill="#cfe4ff"
-       id="path564"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1429.55 2194.9h-99.8"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path566"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1429.05 2195.37h-.5v-.95h.5z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path568"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1544.12 2194.9l14.27-4.64v9.27z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path570"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-1056.62 207.8v166.36"
        stroke="#3a414a"
        stroke-linejoin="round"
@@ -2102,26 +1762,6 @@
        stroke="#3a414a"
        fill="#3a414a"
        id="path614"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1925.34 1243.16l-1.7 98.65"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path616"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1925.33 1242.66l.47-.02v.54l-.96-.02v-.52z"
-       stroke="#3a414a"
-       stroke-width=".05"
-       fill="#3a414a"
-       id="path618"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1927.3 1356.58l-4.4-14.35 9.28.16z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path620"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-1899.3 1237.22l96.02 107.65 103.5 111.83 14 17.07 9.1 12.1 6.65 9.66 5.2 8.26 4.2 7.35 3.47 6.75 2.95 6.35 2.5 6.08 2.17 5.93 1.88 5.86 1.6 5.88 1.37 5.98 1.14 6.17.9 6.44.5 4.8"
@@ -3368,11 +3008,6 @@
        fill="none"
        id="path1002"
        style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1686.66 2132.27a6 6 0 0 1 6-6h125.23a6 6 0 0 1 6 6v125.24a6 6 0 0 1-6 6h-125.23a6 6 0 0 1-6-6z"
-       fill="url(#d)"
-       id="path1004"
-       style="stroke:#000000;stroke-opacity:1" />
     <defs
        id="defs1024">
       <image
@@ -3550,6 +3185,48 @@
        id="path12802"
        inkscape:label="andrei-grachev"
        transform="translate(3179.1826,787.48839)" />
+    <g
+       id="g85804-9"
+       transform="translate(452.8134,306.4789)"
+       style="display:inline;stroke-width:1;stroke-dasharray:none">
+      <path
+         style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#aaaaaa;stroke-width:0.999998;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99997, 5.99997;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="m 2157.8917,2381.3831 c 0,13.0351 -10.567,23.598 -23.5981,23.598 -13.0432,0 -23.6022,-10.5629 -23.6022,-23.598 0,-13.035 10.555,-23.5978 23.5982,-23.5978 13.0311,0 23.5981,10.5628 23.5981,23.5978 z"
+         id="path12792-5-3"
+         inkscape:label="unknown-2" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:1;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:0.291339;marker-start:url(#Arrow2);marker-end:url(#marker18041-7-5);stop-color:#000000;stop-opacity:1"
+         x="2125.5815"
+         y="2394.2502"
+         id="text84897-1"><tspan
+           sodipodi:role="line"
+           id="tspan84895-0"
+           x="2125.5815"
+           y="2394.2502"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-opacity:1;marker-end:url(#marker18041-7-5)">?</tspan></text>
+    </g>
+    <g
+       id="g103104"
+       transform="translate(-0.70058003,52.090325)"
+       style="display:inline;stroke-width:1;stroke-dasharray:none">
+      <path
+         style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#aaaaaa;stroke-width:0.999998;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99997, 5.99997;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="m 2157.8917,2381.3831 c 0,13.0351 -10.567,23.598 -23.5981,23.598 -13.0432,0 -23.6022,-10.5629 -23.6022,-23.598 0,-13.035 10.555,-23.5978 23.5982,-23.5978 13.0311,0 23.5981,10.5628 23.5981,23.5978 z"
+         id="path103098"
+         inkscape:label="unknown-1" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:1;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:0.291339;marker-start:url(#Arrow2);marker-end:url(#marker18041-7-5);stop-color:#000000;stop-opacity:1"
+         x="2125.5815"
+         y="2394.2502"
+         id="text103102"><tspan
+           sodipodi:role="line"
+           id="tspan103100"
+           x="2125.5815"
+           y="2394.2502"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-opacity:1;marker-end:url(#marker18041-7-5)">?</tspan></text>
+    </g>
   </g>
   <g
      inkscape:groupmode="layer"
@@ -3617,129 +3294,290 @@
        id="path32"
        style="opacity:1;stroke:#000000;stroke-opacity:1;font-variation-settings:normal;vector-effect:none;fill:#e3fae3;fill-opacity:1;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
        inkscape:label="cic-digital-llc" />
+    <path
+       d="M-1125.55 2030.9a6 6 0 0 1 6-6h148a6 6 0 0 1 6 6v108a6 6 0 0 1-6 6h-148a6 6 0 0 1-6-6z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#e3fae3"
+       id="path128"
+       style="opacity:1;stroke:#000000;stroke-opacity:1;font-variation-settings:normal;vector-effect:none;fill:#e3fae3;fill-opacity:1;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       transform="translate(3179.1826,787.48839)"
+       inkscape:label="fight-fight-fight-llc" />
+    <path
+       d="m 2061.7498,3144.356 a 4.1685043,5.783449 0 0 1 4.1684,-5.7834 h 190.8203 a 4.1685043,5.783449 0 0 1 4.1684,5.7834 v 104.1022 a 4.1685043,5.783449 0 0 1 -4.1684,5.7834 h -190.8273 a 4.1685043,5.783449 0 0 1 -4.1685,-5.7834 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#cfe4ff"
+       id="path14"
+       style="opacity:1;stroke:#000000;stroke-opacity:1"
+       inkscape:label="trump-memecoin" />
+    <path
+       d="m 2570.5303,2959.2499 a 7.1810538,6 0 0 1 7.181,-6 h 206.4553 a 7.1810538,6 0 0 1 7.1811,6 v 144 a 7.1810538,6 0 0 1 -7.1811,6 h -206.4553 a 7.1810538,6 0 0 1 -7.181,-6 z"
+       stroke="#ced4db"
+       stroke-width="2"
+       fill="#cfe4ff"
+       id="path556"
+       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#cfe4ff;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       inkscape:label="trump-billionaires-club" />
+    <path
+       d="m 2492.9388,2756.3884 a 7.012503,6 0 0 1 7.0125,-6 h 172.9751 a 7.012503,6 0 0 1 7.0125,6 v 108 a 7.012503,6 0 0 1 -7.0125,6 h -172.9751 a 7.012503,6 0 0 1 -7.0125,-6 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#e3fae3"
+       id="path128-9"
+       style="font-variation-settings:normal;vector-effect:none;fill:#e3fae3;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+       inkscape:label="freedom45games-llc" />
+    <path
+       d="M-1428.05 2166.33a6 6 0 0 1 6-6h166.67a6 6 0 0 1 6 6v57.12a6 6 0 0 1-6 6h-166.66a6 6 0 0 1-6-6z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#ffd9d9"
+       id="path558"
+       style="opacity:1;stroke:#000000;stroke-opacity:1"
+       transform="translate(3179.1826,787.48839)"
+       inkscape:label="magic-eden" />
+    <path
+       d="M-1689.35 2156.7a6 6 0 0 1 6-6h130.62a6 6 0 0 1 6 6v76.38a6 6 0 0 1-6 6h-130.62a6 6 0 0 1-6-6z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#cfe4ff"
+       id="path564"
+       style="opacity:1;stroke:#000000;stroke-opacity:1"
+       transform="translate(3179.1826,787.48839)"
+       inkscape:label="trump-wallet" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2076.4826,3138.4184 c -7.2364,-98.0543 -236.015,-26.0991 -236.01,-121.48"
+       id="path98891"
+       inkscape:label="trump-memecoin-magic-eden"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 1751.1376,2982.3784 -118.685,0"
+       id="path99031"
+       inkscape:label="magic-eden-trump-wallet"
+       sodipodi:nodetypes="cc" />
   </g>
   <g
      inkscape:groupmode="layer"
      id="layer2"
-     inkscape:label="Arrows">
+     inkscape:label="Arrows"
+     style="display:inline;stroke-width:1;stroke-dasharray:none">
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:;stop-color:#000000;stop-opacity:1;marker-start:url(#marker18041)"
+       d="m 2260.9069,3239.9582 c 115.7725,0.2337 232.5334,-78.5149 308.6234,-180.3331"
+       id="path96649"
+       sodipodi:nodetypes="cc"
+       inkscape:label="trump-billionaires-club-trump-memecoin" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2769.7026,2291.4184 c 4.67,222.2055 -74.9236,513.5855 -74.9236,660.8315"
+       id="path93807"
+       sodipodi:nodetypes="cc"
+       inkscape:label="bill-zanker-trump-billionaires-club" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:#e3fae3;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2133.6326,2626.9484 v 185.44"
+       id="path67038"
+       inkscape:label="celebration-cards-llc-fight-fight-fight-llc"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
        d="m 2517.8586,201.93059 c 26.1859,-14.75558 60.211,-6.27534 86.5737,-20.21888"
        id="path18025"
        inkscape:label="donald-trump-melania-trump"
        sodipodi:nodetypes="cc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2623.0611,201.91593 c 0,90.29208 -97.1244,158.4121 -97.1244,250.75581"
        id="path25117"
        sodipodi:nodetypes="cc"
        inkscape:label="donald-trump-donald-trump-jr" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2635.5,208.34451 c 0.3529,77.75828 28.2526,153.79377 28.2526,246.17388"
        id="path28372"
        inkscape:label="donald-trump-eric-trump"
        sodipodi:nodetypes="cc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2645.5,211.94096 c -7.9122,95.62438 140.1826,179.29806 153.3303,242.44357"
        id="path28494"
        sodipodi:nodetypes="cc"
        inkscape:label="donald-trump-barron-trump" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2511.5987,261.52639 c 132.5141,31.6265 242.0812,102.45359 278.7796,207.33329"
        id="path28607"
        inkscape:label="melania-trump-barron-trump"
        sodipodi:nodetypes="cc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2953.9626,882.10839 c 67.9011,-0.485 98.3156,20 170.7,20"
        id="path29991"
        inkscape:label="djt-revocable-trust-trump-organization"
        sodipodi:nodetypes="cc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2873.9626,962.10839 c 0,22.82396 -18.545,35.00057 -18.545,57.76001"
        id="path30670"
        sodipodi:nodetypes="cc"
        inkscape:label="djt-revocable-trust-djt-holdings-managing-member-llc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2792.4626,927.88839 c -129.02,17.35 -168.7225,159.78691 -166.9636,236.83001"
        id="path31000"
        sodipodi:nodetypes="cc"
        inkscape:label="djt-revocable-trust-djt-holdings-llc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2855.4176,1118.0084 c 0.465,19.5711 -146.3445,19.5711 -171.285,45.72"
        id="path31234"
        sodipodi:nodetypes="cc"
        inkscape:label="djt-holdings-managing-member-llc-djt-holdings-llc" />
     <path
-       style="font-variation-settings:normal;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041-7);stop-color:#000000"
+       style="font-variation-settings:normal;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000"
        d="m 2855.4195,1118.0084 c -0.3307,24.1342 104.0676,24.1342 121.8031,56.3799"
        id="path31234-8"
        sodipodi:nodetypes="cc"
        inkscape:label="djt-holdings-managing-member-llc-dttm-operations-managing-member-corp" />
     <path
-       style="font-variation-settings:normal;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.999999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041-7-2);stop-color:#000000"
+       style="font-variation-settings:normal;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7-2);stop-color:#000000"
        d="m 2674.7914,1285.6957 c -0.4999,27.1931 157.3087,27.1931 184.1178,63.5258"
        id="path31234-8-3"
        sodipodi:nodetypes="cc"
        inkscape:label="djt-holdings-llc-dttm-operations-llc" />
     <path
-       style="font-variation-settings:normal;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.999999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041-7-2-9);stop-color:#000000"
+       style="font-variation-settings:normal;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7-2-9);stop-color:#000000"
        d="m 2918.8963,1276.2553 c 0.1027,31.2864 -32.3234,31.2864 -37.8321,73.0881"
        id="path31234-8-3-3"
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-managing-member-corp-dttm-operations-llc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;display:inline;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2542.1626,571.06839 c 28.5994,45.40365 197.3915,124.17815 263.0037,157.94323 33.6783,17.33143 67.9386,27.46271 68.7963,73.09677"
        id="path31702"
        inkscape:label="donald-trump-jr-djt-revocable-trust"
        sodipodi:nodetypes="csc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 3245.5,1568.846 c -10.5674,-25.2622 -67.8324,-29.4969 -86.5163,-3.7679"
        id="path31806"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-zach-witkoff" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 3245.5,1568.846 c -10.5674,-41.7622 -200.2435,-53.2907 -226.9274,-10.5617"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       d="m 3245.5,1568.846 c -10.5674,-41.7622 -199.5719,-53.6924 -226.2558,-10.9634"
        id="path31912"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-alex-witkoff" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 1253.3626,2071.9773 -1.52,73.4477"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       d="m 1253.3376,2070.3983 -1.495,75.0267"
        id="path31914"
-       inkscape:label="weike-sun-justin-sun" />
+       inkscape:label="weike-sun-justin-sun"
+       sodipodi:nodetypes="cc" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
        d="m 2934.6726,800.70839 c 5.2883,-94.22591 40.5373,-151.2775 51.05,-203.96 30.0046,-150.36256 -77.4471,-194.2918 -173.5747,-237.96408 -87.4609,-39.73483 -156.1346,-51.0648 -156.4053,-146.85592"
        id="path33930"
        sodipodi:nodetypes="cssc"
        inkscape:label="djt-revocable-trust-donald-trump" />
     <path
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#e7f9e7;fill-opacity:0.16862746;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;fill:#e7f9e7;fill-opacity:0.168627;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
        d="m 2947.8126,1390.4584 c 206.3068,-87.0215 260.1219,-244.498 256.85,-428.35001"
        id="path56977"
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-llc-trump-organization" />
     <path
-       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;display:inline;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
        d="m 3265.4426,963.11839 c 0.9799,523.72801 -509.53,518.80091 -511.81,750.62001"
        id="path60035"
        sodipodi:nodetypes="cc"
        inkscape:label="trump-organization-cic-digital-llc" />
     <path
-       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1;marker-start:url(#marker18041)"
-       d="m 2828.9544,1471.5284 c -560.227,589.7139 -699.2585,872.0587 -695.3218,1035.42"
+       style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2828.878,1471.5307 c -516.9618,588.3636 -645.2561,870.0619 -641.6235,1033.0491"
        id="path60643"
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-llc-celebration-cards-llc" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2134.6905,2932.5743 c 0.2324,61.4024 26.8118,134.1853 26.6378,205.9983"
+       id="path68997"
+       sodipodi:nodetypes="cc"
+       inkscape:label="fight-fight-fight-llc-trump-memecoin" />
+    <g
+       id="g75896"
+       inkscape:label="g75896">
+      <path
+         style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+         d="m 2260.9069,3196.4071 c 109.8257,-5.6437 437.9684,-1185.449 492.2157,-1357.4887"
+         id="path74595"
+         inkscape:label="trump-memecoin-cic-digital-llc"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+         d="m 2349.8058,3067.9493 c 50.6009,-134.7349 -59.9784,-169.442 -135.1693,-170.3717"
+         id="path74634"
+         sodipodi:nodetypes="cc"
+         inkscape:label="trump-memecoin-fight-fight-fight-llc" />
+    </g>
+    <path
+       style="font-variation-settings:normal;display:inline;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2792.9626,908.62839 c -233.6611,-6.58 -498.565,490.88001 -62.83,805.90001"
+       id="path77062"
+       sodipodi:nodetypes="cc"
+       inkscape:label="djt-revocable-trust-cic-digital-llc" />
+    <g
+       id="g79782">
+      <path
+         style="opacity:1;font-variation-settings:normal;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+         d="m -918.3014,2433.6299 c 263.87727,0 268.12519,-609.2554 -47.2486,-654.1699"
+         id="path79442"
+         sodipodi:nodetypes="cc"
+         transform="translate(3179.1826,787.48839)"
+         inkscape:label="trump-memecoin-celebration-cards-llc" />
+      <path
+         style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+         d="M 2372.7905,2661.8312 C 2268.055,2549.0973 2705.6009,2046.339 2711.9826,1838.9584"
+         id="path79607"
+         sodipodi:nodetypes="cc"
+         inkscape:label="trump-memecoin-cic-digital-llc-2" />
+    </g>
+    <path
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#aaaaaa;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99998, 5.99998;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2133.6124,2457.5714 c 0,47.7536 0,47.7536 0,47.7536"
+       id="path85942"
+       inkscape:label="unknown-1-celebration-cards-llc" />
+    <path
+       style="display:inline;fill:none;fill-opacity:1;stroke:#aaaaaa;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7-5);stop-color:#000000"
+       d="m 2587.107,2711.46 c 0,38.4911 0,38.4911 0,38.4911"
+       id="path85942-9"
+       inkscape:label="unknown-2-freedom45games-llc" />
+    <path
+       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2719.8226,2264.4718 c -208.2388,119.28 -335.6766,607.5947 -506.19,607.9166"
+       id="path90654"
+       sodipodi:nodetypes="cc"
+       inkscape:label="bill-zanker-fight-fight-fight-llc" />
+    <path
+       style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7);stop-color:#000000;stop-opacity:1"
+       d="m 2586.9388,2871.3884 c 0,41.87 75.8414,20.8378 75.8414,81.8615"
+       id="path94033"
+       sodipodi:nodetypes="cc"
+       inkscape:label="freedom45games-llc-trump-billionaires-club" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer5"
+     inkscape:label="Misc">
+    <path
+       d="M-1686.66 2132.27a6 6 0 0 1 6-6h125.23a6 6 0 0 1 6 6v125.24a6 6 0 0 1-6 6h-125.23a6 6 0 0 1-6-6z"
+       fill="url(#d)"
+       id="path1004"
+       style="opacity:1;stroke:none;stroke-opacity:1"
+       transform="translate(3179.1826,787.48839)"
+       inkscape:label="cancel" />
   </g>
 </svg>

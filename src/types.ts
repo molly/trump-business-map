@@ -16,6 +16,7 @@ export interface Node {
   date_end: string | null
   date_note: string | null
   notes: string | null
+  read_more: string | null
 }
 
 export interface Edge {
