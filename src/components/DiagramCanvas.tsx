@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef } from "preact/compat";
 import svgPanZoom from "svg-pan-zoom";
+import type { EdgeCategory } from "../edgeCategories";
 import { NODE_TYPES } from "../nodeTypes";
 import type { EdgeLabel, LabelNode, PortraitNode } from "../types";
 
@@ -107,6 +108,7 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
 
 const EDGE_COLOR_DIM = "#777";
 const EDGE_COLOR_LIT = "#000";
+const EDGE_OPACITY_OFF = 0.15;
 
 type EdgeElMap = Map<string, { path: SVGPathElement; text: SVGTextElement | null }>;
 
@@ -194,6 +196,7 @@ interface Props {
   portraitNodes: PortraitNode[];
   labelNodes: LabelNode[];
   edgeLabels: EdgeLabel[];
+  enabledCategories: Set<EdgeCategory>;
   nodeIds: Set<string>;
   onNodeClick: (id: string | null) => void;
   onRegisterPanTo: (fn: (id: string) => void) => void;
@@ -206,6 +209,7 @@ export const DiagramCanvas = memo(function DiagramCanvas({
   portraitNodes,
   labelNodes,
   edgeLabels,
+  enabledCategories,
   nodeIds,
   onNodeClick,
   onRegisterPanTo,
@@ -409,6 +413,19 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       }
     }
   }, [selectedNodeId, searchMatches, edgeLabels]);
+
+  // ── Category filter: fade edges of toggled-off categories ──────────────────
+  useEffect(() => {
+    for (const edge of edgeLabels) {
+      const els = edgeEls.current.get(edge.id);
+      if (!els) continue;
+      // Uncategorized edges (category === null) are always shown.
+      const on = !edge.category || enabledCategories.has(edge.category);
+      const opacity = on ? "" : String(EDGE_OPACITY_OFF);
+      els.path.style.opacity = opacity;
+      if (els.text) els.text.style.opacity = opacity;
+    }
+  }, [enabledCategories, edgeLabels, svgContent]);
 
   return (
     <div class="diagram-wrapper">

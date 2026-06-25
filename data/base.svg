@@ -162,15 +162,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="0.70710678"
-     inkscape:cx="1612.2035"
-     inkscape:cy="2468.5098"
+     inkscape:zoom="1"
+     inkscape:cx="2608.5"
+     inkscape:cy="2397.5"
      inkscape:window-width="2560"
      inkscape:window-height="1387"
      inkscape:window-x="2560"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
-     inkscape:current-layer="layer3" />
+     inkscape:current-layer="layer2" />
   <g
      inkscape:groupmode="layer"
      id="layer1"
@@ -230,24 +230,11 @@
        id="path16"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-467.1-190l11.4 11.4 13.6 12.5 15.66 13.22 17.93 13.9 20.34 14.47 22.8 14.8 25.12 14.86 27.07 14.52 28.46 13.77 29.08 12.6 28.9 11.1 27.94 9.42 12.02 3.65 31.5 8.48L-37.76 6l11.24 3.54 8.08 2.93 6.23 2.56 5 2.3 4.14 2.12 3.48 1.97 3 1.86L6 25.05l2.28 1.7 2 1.63 1.8 1.6 1.6 1.54 1.45 1.5 1.3 1.5 1.2 1.47 1.07 1.46.72 1.06"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path18"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-466.75-190.34l-.67.68-.48-.48.9-.45z"
        stroke="#3a414a"
        stroke-width=".05"
        fill="#3a414a"
        id="path20"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M24.88 52.12l-9.6-11.52 8.6-3.45z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path22"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-1022.07 678.4a6 6 0 0 1 6-6h257.33a6 6 0 0 1 6 6v107.7a6 6 0 0 1-6 6h-257.33a6 6 0 0 1-6-6z"
@@ -705,24 +692,11 @@
        id="path220"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="M-506.86 989.33l-368.43 694.43-105.94 230.13-41.2 94.96"
-       stroke="#979ea8"
-       stroke-linejoin="round"
-       fill="none"
-       id="path222"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="M-506.6 989.48l-.68-.36.67-1.26z"
        stroke="#979ea8"
        stroke-width=".05"
        fill="#979ea8"
        id="path224"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="M-1028.32 2022.4l1.43-14.92 8.5 3.7z"
-       stroke="#979ea8"
-       fill="#979ea8"
-       id="path226"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="M-562.7-238.37l-44.98 24.78-38 23.07-34.13 22.74-34.8 25.4-118.16 92.28-21.35 14.24-21.13 12.83-22.5 12.4-25.26 12.57-29.76 13.28-36.77 14.6-1.12.4-113.8 44.42-49.08 21.78-33.78 16.73-25.8 14.17-20.74 12.55-17.22 11.43-14.6 10.6-12.6 10-11 9.5-9.72 9.1-8.63 8.82-7.74 8.58-6.95 8.4-6.27 8.28-5.7 8.2-5.16 8.15-4.7 8.15-4.28 8.18-3.88 8.24-3.5 8.35-3.17 8.5-2.8 8.66-2.5 8.9-2.14 9.18-1.8 9.5-1.46 9.88-1.08 10.33-.68 10.86-.03 1.82"
@@ -3567,6 +3541,18 @@
        id="path94033"
        sodipodi:nodetypes="cc"
        inkscape:label="freedom45games-llc-trump-billionaires-club" />
+    <path
+       style="fill:#ffffff;fill-opacity:0;stroke:#000000;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 2711.2826,597.34839 c 119.971,164.57318 491.3673,173.82961 492.78,242.26"
+       id="path1476"
+       sodipodi:nodetypes="cc"
+       inkscape:label="eric-donjr-trump-organization" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-width:1;stroke-dasharray:8, 4;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 2672.5831,1776.9673 c -148.1356,364.6538 -399.8955,675.4495 -523.1347,1035.5865"
+       id="path6872"
+       inkscape:label="cic-digital-llc-fight-fight-fight-llc"
+       sodipodi:nodetypes="cc" />
   </g>
   <g
      inkscape:groupmode="layer"

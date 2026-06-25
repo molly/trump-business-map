@@ -7,7 +7,6 @@ Usage: python prepare_data.py
 
 import json
 import re
-import shutil
 import sqlite3
 from pathlib import Path
 
@@ -26,8 +25,14 @@ def fetch_all(query):
     return [dict(row) for row in conn.execute(query)]
 
 
+def normalize_node(node):
+    if node.get("image_path"):
+        node["image_path"] = "." + node["image_path"]
+    return node
+
+
 data = {
-    "nodes": fetch_all("SELECT * FROM nodes"),
+    "nodes": [normalize_node(n) for n in fetch_all("SELECT * FROM nodes")],
     "edges": fetch_all("SELECT * FROM edges"),
     "citations": fetch_all("SELECT * FROM citations"),
     "entity_citations": fetch_all("SELECT * FROM entity_citations"),

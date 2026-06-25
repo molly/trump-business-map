@@ -1,4 +1,5 @@
 import type { NodeType } from './nodeTypes'
+import type { EdgeCategory } from './edgeCategories'
 export type { NodeType }
 
 export interface Node {
@@ -17,6 +18,7 @@ export interface Node {
   date_note: string | null
   notes: string | null
   read_more: string | null
+  hide_label: number
 }
 
 export interface Edge {
@@ -33,6 +35,7 @@ export interface Edge {
   date_note: string | null
   label_x: number | null
   label_y: number | null
+  category: EdgeCategory | null
 }
 
 export interface EdgeLabel {
@@ -42,6 +45,7 @@ export interface EdgeLabel {
   label: string | null
   label_x: number | null
   label_y: number | null
+  category: EdgeCategory | null
 }
 
 export interface Citation {

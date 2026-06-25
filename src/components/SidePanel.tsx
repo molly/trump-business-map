@@ -1,8 +1,9 @@
 import { marked } from "marked";
 import { createPortal } from "preact/compat";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { ALL_EDGE_CATEGORIES } from "../edgeCategories";
 import { NODE_TYPES } from "../nodeTypes";
-import type { Citation, DiagramData, EntityCitation, Node } from "../types";
+import type { Citation, DiagramData, Edge, EntityCitation, Node } from "../types";
 
 interface Props {
   node: Node;
@@ -169,11 +170,27 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
 
   const edges = useMemo(() => {
     const unknownIds = new Set(data.nodes.filter((n) => n.type === "unknown").map((n) => n.id));
+    // Family relationships are pulled to the very top, ahead of everything else.
+    const familyRank = (e: Edge) => (e.category === "family" ? 0 : 1);
+    // Direction relative to the selected node: incoming first, then outgoing.
+    const dirRank = (e: Edge) => {
+      if (e.directionality === "none") return 3;
+      if (e.directionality === "bidirectional") return 2;
+      return e.target === node.id ? 0 : 1; // incoming (0) before outgoing (1)
+    };
+    // Group order, following the filter panel order; uncategorized last.
+    const groupRank = (e: Edge) => {
+      const i = e.category ? ALL_EDGE_CATEGORIES.indexOf(e.category) : -1;
+      return i === -1 ? ALL_EDGE_CATEGORIES.length : i;
+    };
     return data.edges
       .filter((e) => e.source === node.id || e.target === node.id)
       .sort((a, b) => {
         const aOther = a.source === node.id ? a.target : a.source;
         const bOther = b.source === node.id ? b.target : b.source;
+        if (familyRank(a) !== familyRank(b)) return familyRank(a) - familyRank(b);
+        if (dirRank(a) !== dirRank(b)) return dirRank(a) - dirRank(b);
+        if (groupRank(a) !== groupRank(b)) return groupRank(a) - groupRank(b);
         const aUnknown = unknownIds.has(aOther) ? 0 : 1;
         const bUnknown = unknownIds.has(bOther) ? 0 : 1;
         if (aUnknown !== bUnknown) return aUnknown - bUnknown;
