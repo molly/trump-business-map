@@ -749,6 +749,13 @@
   color: #7aaad4;
 }
 
+.citation-tooltip-note {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: #6b7280;
+  font-style: normal;
+}
+
 .citation-tooltip-context {
   margin: 6px 0 0;
   font-size: 10px;

@@ -36,6 +36,9 @@ export interface Edge {
   label_x: number | null
   label_y: number | null
   category: EdgeCategory | null
+  // For an edge whose label is drawn by another edge (shared label), the id of
+  // that other edge. Highlighting either edge lights the shared label.
+  label_via: string | null
 }
 
 export interface EdgeLabel {
@@ -46,6 +49,7 @@ export interface EdgeLabel {
   label_x: number | null
   label_y: number | null
   category: EdgeCategory | null
+  label_via: string | null
 }
 
 export interface Citation {
@@ -57,6 +61,7 @@ export interface Citation {
   publisher: string | null
   date_published: string | null
   quote: string | null
+  notes: string | null
   date_accessed: string | null
   archive_url: string | null
   archive_date: string | null
@@ -67,6 +72,9 @@ export interface EntityCitation {
   entity_type: 'node' | 'edge'
   entity_id: string
   context: string | null
+  // A quote specific to this use of the citation; overrides the shared
+  // citation-level quote when set.
+  quote: string | null
 }
 
 export interface DiagramData {

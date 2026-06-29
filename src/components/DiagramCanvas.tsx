@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef } from "preact/compat";
 import svgPanZoom from "svg-pan-zoom";
 import type { EdgeCategory } from "../edgeCategories";
+import { inlineMarkdownToRuns, markdownToPlainText, type MarkdownRun } from "../markdown";
 import { NODE_TYPES } from "../nodeTypes";
 import type { EdgeLabel, LabelNode, PortraitNode } from "../types";
 
@@ -17,22 +18,79 @@ function getElementTranslate(el: Element): [number, number] {
   return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
 }
 
-function splitLabel(label: string, maxChars: number): string[] {
-  if (label.length <= maxChars) return [label];
-  const words = label.split(" ");
-  const lines: string[] = [];
-  let cur = "";
-  for (const w of words) {
-    const next = cur ? `${cur} ${w}` : w;
-    if (cur && next.length > maxChars) {
-      lines.push(cur);
-      cur = w;
-    } else {
-      cur = next;
+// A "word" is a run of non-space text that may span style boundaries (e.g.
+// "**foo**bar"). length is the visible character count, used for wrapping.
+interface StyledWord {
+  runs: MarkdownRun[];
+  length: number;
+}
+
+function runsToWords(runs: MarkdownRun[]): StyledWord[] {
+  const words: StyledWord[] = [];
+  let cur: MarkdownRun[] = [];
+  let len = 0;
+  const flush = () => {
+    if (cur.length) words.push({ runs: cur, length: len });
+    cur = [];
+    len = 0;
+  };
+  for (const run of runs) {
+    for (const part of run.text.split(/(\s+)/)) {
+      if (part === "") continue;
+      if (/^\s+$/.test(part)) flush();
+      else {
+        cur.push({ text: part, bold: run.bold, italic: run.italic });
+        len += part.length;
+      }
     }
   }
-  if (cur) lines.push(cur);
+  flush();
+  return words;
+}
+
+function wrapWords(words: StyledWord[], maxChars: number): StyledWord[][] {
+  const lines: StyledWord[][] = [];
+  let line: StyledWord[] = [];
+  let len = 0;
+  for (const w of words) {
+    if (line.length && len + 1 + w.length > maxChars) {
+      lines.push(line);
+      line = [];
+      len = 0;
+    }
+    if (line.length) len += 1; // joining space
+    line.push(w);
+    len += w.length;
+  }
+  if (line.length) lines.push(line);
   return lines;
+}
+
+function styledTspan(run: MarkdownRun, text: string): SVGTSpanElement {
+  const ts = document.createElementNS(SVG_NS, "tspan") as SVGTSpanElement;
+  if (run.bold) ts.setAttribute("font-weight", "bold");
+  if (run.italic) ts.setAttribute("font-style", "italic");
+  ts.textContent = text;
+  return ts;
+}
+
+// Render a sequence of runs inline into `parent`, preserving their spacing.
+function appendRuns(parent: SVGTextElement | SVGTSpanElement, runs: MarkdownRun[]) {
+  if (runs.length === 1 && !runs[0].bold && !runs[0].italic) {
+    parent.textContent = runs[0].text;
+    return;
+  }
+  for (const run of runs) parent.appendChild(styledTspan(run, run.text));
+}
+
+// Render one wrapped line (list of words) into `parent`, spacing the words.
+function appendWords(parent: SVGTextElement | SVGTSpanElement, words: StyledWord[]) {
+  words.forEach((word, wi) => {
+    word.runs.forEach((run, ri) => {
+      const prefix = wi > 0 && ri === 0 ? " " : "";
+      parent.appendChild(styledTspan(run, prefix + run.text));
+    });
+  });
 }
 
 function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
@@ -63,23 +121,24 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     if (node.type === "unknown") continue;
 
     const labelStyle = NODE_TYPES[node.type]?.labelStyle;
+    const runs = inlineMarkdownToRuns(node.label);
 
     if (labelStyle === "person") {
       text.setAttribute("font-size", String(FONT_SIZE_PORTRAIT));
       text.setAttribute("x", String(cx));
       text.setAttribute("y", String(ry - FONT_SIZE_PORTRAIT * 0.25));
-      text.textContent = node.label;
+      appendRuns(text, runs);
     } else if (labelStyle === "group") {
       text.setAttribute("font-size", String(FONT_SIZE_GROUP));
       text.setAttribute("font-weight", "bold");
       text.setAttribute("x", String(cx));
       text.setAttribute("y", String(ry + rh * 0.03 + FONT_SIZE_GROUP));
-      text.textContent = node.label;
+      appendRuns(text, runs);
     } else {
       // business / intermediary: centered, multi-line if needed
       const lineHeight = FONT_SIZE_ENTITY * 1.3;
       const maxChars = Math.max(8, Math.floor(rw / (FONT_SIZE_ENTITY * 0.55)));
-      const lines = splitLabel(node.label, maxChars);
+      const lines = wrapWords(runsToWords(runs), maxChars);
       const totalTextH = (lines.length - 1) * lineHeight;
 
       text.setAttribute("font-size", String(FONT_SIZE_ENTITY));
@@ -88,13 +147,13 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
       text.setAttribute("y", String(ry + rh / 2 - totalTextH / 2));
 
       if (lines.length === 1) {
-        text.textContent = node.label;
+        appendWords(text, lines[0]);
       } else {
         lines.forEach((line, i) => {
           const ts = document.createElementNS(SVG_NS, "tspan") as SVGTSpanElement;
           ts.setAttribute("x", String(cx));
           ts.setAttribute("dy", i === 0 ? "0" : String(lineHeight));
-          ts.textContent = line;
+          appendWords(ts, line);
           text.appendChild(ts);
         });
       }
@@ -306,7 +365,7 @@ export const DiagramCanvas = memo(function DiagramCanvas({
 
       const img = document.createElement("img");
       img.src = node.image_path;
-      img.alt = node.label;
+      img.alt = markdownToPlainText(node.label);
       img.draggable = false;
       wrapper.appendChild(img);
 
@@ -405,10 +464,10 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       for (const edge of edgeLabels) {
         if (highlighted.has(edge.source) || highlighted.has(edge.target)) {
           const els = edgeEls.current.get(edge.id);
-          if (els) {
-            els.path.style.stroke = EDGE_COLOR_LIT;
-            if (els.text) els.text.style.fill = EDGE_COLOR_LIT;
-          }
+          if (els) els.path.style.stroke = EDGE_COLOR_LIT;
+          // The label may be drawn by another edge (shared label via label_via).
+          const labelEls = edgeEls.current.get(edge.label_via ?? edge.id);
+          if (labelEls?.text) labelEls.text.style.fill = EDGE_COLOR_LIT;
         }
       }
     }

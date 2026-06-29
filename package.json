@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "for f in tests/test_*.py; do python \"$f\" || exit 1; done && python tests/list_uncited_edges.py"
+    "tests": "for f in tests/test_*.py; do python \"$f\" || exit 1; done && python tests/list_uncited_edges.py"
   },
   "dependencies": {
     "marked": "^18.0.2",

@@ -2,6 +2,7 @@ import { marked } from "marked";
 import { createPortal } from "preact/compat";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { ALL_EDGE_CATEGORIES } from "../edgeCategories";
+import { markdownToPlainText, renderInlineMarkdown } from "../markdown";
 import { NODE_TYPES } from "../nodeTypes";
 import type { Citation, DiagramData, Edge, EntityCitation, Node } from "../types";
 
@@ -50,12 +51,14 @@ function formatCitationText(citation: Citation): string {
 function CitationLink({
   citation,
   context,
+  quote,
   tooltipId,
   activeTooltipId,
   setActiveTooltipId,
 }: {
   citation: Citation;
   context?: string | null;
+  quote?: string | null;
   tooltipId: string;
   activeTooltipId: string | null;
   setActiveTooltipId: (id: string | null) => void;
@@ -138,7 +141,10 @@ function CitationLink({
               )}
             </span>
           )}
-          {citation.quote && <blockquote class="citation-tooltip-quote">"{citation.quote}"</blockquote>}
+          {(quote ?? citation.quote) && (
+            <blockquote class="citation-tooltip-quote">"{quote ?? citation.quote}"</blockquote>
+          )}
+          {citation.notes && <p class="citation-tooltip-note">{citation.notes}</p>}
           {context && <p class="citation-tooltip-context">{context}</p>}
         </div>,
         document.body,
@@ -253,7 +259,11 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                 <div class="connection-main">
                   <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
                   <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
-                    {other?.label || otherId}
+                    {other?.label ? (
+                      <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(other.label) }} />
+                    ) : (
+                      otherId
+                    )}
                   </button>
                 </div>
               )}
@@ -266,10 +276,11 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                   dangerouslySetInnerHTML={{ __html: parseMarkdown(edge.description) }}
                 />
               )}
-              {cits.map(({ citation }) => (
+              {cits.map(({ ec, citation }) => (
                 <CitationLink
                   key={citation.id}
                   citation={citation}
+                  quote={ec.quote}
                   tooltipId={`edge-${edge.id}-${citation.id}`}
                   activeTooltipId={activeTooltipId}
                   setActiveTooltipId={setActiveTooltipId}
@@ -289,11 +300,15 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
       tabIndex={-1}
       onKeyDown={onKeyDown}
       role="complementary"
-      aria-label={`Details for ${node.label || node.id}`}
+      aria-label={`Details for ${node.label ? markdownToPlainText(node.label) : node.id}`}
     >
       <div class="panel-header-row">
         <div class="panel-header-text">
-          <span class="panel-entity-name">{node.label || node.id}</span>
+          {node.label ? (
+            <span class="panel-entity-name" dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(node.label) }} />
+          ) : (
+            <span class="panel-entity-name">{node.id}</span>
+          )}
           <div class="panel-header-meta">
             <NodeChip type={node.type} imagePath={node.image_path} />
             <span class="panel-type-label">{typeLabel}</span>
@@ -346,6 +361,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                     <CitationLink
                       citation={citation}
                       context={ec.context}
+                      quote={ec.quote}
                       tooltipId={`node-${ec.citation_id}`}
                       activeTooltipId={activeTooltipId}
                       setActiveTooltipId={setActiveTooltipId}

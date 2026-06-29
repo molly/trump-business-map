@@ -52,6 +52,7 @@ export function App() {
     label_x: e.label_x,
     label_y: e.label_y,
     category: e.category,
+    label_via: e.label_via,
   }))
 
   const categoryCounts = useMemo(() => {

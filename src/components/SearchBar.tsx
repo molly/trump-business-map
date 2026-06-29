@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'preact/hooks'
+import { renderInlineMarkdown } from '../markdown'
 import { NODE_TYPES } from '../nodeTypes'
 import type { Node } from '../types'
 
@@ -75,7 +76,7 @@ export function SearchBar({ nodes, onSelect, onSearch }: Props) {
               class="search-result"
               onMouseDown={() => handleSelect(node.id)}
             >
-              <span class="result-label">{node.label}</span>
+              <span class="result-label" dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(node.label) }} />
               <span
                 class="result-type"
                 style={`background:${NODE_TYPES[node.type]?.color};color:${NODE_TYPES[node.type]?.textColor}`}
