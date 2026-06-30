@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from "preact/compat";
+import { memo, useEffect, useMemo, useRef } from "preact/compat";
 import svgPanZoom from "svg-pan-zoom";
 import type { EdgeCategory } from "../edgeCategories";
 import { inlineMarkdownToRuns, markdownToPlainText, type MarkdownRun } from "../markdown";
@@ -199,6 +199,7 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
     if (!pathEl) continue;
 
     pathEl.style.stroke = EDGE_COLOR_DIM;
+    pathEl.style.cursor = "pointer";
 
     let textEl: SVGTextElement | null = null;
 
@@ -227,7 +228,9 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
       textEl.setAttribute("stroke-width", "5");
       textEl.setAttribute("stroke-linejoin", "round");
       textEl.setAttribute("paint-order", "stroke");
-      textEl.setAttribute("pointer-events", "none");
+      // Clickable to highlight the edge it labels (label may be shared via label_via).
+      textEl.setAttribute("data-edge-for", edge.label_via ?? edge.id);
+      textEl.style.cursor = "pointer";
       const lines = wrapLabel(edge.label);
       const lineHeight = 16;
       const startY = y - ((lines.length - 1) * lineHeight) / 2;
@@ -278,6 +281,31 @@ export const DiagramCanvas = memo(function DiagramCanvas({
   const panZoomRef = useRef<ReturnType<typeof svgPanZoom> | null>(null);
   const portraitDivs = useRef<Map<string, HTMLDivElement>>(new Map());
   const edgeEls = useRef<EdgeElMap>(new Map());
+
+  // Clicking an arrow or its label opens the panel for its shared-label group's
+  // common node: the single source of a fan-out (one source → many targets), the
+  // single target of a fan-in (many sources → one target), else the edge's source.
+  const edgePanelNode = useMemo(() => {
+    const ids = new Set(edgeLabels.map((e) => e.id));
+    const rootOf = (e: EdgeLabel) => (e.label_via && ids.has(e.label_via) ? e.label_via : e.id);
+
+    const groups = new Map<string, EdgeLabel[]>();
+    for (const e of edgeLabels) {
+      const key = rootOf(e);
+      const members = groups.get(key);
+      if (members) members.push(e);
+      else groups.set(key, [e]);
+    }
+
+    const result = new Map<string, string>();
+    for (const members of groups.values()) {
+      const sources = new Set(members.map((m) => m.source));
+      const targets = new Set(members.map((m) => m.target));
+      const node = sources.size === 1 ? members[0].source : targets.size === 1 ? members[0].target : members[0].source;
+      for (const m of members) result.set(m.id, node);
+    }
+    return result;
+  }, [edgeLabels]);
 
   // ── Update portrait overlay positions ──────────────────────────────────────
   const updatePortraits = () => {
@@ -401,6 +429,13 @@ export const DiagramCanvas = memo(function DiagramCanvas({
           onNodeClick(id);
           return;
         }
+        // An edge: the label carries data-edge-for, the arrow path carries the edge
+        // id. Either way, open its shared-label group's common node.
+        const edgeId = el.getAttribute?.("data-edge-for") ?? (id && edgePanelNode.has(id) ? id : null);
+        if (edgeId) {
+          onNodeClick(edgePanelNode.get(edgeId) ?? null);
+          return;
+        }
         el = el.parentElement;
       }
       onNodeClick(null);
@@ -421,7 +456,7 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       container.removeEventListener("click", onClick);
       container.removeEventListener("keydown", onKeyDown);
     };
-  }, [svgContent, nodeIds, onNodeClick]);
+  }, [svgContent, nodeIds, edgePanelNode, onNodeClick]);
 
   // ── Highlights ─────────────────────────────────────────────────────────────
   useEffect(() => {

@@ -174,35 +174,137 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
     setActiveTooltipId(null);
   }, [node.id]);
 
-  const edges = useMemo(() => {
+  // Edges touching this node, collapsed into shared-label groups. A multi-arrow
+  // (one relationship drawn to several nodes, e.g. x ↔ y and x ↔ z sharing one
+  // label) is stored as a root edge plus members whose `label_via` points to it.
+  // We render such a group as a single connection item listing every other node.
+  //
+  // A node also inherits the edges of its ancestor group nodes (chained via
+  // `parent`): a relationship attached to "Eric Trump and Donald Trump Jr."
+  // shows on each member's panel, tagged with the group it comes from. The edge's
+  // "self" endpoint is therefore the node itself or whichever ancestor group it
+  // touches, and direction/other-node are computed relative to that endpoint.
+  const edgeGroups = useMemo(() => {
+    const nodeById = new Map(data.nodes.map((n) => [n.id, n]));
     const unknownIds = new Set(data.nodes.filter((n) => n.type === "unknown").map((n) => n.id));
-    // Family relationships are pulled to the very top, ahead of everything else.
+
+    // Children index, used to expand a group into its non-group leaf members.
+    const childrenOf = new Map<string, Node[]>();
+    for (const n of data.nodes) {
+      if (!n.parent) continue;
+      const list = childrenOf.get(n.parent);
+      if (list) list.push(n);
+      else childrenOf.set(n.parent, [n]);
+    }
+    const leavesOf = (groupId: string): Node[] =>
+      (childrenOf.get(groupId) ?? []).flatMap((n) => (n.type === "group" ? leavesOf(n.id) : [n]));
+
+    // The node plus its unbroken chain of group ancestors. Value is the group an
+    // edge is inherited from (null = the node's own edge); index gives sort depth.
+    const provOf = new Map<string, Node | null>([[node.id, null]]);
+    const depthOf = new Map<string, number>([[node.id, 0]]);
+    let depth = 1;
+    let anc = node.parent ? nodeById.get(node.parent) : undefined;
+    while (anc && anc.type === "group") {
+      provOf.set(anc.id, anc);
+      depthOf.set(anc.id, depth++);
+      anc = anc.parent ? nodeById.get(anc.parent) : undefined;
+    }
+
+    // The endpoint of an edge that belongs to "us": the node itself if directly
+    // involved, otherwise the ancestor group it touches.
+    const selfOf = (e: Edge): string | null => {
+      if (e.source === node.id || e.target === node.id) return node.id;
+      if (provOf.has(e.source)) return e.source;
+      if (provOf.has(e.target)) return e.target;
+      return null;
+    };
+    const otherOf = (e: Edge) => (e.source === selfOf(e) ? e.target : e.source);
+
+    // Inherited edges sort after the node's own; family is pulled to the top of
+    // a node's own edges.
+    const inheritRank = (e: Edge) => depthOf.get(selfOf(e)!) ?? 0;
     const familyRank = (e: Edge) => (e.category === "family" ? 0 : 1);
-    // Direction relative to the selected node: incoming first, then outgoing.
+    // Direction relative to the self endpoint: incoming first, then outgoing.
     const dirRank = (e: Edge) => {
       if (e.directionality === "none") return 3;
       if (e.directionality === "bidirectional") return 2;
-      return e.target === node.id ? 0 : 1; // incoming (0) before outgoing (1)
+      return e.target === selfOf(e) ? 0 : 1; // incoming (0) before outgoing (1)
     };
     // Group order, following the filter panel order; uncategorized last.
     const groupRank = (e: Edge) => {
       const i = e.category ? ALL_EDGE_CATEGORIES.indexOf(e.category) : -1;
       return i === -1 ? ALL_EDGE_CATEGORIES.length : i;
     };
-    return data.edges
-      .filter((e) => e.source === node.id || e.target === node.id)
-      .sort((a, b) => {
-        const aOther = a.source === node.id ? a.target : a.source;
-        const bOther = b.source === node.id ? b.target : b.source;
-        if (familyRank(a) !== familyRank(b)) return familyRank(a) - familyRank(b);
-        if (dirRank(a) !== dirRank(b)) return dirRank(a) - dirRank(b);
-        if (groupRank(a) !== groupRank(b)) return groupRank(a) - groupRank(b);
-        const aUnknown = unknownIds.has(aOther) ? 0 : 1;
-        const bUnknown = unknownIds.has(bOther) ? 0 : 1;
-        if (aUnknown !== bUnknown) return aUnknown - bUnknown;
-        return (a.date_end ? 1 : 0) - (b.date_end ? 1 : 0);
-      });
-  }, [data.edges, data.nodes, node.id]);
+    const compare = (a: Edge, b: Edge) => {
+      if (inheritRank(a) !== inheritRank(b)) return inheritRank(a) - inheritRank(b);
+      if (familyRank(a) !== familyRank(b)) return familyRank(a) - familyRank(b);
+      if (dirRank(a) !== dirRank(b)) return dirRank(a) - dirRank(b);
+      if (groupRank(a) !== groupRank(b)) return groupRank(a) - groupRank(b);
+      const aUnknown = unknownIds.has(otherOf(a)) ? 0 : 1;
+      const bUnknown = unknownIds.has(otherOf(b)) ? 0 : 1;
+      if (aUnknown !== bUnknown) return aUnknown - bUnknown;
+      return (a.date_end ? 1 : 0) - (b.date_end ? 1 : 0);
+    };
+
+    const touching = data.edges.filter((e) => selfOf(e) !== null);
+    const ids = new Set(touching.map((e) => e.id));
+    // The edge that owns the shared label is the group root; `label_via` chains to it.
+    const rootOf = (e: Edge) => (e.label_via && ids.has(e.label_via) ? e.label_via : e.id);
+
+    const groups = new Map<string, Edge[]>();
+    for (const e of touching) {
+      const key = rootOf(e);
+      const members = groups.get(key);
+      if (members) members.push(e);
+      else groups.set(key, [e]);
+    }
+
+    const labelGroups = [...groups.entries()].map(([key, members]) => {
+      members.sort(compare);
+      const primary = members.find((m) => m.id === key) ?? members[0];
+      return { primary, members };
+    });
+
+    // Second pass: separate label_via bundles that describe the same relationship
+    // (same direction, label, category, description, dates and provenance) collapse
+    // under one heading — e.g. two "co-founded by" arrow groups become a single list.
+    const signature = (e: Edge) => {
+      const self = selfOf(e);
+      const isSource = e.source === self;
+      const dirLabel = isSource ? (e.label_to ?? e.label) : (e.label_from ?? e.label);
+      return JSON.stringify([
+        dirLabel,
+        e.directionality,
+        isSource,
+        e.category,
+        e.description,
+        e.date_start,
+        e.date_end,
+        self,
+      ]);
+    };
+    const merged = new Map<string, { primary: Edge; members: Edge[] }>();
+    for (const g of labelGroups) {
+      const sig = signature(g.primary);
+      const existing = merged.get(sig);
+      if (existing) existing.members.push(...g.members);
+      else merged.set(sig, { primary: g.primary, members: [...g.members] });
+    }
+
+    const list = [...merged.values()]
+      .map((g) => {
+        g.members.sort(compare);
+        // For an inherited edge, the other people in the provenance group the
+        // relationship is shared with (everyone but the node being viewed).
+        const prov = provOf.get(selfOf(g.primary)!) ?? null;
+        const sharedWith = prov ? leavesOf(prov.id).filter((n) => n.id !== node.id) : [];
+        return { ...g, sharedWith };
+      })
+      .sort((a, b) => compare(a.primary, b.primary));
+
+    return { list, selfOf };
+  }, [data.edges, data.nodes, node.id, node.parent]);
 
   const nodeCitations = useMemo(() => {
     const citationMap = new Map(data.citations.map((c) => [c.id, c]));
@@ -236,44 +338,87 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
   function renderConnections() {
     return (
       <ul class="connections-list">
-        {edges.map((edge) => {
-          const isSource = edge.source === node.id;
-          const isBidirectional = edge.directionality === "bidirectional";
-          const isOutgoing = edge.directionality !== "none" && isSource;
-          const isIncoming = edge.directionality !== "none" && !isSource;
-          const otherId = isSource ? edge.target : edge.source;
-          const other = nodeMap.get(otherId);
-          const cits = edgeCitationsMap.get(edge.id) ?? [];
-          const dirLabel = isSource ? (edge.label_to ?? edge.label) : (edge.label_from ?? edge.label);
+        {edgeGroups.list.map(({ primary, members, sharedWith }) => {
+          const self = edgeGroups.selfOf(primary)!;
+          const isSource = primary.source === self;
+          const isBidirectional = primary.directionality === "bidirectional";
+          const isOutgoing = primary.directionality !== "none" && isSource;
+          const isIncoming = primary.directionality !== "none" && !isSource;
+          const dirLabel = isSource ? (primary.label_to ?? primary.label) : (primary.label_from ?? primary.label);
           const arrow = isBidirectional ? "↔" : isOutgoing ? "→" : isIncoming ? "←" : null;
-          const isUnknown = other?.type === "unknown";
+          const primaryOtherId = isSource ? primary.target : primary.source;
+          const primaryUnknown = nodeMap.get(primaryOtherId)?.type === "unknown";
+          // The primary carries the relationship's shared date range / description,
+          // shown once below the node list. A member that differs (e.g. its own
+          // start date) shows that inline under its own node instead.
+          const primaryDateRange = formatDateRange(primary.date_start, primary.date_end);
+
+          // Merge citations across every member, keeping each source once.
+          const seen = new Set<string>();
+          const cits: { ec: EntityCitation; citation: Citation }[] = [];
+          for (const m of members) {
+            for (const c of edgeCitationsMap.get(m.id) ?? []) {
+              if (seen.has(c.citation.id)) continue;
+              seen.add(c.citation.id);
+              cits.push(c);
+            }
+          }
+
           return (
-            <li key={edge.id} class="connection-item">
+            <li key={primary.id} class="connection-item">
+              {sharedWith.length > 0 && (
+                <div class="connection-via">
+                  with{" "}
+                  {sharedWith.map((p, i) => (
+                    <span key={p.id}>
+                      {i > 0 && (i === sharedWith.length - 1 ? (sharedWith.length > 2 ? ", and " : " and ") : ", ")}
+                      <button class="connection-via-link" onClick={() => onNodeSelect(p.id)}>
+                        <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(p.label) }} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
               {dirLabel && (
                 <div class="connection-dir-label">
-                  <span class="connection-dir-arrow">{isUnknown ? "?" : arrow}</span>
+                  <span class="connection-dir-arrow">{primaryUnknown ? "?" : arrow}</span>
                   {dirLabel}
                 </div>
               )}
-              {!isUnknown && (
-                <div class="connection-main">
-                  <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
-                  <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
-                    {other?.label ? (
-                      <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(other.label) }} />
-                    ) : (
-                      otherId
+              {members.map((m) => {
+                const otherId = m.source === edgeGroups.selfOf(m) ? m.target : m.source;
+                const other = nodeMap.get(otherId);
+                if (other?.type === "unknown") return null;
+                const memberDateRange = formatDateRange(m.date_start, m.date_end);
+                const showDate = memberDateRange && memberDateRange !== primaryDateRange;
+                const showDesc = m.description && m.description !== primary.description;
+                return (
+                  <div key={m.id} class="connection-member">
+                    <div class="connection-main">
+                      <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
+                      <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
+                        {other?.label ? (
+                          <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(other.label) }} />
+                        ) : (
+                          otherId
+                        )}
+                      </button>
+                    </div>
+                    {showDate && <div class="connection-date-range">{memberDateRange}</div>}
+                    {showDesc && (
+                      <div
+                        class="connection-edge-description"
+                        dangerouslySetInnerHTML={{ __html: parseMarkdown(m.description!) }}
+                      />
                     )}
-                  </button>
-                </div>
-              )}
-              {formatDateRange(edge.date_start, edge.date_end) && (
-                <div class="connection-date-range">{formatDateRange(edge.date_start, edge.date_end)}</div>
-              )}
-              {edge.description && (
+                  </div>
+                );
+              })}
+              {primaryDateRange && <div class="connection-date-range">{primaryDateRange}</div>}
+              {primary.description && (
                 <div
                   class="connection-edge-description"
-                  dangerouslySetInnerHTML={{ __html: parseMarkdown(edge.description) }}
+                  dangerouslySetInnerHTML={{ __html: parseMarkdown(primary.description) }}
                 />
               )}
               {cits.map(({ ec, citation }) => (
@@ -281,7 +426,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                   key={citation.id}
                   citation={citation}
                   quote={ec.quote}
-                  tooltipId={`edge-${edge.id}-${citation.id}`}
+                  tooltipId={`edge-${primary.id}-${citation.id}`}
                   activeTooltipId={activeTooltipId}
                   setActiveTooltipId={setActiveTooltipId}
                 />
@@ -374,7 +519,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
         </div>
       )}
 
-      {edges.length > 0 && <div class="panel-connections">{renderConnections()}</div>}
+      {edgeGroups.list.length > 0 && <div class="panel-connections">{renderConnections()}</div>}
     </aside>
   );
 }

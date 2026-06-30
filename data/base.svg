@@ -218,6 +218,46 @@
          style="fill:context-stroke;fill-rule:evenodd;stroke:none"
          id="path18039-4-0" />
     </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-9"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-7" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-7-5-8-3"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-9-3-9-8" />
+    </marker>
   </defs>
   <sodipodi:namedview
      id="namedview1030"
@@ -229,15 +269,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="0.5"
-     inkscape:cx="3872"
-     inkscape:cy="1178"
+     inkscape:zoom="1"
+     inkscape:cx="3771"
+     inkscape:cy="1933.5"
      inkscape:window-width="2560"
-     inkscape:window-height="1270"
+     inkscape:window-height="1387"
      inkscape:window-x="0"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
-     inkscape:current-layer="layer2"
+     inkscape:current-layer="svg1028"
      showguides="false" />
   <g
      inkscape:groupmode="layer"
@@ -340,27 +380,6 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="path44" />
     <path
-       d="m 787.96,792.47 -0.95,-0.02 0.02,-0.5 h 0.96 z"
-       stroke="#3a414a"
-       stroke-width="0.05"
-       fill="#3a414a"
-       id="path50"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 493.24,1318.32 -0.94,0.03 -0.02,-0.53 h 0.95 z"
-       stroke="#3a414a"
-       stroke-width="0.05"
-       fill="#3a414a"
-       id="path66"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m -473.23,-232.55 2.86,2.83 3.93,3.57 4.88,4.08 6.17,4.72 7.98,5.6 10.6,6.8 14.73,8.58 21.77,11.48 36.23,17.2 95.57,40.2 161.33,65.25 147.38,59.19 18.3,9.1 14.52,8 12.1,7.35 10.42,6.93 9.12,6.65 8.1,6.44 4.13,3.5 4.4,4 4.27,4.22 4.13,4.42 4.02,4.7 3.94,5 3.88,5.4 3.86,5.85 3.86,6.46 3.93,7.2 4.03,8.22 4.25,9.68 4.68,11.95 5.6,16.35 10.2,34.88 17.45,60.92 7.22,21.03 4.77,12.4 23.07,53.9 36.62,76.23 114.63,227.06 21.84,50.98 16.5,43.52 13.26,39.97 10.92,38.23 9.08,37.51 7.4,37.6 5.9,38.3 4.38,39.56 2.84,41.37 1.17,43.8 -0.73,46.94 -2.9,50.9 -4.6,46.06"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path70"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m -472.9,-232.88 -0.65,0.68 -0.38,-0.37 0.7,-0.66 z"
        stroke="#3a414a"
        stroke-width="0.05"
@@ -368,44 +387,11 @@
        id="path72"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="m 469.18,1194.2 -3.07,-14.67 9.23,1 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path74"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 428.2,1744.76 -4.34,-0.1 -4.72,-0.3 -4.6,-0.48 -4.53,-0.67 -4.43,-0.83 -4.37,-1.03 -4.33,-1.2 -4.28,-1.4 -4.27,-1.58 -4.24,-1.8 -4.24,-1.98 -4.23,-2.2 -4.25,-2.46 -4.26,-2.7 -4.3,-3 -4.33,-3.3 -4.4,-3.6 -4.42,-4 -4.48,-4.4 -4.55,-4.84 -4.6,-5.34 -4.7,-5.9 -4.73,-6.54 -4.8,-7.22 -4.84,-8 -4.86,-8.86 -4.87,-9.8 -4.8,-10.84 -4.74,-11.94 -4.56,-13.12 -4.32,-14.34 -3.98,-15.54 -3.54,-16.67 -3,-17.7 -2.32,-18.46 -1.6,-18.97 -0.8,-19.17 v -19 l 0.78,-18.48 1.48,-17.7 2.1,-16.72 2.64,-15.58 3.06,-14.4 3.38,-13.18 3.63,-12.02 3.8,-10.92 3.9,-9.9 4,-8.96 4.03,-8.12 4.03,-7.34 4.05,-6.66 4,-6.05 4,-5.5 3.96,-5 3.95,-4.55 3.9,-4.16 3.88,-3.8 3.86,-3.47 3.83,-3.18 3.83,-2.9 3.82,-2.67 3.83,-2.43 3.85,-2.2 3.86,-2.03 3.9,-1.83 3.92,-1.64 3.97,-1.48 4.02,-1.3 4.1,-1.15 4.18,-0.98 4.28,-0.82 2.05,-0.3"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path94"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m 428.7,1744.3 v 0.94 h -0.52 l 0.02,-0.96 z"
        stroke="#3a414a"
        stroke-width="0.05"
        fill="#3a414a"
        id="path96"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 410.14,1256.94 -13.88,5.68 -0.7,-9.25 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path98"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 1206.45,1744.76 10.3,-0.22 10.08,-0.63 9.42,-0.98 8.86,-1.3 8.37,-1.6 7.92,-1.86 7.5,-2.1 7.18,-2.33 6.86,-2.55 6.58,-2.76 6.33,-2.98 6.1,-3.2 5.9,-3.4 5.73,-3.63 5.55,-3.85 5.4,-4.1 5.28,-4.37 5.16,-4.64 5.04,-4.93 4.94,-5.25 4.84,-5.6 4.74,-6 4.66,-6.4 4.57,-6.9 4.47,-7.38 4.38,-7.97 4.27,-8.6 4.16,-9.34 4,-10.14 3.85,-11.05 3.64,-12.07 3.4,-13.23 3.08,-14.54 2.7,-16.03 2.23,-17.7 1.64,-19.56 0.9,-21.67 v -24 l -1.13,-26.5 -2.47,-29.2 -4.06,-32.03 -5.9,-34.8 -7.96,-37.45 -10.2,-39.7 -12.5,-41.36 -14.72,-42.27 -16.76,-42.3 -18.45,-41.45 -19.73,-39.77 -20.6,-37.46 -21,-34.73 -21.1,-31.75 -20.86,-28.74 -20.42,-25.8 -19.86,-23 -19.2,-20.45 -18.48,-18.1 -17.77,-16.02 -17.06,-14.1 -16.38,-12.45 -15.74,-10.95 -15.15,-9.62 -14.6,-8.43 -14.08,-7.37 -13.63,-6.4 -13.22,-5.57 -12.84,-4.77 -12.5,-4.06 -12.24,-3.42 -11.97,-2.8 -11.75,-2.25 -11.58,-1.7 -11.43,-1.2 -6.17,-0.4"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path102"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 1206.47,1745.23 h -0.53 v -0.94 l 0.52,-0.02 z"
-       stroke="#3a414a"
-       stroke-width="0.05"
-       fill="#3a414a"
-       id="path104"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="m 888.17,731 14.42,-4.15 -0.33,9.27 z"
@@ -435,24 +421,11 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="path118" />
     <path
-       d="m 1206.3,1721.25 2.03,-2.02 2.28,-2.48 2.2,-2.6 2.13,-2.72 2.04,-2.86 1.97,-3.02 1.9,-3.2 1.82,-3.4 1.76,-3.6 1.68,-3.88 1.6,-4.15 1.5,-4.48 1.43,-4.85 1.3,-5.3 1.18,-5.78 1.03,-6.37 0.82,-7.07 0.6,-7.88 0.28,-8.88 -0.1,-10.07 -0.6,-11.53 -1.24,-13.35 -2.13,-15.64 -3.33,-18.58 -5,-22.4 -7.35,-27.55 -10.83,-34.63 -16.1,-44.77 -24.47,-60.05 -38.94,-85.1 -68.5,-134.26 L 859.05,806.2"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path122"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m 1206.64,1721.58 -0.7,0.7 v -1.34 l 0.03,-0.03 z"
        stroke="#3a414a"
        stroke-width="0.05"
        fill="#3a414a"
        id="path124"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 851.8,793.35 11.03,10.17 -8.08,4.54 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path126"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="m -828.94,1853.63 0.4,0.34"
@@ -677,19 +650,6 @@
        id="path292"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="m 688.44,1390.05 -0.25,-65.78 -3.67,-79.98 -6.86,-78.1 -9.96,-76.48 -13,-75.12 -16.02,-73.98 -19.06,-73.05 -22.14,-72.33 -25.32,-71.8 -28.6,-71.42 -32.06,-71.24 -35.7,-71.18 -39.55,-71.3 -43.7,-71.52 -48.2,-71.88 -53,-72.35 -58.26,-72.9 -64,-73.52 -70.19,-74.15 -77,-74.8 -84.4,-75.37 -92.4,-75.8 -79.67,-60.5"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path294"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 688.5,1404.8 -4.7,-14.23 9.28,-0.04 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path296"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m -234.27,-284.87 -0.58,0.76 -0.13,-0.1 v -1.2 z"
        stroke="#3a414a"
        stroke-width="0.05"
@@ -697,24 +657,11 @@
        id="path298"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="m -503.8,-578.45 0.36,2.25 0.55,2.8 0.7,2.84 0.83,2.9 1,3.02 1.18,3.1 1.4,3.23 1.6,3.37 1.9,3.55 2.2,3.75 2.57,4 3.03,4.3 3.57,4.65 4.26,5.08 5.13,5.6 6.23,6.28 7.7,7.14 9.7,8.27 12.62,9.84 16.97,12.14 24.25,15.85 38.6,22.95 83.7,44.94 41.75,21.25 31.2,16.57 34.23,20.07 37.52,24.18 41,28.9 44.57,34.3 47.97,40.2 50.98,46.54 53.3,52.87 54.52,58.8 54.45,63.92 8.94,11 49.22,63.86 49.28,69.77 48.57,75.26 47.03,80.04 44.7,83.94 41.68,86.8 38.04,88.6 34,89.3 29.72,89.06 25.33,88.03 20.95,86.34 16.75,84.17 12.72,81.64 8.92,78.94 5.38,76.1 2.12,73.28 -0.92,70.47 -0.1,2.48"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path300"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m -503.32,-578.5 -0.94,0.14 -0.06,-0.42 0.9,-0.33 z"
        stroke="#3a414a"
        stroke-width="0.05"
        fill="#3a414a"
        id="path302"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 699.5,1404.84 -4.08,-14.44 9.27,0.37 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path304"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="m -1451.17,403.3 h -81"
@@ -744,25 +691,6 @@
        id="path314"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="m 266.35,1280.84 0.62,9.98 0.95,9.12 1.5,9.98 5.24,31.4 1.35,12.9 1.1,17.5 0.53,28.6 -0.35,27.13"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path318"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 266.02,1266.07 4.95,14.16 -9.27,0.2 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path320"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 277.28,1427.44 v 0.5"
-       stroke="#3a414a"
-       fill="none"
-       id="path322"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m -1456.56,516.5 a 6,6 0 0 1 6,-6 h 185.1 a 6,6 0 0 1 6,6 v 44.76 a 6,6 0 0 1 -6,6 h -185.1 a 6,6 0 0 1 -6,-6 z M 435.07,1920.9 a 6,6 0 0 1 6,-6 h 185.1 a 6,6 0 0 1 6,6 v 44.76 a 6,6 0 0 1 -6,6 h -185.1 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
@@ -788,39 +716,6 @@
        stroke="#3a414a"
        fill="#3a414a"
        id="path330"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 13.26,1173.82 1.1,11.52 1.62,11.8 1.93,10.7 2.2,9.75 2.4,8.94 2.6,8.26 2.76,7.68 2.93,7.17 3.07,6.72 3.24,6.35 3.4,6 3.56,5.73 3.72,5.48 3.9,5.25 4.12,5.06 4.33,4.9 4.58,4.77 4.87,4.67 5.2,4.57 5.58,4.5 6.04,4.5 6.58,4.46 7.3,4.52 8.2,4.6 9.44,4.8 11.32,5.16 14.73,5.98 27.88,9.9 40.42,13.95 10.65,4.32 7.47,3.4 5.78,2.95 4.74,2.66 4,2.47 3.42,2.33 3,2.22 2.68,2.16 2.38,2.1 2.15,2.07 1.96,2.03 1.8,2.02 1.63,2.02 1.5,2.02 1.4,2.04 1.28,2.07 1.2,2.1 1.1,2.16 1,2.2 0.95,2.3 0.85,2.36 0.78,2.46 0.7,2.58 0.6,2.72 0.52,2.87 0.42,3.06 v 0.07"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path334"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 12.42,1159.08 5.44,13.98 -9.26,0.53 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path336"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 276.23,1435.26 0.05,0.5 M 250.8,1015.62 v 21 a 6,6 0 0 0 6,6 h 123.9 a 6,6 0 0 0 6,-6 v -24.55"
-       stroke="#3a414a"
-       fill="none"
-       id="path338"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 250.8,1015.12 h 0.47 v 0.5 h -0.95 v -0.52 z m 135.9,-3.55 h 0.48 v 0.5 h -0.95 v -0.52 z"
-       stroke="#3a414a"
-       stroke-width="0.05"
-       fill="#3a414a"
-       id="path340"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 806.05,792.44 -0.95,0.04 -0.02,-0.54 h 0.95 z"
-       stroke="#3a414a"
-       stroke-width="0.05"
-       fill="#3a414a"
-       id="path344"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="m -1048.68,-401.13 -0.06,3.1 -0.22,3.3 -0.35,3.1 -0.46,2.92 -0.55,2.75 -0.67,2.64 -0.75,2.53 -0.85,2.48 -0.95,2.43 -1.07,2.4 -1.2,2.4 -1.35,2.45 -1.55,2.5 -1.8,2.66 -2.14,2.87 -2.68,3.3 -3.77,4.22 -19.6,20.42 -2.7,3.3 -2.13,2.86 -1.8,2.65 -1.54,2.5 -1.36,2.45 -1.2,2.4 -1.07,2.4 -0.96,2.44 -0.85,2.47 -0.76,2.55 -0.5,2.07"
@@ -1342,24 +1237,11 @@
        id="path602"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="m -20.9,893.12 9.42,4.56 9.25,4.96 8.7,5.15 8.23,5.34 7.8,5.55 7.44,5.76 7.1,6 6.83,6.3 6.56,6.56 6.34,6.9 6.14,7.27 5.98,7.7 5.82,8.18 5.7,8.77 5.57,9.45 5.5,10.27 5.43,11.26 5.4,12.52 5.42,14.13 5.5,16.36 5.68,19.68 6.24,25.57 8.76,44.2 16.03,86.9 4.65,19.05 3.92,13.58 3.56,10.6 3.34,8.7 3.17,7.38 3.07,6.37 3,5.6 2.93,4.95 2.9,4.46 2.86,4.04 2.85,3.7 2.86,3.38 2.87,3.12 2.9,2.9 2.94,2.7 2.98,2.52 3.04,2.36 3.1,2.2 3.2,2.1 3.32,1.95 3.42,1.84 1.97,0.96 138.1,65.7 35.23,14.35 28.87,10.35 25.76,8.03 24.06,6.4 23.1,5.12 22.7,4.03 22.66,3.06 22.93,2.1 23.5,1.2 h 0.6"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path604"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m -21.1,893.55 -1.07,-0.5 1.44,-0.26 z"
        stroke="#3a414a"
        stroke-width="0.05"
        fill="#3a414a"
        id="path606"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 601.08,1467.52 -14.34,4.42 0.14,-9.27 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path608"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        d="m -1884.4,1227.2 3.74,3.65 4.57,4.1 5.14,4.2 5.77,4.35 6.6,4.53 7.56,4.76 8.83,5.05 10.5,5.45 12.9,6 16.63,6.9 24.14,8.84 98,32.34 4.35,1.74 1.6,0.7 1.63,0.8 1.68,0.9 1.72,1 1.77,1.17 1.85,1.3 1.9,1.5 2,1.7 2.1,1.93 2.2,2.2 2.34,2.56 2.5,2.94 2.63,3.42 2.83,4 3.05,4.73 3.3,5.6 3.6,6.7 3.88,8.13 4.26,9.9 4.65,12.2 5.03,15.13 5.4,18.8 5.65,23.25 5.57,27.97 4.92,31.5 3.58,31.4 1.9,26.13 0.13,4.68"
@@ -2569,37 +2451,11 @@
        id="path990"
        style="stroke:#000000;stroke-opacity:1" />
     <path
-       d="m 174.38,830.1 158.07,-0.27 29.34,1.8 21.86,2.3 17.72,2.6 15.04,2.86 13.13,3.06 11.73,3.27 10.63,3.45 9.78,3.64 9.07,3.8 8.5,4 8.05,4.2 7.65,4.43 7.33,4.65 7.07,4.9 6.85,5.2 6.67,5.53 6.52,5.88 6.4,6.3 6.36,6.75 6.3,7.3 6.25,7.9 6.27,8.62 6.3,9.46 6.32,10.46 6.38,11.63 6.48,13.07 6.6,14.8 6.7,16.95 6.82,19.64 6.95,23.06 7.05,27.54 7.1,33.5 7.03,41.74 6.7,53.5 5.9,71.1 4.05,99.34 0.45,27.87"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path992"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 159.62,830.13 14.25,-4.66 0.02,9.27 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path994"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
        d="m 652.28,1406.45 h -0.95 v -0.5 l 0.94,-0.02 z"
        stroke="#3a414a"
        stroke-width="0.05"
        fill="#3a414a"
        id="path996"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 586.32,1450.9 -5.88,-0.37 -10.8,-1.14 -10.53,-1.56 -10.3,-1.97 -10.08,-2.36 -9.82,-2.73 -9.58,-3.12 -9.32,-3.46 -9.06,-3.82 -8.8,-4.14 -8.53,-4.46 -8.25,-4.77 -8,-5.06 -7.7,-5.35 -7.4,-5.64 -7.14,-5.9 -6.83,-6.16 -6.54,-6.4 -6.25,-6.66 -5.95,-6.9 -5.64,-7.1 -5.35,-7.36 -5.03,-7.56 -4.7,-7.8 -4.4,-8 -4.06,-8.15 -3.56,-7.98 -3.42,-8.65 -3.3,-9.44 -3.13,-10.4 -2.98,-11.62 -2.8,-13.15 -2.56,-15.17 -2.26,-18.02 -1.87,-22.4 -1.25,-30.58 0.34,-67.84 1,-64.6"
-       stroke="#3a414a"
-       stroke-linejoin="round"
-       fill="none"
-       id="path998"
-       style="stroke:#000000;stroke-opacity:1" />
-    <path
-       d="m 601.07,1451.4 -14.4,4.15 0.3,-9.27 z"
-       stroke="#3a414a"
-       fill="#3a414a"
-       id="path1000"
        style="stroke:#000000;stroke-opacity:1" />
     <path
        style="font-variation-settings:normal;opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#Arrow2);marker-end:url(#marker8442);stop-color:#000000;stop-opacity:1"
@@ -3103,7 +2959,7 @@
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="axiom-management-llc" />
     <path
-       d="m 3591.9326,1988.6226 a 6.8750448,4.3142047 0 0 1 6.875,-4.3142 h 169.5845 a 6.8750448,4.3142047 0 0 1 6.875,4.3142 v 77.6557 a 6.8750448,4.3142047 0 0 1 -6.875,4.3142 h -169.5845 a 6.8750448,4.3142047 0 0 1 -6.875,-4.3142 z"
+       d="m 3615.6494,2031.0695 a 6.8750448,4.3142047 0 0 1 6.875,-4.3142 h 169.5845 a 6.8750448,4.3142047 0 0 1 6.875,4.3142 v 77.6557 a 6.8750448,4.3142047 0 0 1 -6.875,4.3142 h -169.5845 a 6.8750448,4.3142047 0 0 1 -6.875,-4.3142 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
@@ -3145,8 +3001,8 @@
        transform="translate(3163.0959,781.83153)"
        inkscape:label="world-liberty-financial-inc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3683.5999,2070.5925 c 0,54.6528 21.7514,121.8434 80.596,138.699"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3687.2284,2114.0394 c 0,54.6528 18.1229,78.3965 76.9675,95.2521"
        id="path109587"
        sodipodi:nodetypes="cc"
        inkscape:label="wlf-holdco-llc-world-liberty-financial-inc" />
@@ -3192,6 +3048,52 @@
        id="path120-5-2"
        style="stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:0.05098039;stroke-width:1;stroke-dasharray:15,5;stroke-dashoffset:0"
        inkscape:label="unknown-business-1" />
+    <path
+       id="path142764"
+       style="display:inline;opacity:1;fill-opacity:0.05;stroke:#000000;stroke-dasharray:15, 5;stop-color:#000000"
+       inkscape:label="third-parties"
+       d="m 3676.3631,1911.0166 a 46.60228,46.60228 0 0 1 -46.6023,46.6022 46.60228,46.60228 0 0 1 -46.6023,-46.6022 46.60228,46.60228 0 0 1 46.6023,-46.6023 46.60228,46.60228 0 0 1 46.6023,46.6023 z" />
+    <g
+       id="g145073"
+       style="display:inline;stroke-width:1;stroke-dasharray:none">
+      <path
+         style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#aaaaaa;stroke-width:0.999998;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99997, 5.99997;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="m 4139.9829,1729.8658 c 0,13.0351 -10.567,23.598 -23.5981,23.598 -13.0432,0 -23.6022,-10.5629 -23.6022,-23.598 0,-13.035 10.555,-23.5978 23.5982,-23.5978 13.0311,0 23.5981,10.5628 23.5981,23.5978 z"
+         id="path27016-3-5"
+         inkscape:label="unknown-6" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;display:inline;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:0.291339;marker-start:url(#Arrow2);marker-end:url(#marker18041-7-5-8-3);stop-color:#000000"
+         x="4107.6729"
+         y="1742.7329"
+         id="text27020-7-0"><tspan
+           sodipodi:role="line"
+           id="tspan27018-2-4"
+           x="4107.6729"
+           y="1742.7329"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-opacity:1;marker-end:url(#marker18041-7-5-8-3)">?</tspan></text>
+    </g>
+    <g
+       id="g27022-9"
+       transform="translate(1292.5617,41.680244)"
+       style="display:inline;stroke-width:1;stroke-dasharray:none">
+      <path
+         style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#aaaaaa;stroke-width:0.999998;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99997, 5.99997;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="m 2157.8917,2381.3831 c 0,13.0351 -10.567,23.598 -23.5981,23.598 -13.0432,0 -23.6022,-10.5629 -23.6022,-23.598 0,-13.035 10.555,-23.5978 23.5982,-23.5978 13.0311,0 23.5981,10.5628 23.5981,23.5978 z"
+         id="path27016-3"
+         inkscape:label="unknown-5" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:1;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:0.291339;marker-start:url(#Arrow2);marker-end:url(#marker18041-7-5-8);stop-color:#000000;stop-opacity:1"
+         x="2125.5815"
+         y="2394.2502"
+         id="text27020-7"><tspan
+           sodipodi:role="line"
+           id="tspan27018-2"
+           x="2125.5815"
+           y="2394.2502"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-opacity:1;marker-end:url(#marker18041-7-5-8)">?</tspan></text>
+    </g>
   </g>
   <g
      inkscape:groupmode="layer"
@@ -3460,27 +3362,6 @@
        d="m 3185.4153,2446.6614 c 0,38.4911 0,38.4911 0,38.4911"
        id="path27024"
        inkscape:label="unknown-3-45footwear-llc" />
-    <g
-       id="g27022-9"
-       transform="translate(1292.5617,41.680244)"
-       style="display:inline;stroke-width:1;stroke-dasharray:none">
-      <path
-         style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#aaaaaa;stroke-width:0.999998;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99997, 5.99997;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
-         d="m 2157.8917,2381.3831 c 0,13.0351 -10.567,23.598 -23.5981,23.598 -13.0432,0 -23.6022,-10.5629 -23.6022,-23.598 0,-13.035 10.555,-23.5978 23.5982,-23.5978 13.0311,0 23.5981,10.5628 23.5981,23.5978 z"
-         id="path27016-3"
-         inkscape:label="unknown-5" />
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:1;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:0.291339;marker-start:url(#Arrow2);marker-end:url(#marker18041-7-5-8);stop-color:#000000;stop-opacity:1"
-         x="2125.5815"
-         y="2394.2502"
-         id="text27020-7"><tspan
-           sodipodi:role="line"
-           id="tspan27018-2"
-           x="2125.5815"
-           y="2394.2502"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:36px;font-family:Roboto;-inkscape-font-specification:'Roboto, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#aaaaaa;fill-opacity:1;stroke:none;stroke-opacity:1;marker-end:url(#marker18041-7-5-8)">?</tspan></text>
-    </g>
     <path
        style="display:inline;fill:none;fill-opacity:1;stroke:#aaaaaa;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7-5-8);stop-color:#000000"
        d="m 3426.8553,2446.6613 c 0,38.4911 0,38.4911 0,38.4911"
@@ -3577,7 +3458,7 @@
     <path
        id="path81903"
        style="display:inline;stroke-width:1;stroke-dasharray:none;opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
-       inkscape:label="herro-folkman-axiom-management-llc"
+       inkscape:label="chase-herro-axiom-management-llc"
        d="m 3445.4826,1928.3584 c -0.3733,-44.0145 28.4544,-57.3532 28.0027,-97.8012 m 92.3973,-29.1523 1e-4,20.2145 c 0,4.6457 -2.7595,8.3857 -6.1872,8.3857 h -124.0056 c -3.4277,0 -6.1872,-3.74 -6.1872,-8.3857 v -20.2144" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
@@ -3586,11 +3467,11 @@
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-llc-dt-marks-defi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3023.4026,299.64339 c 537.9882,205.78803 838.5802,546.7213 961.33,1158.78501"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="M 2957.9618,255.95737 C 3495.95,461.7454 3861.9828,846.36469 3984.7326,1458.4284"
        id="path100856"
        sodipodi:nodetypes="cc"
-       inkscape:label="trump-family-dt-marks-defi-llc" />
+       inkscape:label="certain-trump-family-members-dt-marks-defi-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
        d="m 3063.2226,1225.7184 c 338.8784,0.4471 661.1107,114.5948 947.9,100.35"
@@ -3604,12 +3485,17 @@
        sodipodi:nodetypes="cc"
        inkscape:label="dt-marks-defi-member-corp-dt-marks-defi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 786.984,758.24687 c 1.03248,227.71301 -268.01664,227.71301 -266.48,444.23003"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3972.0799,1540.0784 c 1.0325,227.713 -199.1853,269.1599 -197.6487,485.6769"
        id="path107495"
-       transform="translate(3163.0959,781.83153)"
        sodipodi:nodetypes="cc"
        inkscape:label="dt-marks-defi-llc-wlf-holdco-llc" />
+    <path
+       style="display:inline;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-9);stop-color:#000000"
+       d="m 3940.803,1540.0784 c 1.0325,227.713 -199.2229,269.1599 -197.6863,485.6769"
+       id="path107495-2"
+       sodipodi:nodetypes="cc"
+       inkscape:label="dt-marks-defi-llc-wlf-holdco-llc-2" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
        d="m 3826,2278.2665 c 0.238,96.2756 -128.6067,109.7819 -129.2891,188.335"
@@ -3617,10 +3503,11 @@
        sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-wlf-protocol" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="M 3673,2467.9676 V 2070.5925"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="M 3673,2467.9676 V 2113.0394"
        id="path115530"
-       inkscape:label="wlf-protocol-wlf-holdco-llc" />
+       inkscape:label="wlf-protocol-wlf-holdco-llc"
+       sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
        d="m 3950.5829,2278.2815 c 29.8575,94.0778 160.5371,94.8392 164.263,188.32"
@@ -3701,6 +3588,123 @@
        d="m 3985.4559,2271.2815 237.0137,124.5502"
        id="path138008"
        inkscape:label="world-liberty-financial-inc-usd1" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3629.7608,1957.6188 0.1117,67.1555"
+       id="path142779"
+       inkscape:label="third-parties-wlf-holdco-llc" />
+    <path
+       style="display:inline;fill:none;fill-opacity:1;stroke:#aaaaaa;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:5.99999, 5.99999;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041-7-5-8-3);stop-color:#000000"
+       d="m 4116.3848,1753.4638 c 0,38.4911 0,38.4911 0,38.4911"
+       id="path27024-3-9"
+       inkscape:label="unknown-6-dt-marks-sc-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041);marker-end:url(#marker18041)"
+       d="m 3547.9599,1934.1684 c 105.1466,-226.8263 229.0037,-326.2889 356.7727,-399.1225"
+       id="path148535"
+       sodipodi:nodetypes="cc"
+       inkscape:label="dt-marks-defi-llc-axiom-management-group-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3827.5098,1583.5495 c -82.9515,59.594 -8.6843,389.0631 -13.0839,604.232"
+       id="path149567"
+       sodipodi:nodetypes="cc"
+       inkscape:label="dt-marks-defi-llc-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 3191.5126,1913.1932 c 86.3572,212.9595 256.8579,330.5304 575.2833,343.1583"
+       id="path151178"
+       sodipodi:nodetypes="cc"
+       inkscape:label="wc-digital-fi-llc-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3479.3706,2203.1182 c -72.8627,-37.373 -83.1796,-108.3391 -104.6202,-182.0234"
+       id="path151180"
+       sodipodi:nodetypes="cc"
+       inkscape:label="axiom-management-llc-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       d="m 3151,1913.1932 c 105.933,288.8015 402.0413,398.2539 399.2959,554.7744 -5.1906,295.9282 435.2044,193.5767 490.55,118.6339"
+       id="path152205"
+       sodipodi:nodetypes="csc"
+       inkscape:label="wlfi-wc-digital-fi-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       d="m 3402.753,2019.7702 c 5.7341,108.0013 24.1002,249.4967 69.7238,299.9773"
+       id="path152207"
+       sodipodi:nodetypes="cc"
+       inkscape:label="wlfi-axiom-management-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3000.9826,1672.5884 c -29.6912,462.7759 371.5446,573.698 763.2133,594.1431"
+       id="path153807"
+       sodipodi:nodetypes="cc"
+       inkscape:label="alex-witkoff-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       d="m 3123.9553,1676.9184 c -81.6311,59.9119 -118.2208,135.1271 -97.8854,218.3647"
+       id="path153809"
+       sodipodi:nodetypes="cc"
+       inkscape:label="zach-witkoff-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       d="m 3240.012,1662.1957 c -170.809,53.5866 -219.8783,139.6335 -213.9421,233.0874"
+       id="path153811"
+       sodipodi:nodetypes="cc"
+       inkscape:label="steve-witkoff-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 2696.3811,561.97312 c 632.4757,103.73128 888.1149,524.19268 935.1412,888.12858 35.7442,276.6241 76.7066,563.0053 75.7943,576.6536"
+       id="path145083"
+       sodipodi:nodetypes="csc"
+       inkscape:label="eric-trump-wlf-holdco-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
+       d="m 2940.2479,523.99093 c 657.2482,375.71312 942.2584,937.13197 893.3168,1665.15587"
+       id="path158891"
+       sodipodi:nodetypes="cc"
+       inkscape:label="trump-sons-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       d="m 2663.5709,211.44096 c -1.5162,52.99 88.4503,103.55593 157.2899,136.17541 104.9861,45.64657 147.2092,86.62929 170.4806,136.44804 13.9571,29.87895 21.0667,81.70605 33.1194,90.35592"
+       id="path160783"
+       sodipodi:nodetypes="ccsc"
+       inkscape:label="donald-trump-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       d="m 3435.6899,1830.0051 c -106.8187,75.5923 -369.0849,176.9925 -307.4297,230.6863"
+       id="path161366"
+       sodipodi:nodetypes="cc"
+       inkscape:label="chase-herro-world-liberty-financial-inc" />
+    <path
+       id="path161950"
+       style="display:inline;stroke-width:1;stroke-dasharray:none;opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       inkscape:label="zak-folkman-axiom-management-llc"
+       d="m 3445.4826,1928.3584 c -0.3733,-44.0145 28.4544,-57.3532 28.0027,-97.8012 m 92.3973,-29.1523 1e-4,20.2145 c 0,4.6457 -2.7595,8.3857 -6.1872,8.3857 h -124.0056 c -3.4277,0 -6.1872,-3.74 -6.1872,-8.3857 v -20.2144" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       d="m 3435.6899,1830.0051 c -106.8187,75.5923 -369.0849,176.9925 -307.4297,230.6863"
+       id="path162532"
+       sodipodi:nodetypes="cc"
+       inkscape:label="zak-folkman-world-liberty-financial-inc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       d="m 3215.2264,1913.1932 c 91.2497,220.7319 298.2598,304.9517 551.5825,334.5568"
+       id="path165906"
+       sodipodi:nodetypes="cc"
+       inkscape:label="world-liberty-financial-inc-wc-digital-fi-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       d="m 3501.0844,2185.5238 c -82.1892,-29.8077 -79.5359,-98.852 -81.516,-165.7536"
+       id="path168830"
+       sodipodi:nodetypes="cc"
+       inkscape:label="world-liberty-financial-inc-axiom-management-llc" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       d="m 3910.7326,1539.0784 c -42.2396,326.4867 -474.7539,572.5882 -405.4956,648.0912"
+       id="path168832"
+       sodipodi:nodetypes="cc"
+       inkscape:label="world-liberty-financial-inc-dt-marks-defi-llc-2" />
   </g>
   <g
      inkscape:groupmode="layer"
