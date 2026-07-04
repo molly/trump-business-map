@@ -3,6 +3,7 @@ import svgPanZoom from "svg-pan-zoom";
 import type { EdgeCategory } from "../edgeCategories";
 import { inlineMarkdownToRuns, markdownToPlainText, type MarkdownRun } from "../markdown";
 import { NODE_TYPES } from "../nodeTypes";
+import type { IncomeBadge, IncomeTarget } from "../income";
 import type { EdgeLabel, LabelNode, PortraitNode } from "../types";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -107,7 +108,10 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     const ry = bbox.y + ty;
     const rw = bbox.width;
     const rh = bbox.height;
-    const cx = rx + rw / 2;
+    // Manual label overrides (SVG coords); fall back to bbox-derived positions.
+    const manualX = node.label_x;
+    const manualY = node.label_y;
+    const cx = manualX ?? rx + rw / 2;
 
     const text = document.createElementNS(SVG_NS, "text") as SVGTextElement;
     text.setAttribute("class", `node-label label-${node.type}`);
@@ -126,13 +130,13 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     if (labelStyle === "person") {
       text.setAttribute("font-size", String(FONT_SIZE_PORTRAIT));
       text.setAttribute("x", String(cx));
-      text.setAttribute("y", String(ry - FONT_SIZE_PORTRAIT * 0.25));
+      text.setAttribute("y", String(manualY ?? ry - FONT_SIZE_PORTRAIT * 0.25));
       appendRuns(text, runs);
     } else if (labelStyle === "group") {
       text.setAttribute("font-size", String(FONT_SIZE_GROUP));
       text.setAttribute("font-weight", "bold");
       text.setAttribute("x", String(cx));
-      text.setAttribute("y", String(ry + rh * 0.03 + FONT_SIZE_GROUP));
+      text.setAttribute("y", String(manualY ?? ry + rh * 0.03 + FONT_SIZE_GROUP));
       appendRuns(text, runs);
     } else {
       // business / intermediary: centered, multi-line if needed
@@ -144,7 +148,7 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
       text.setAttribute("font-size", String(FONT_SIZE_ENTITY));
       text.setAttribute("dominant-baseline", "middle");
       text.setAttribute("x", String(cx));
-      text.setAttribute("y", String(ry + rh / 2 - totalTextH / 2));
+      text.setAttribute("y", String(manualY ?? ry + rh / 2 - totalTextH / 2));
 
       if (lines.length === 1) {
         appendWords(text, lines[0]);
@@ -251,6 +255,153 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
   svgEl.appendChild(g);
 }
 
+type IncomeBadgeElMap = Map<string, SVGGElement>;
+
+function incomeBadgeKey(target: IncomeBadge["target"]): string {
+  return `${target.type}:${target.id}`;
+}
+
+// The point a badge hangs from: the bottom-center of a node's bounding box, or the
+// midpoint of an edge's path — using the same bbox / getPointAtLength + translate
+// math the label layers already use.
+function badgeAnchor(svgEl: SVGSVGElement, target: IncomeBadge["target"]): { cx: number; anchorY: number } | null {
+  const el = svgEl.querySelector(`[id="${CSS.escape(target.id)}"]`) as SVGGraphicsElement | null;
+  if (!el) return null;
+  const [tx, ty] = getElementTranslate(el);
+  if (target.type === "edge") {
+    const path = el as SVGPathElement;
+    if (typeof path.getTotalLength !== "function") return null;
+    const mid = path.getPointAtLength(path.getTotalLength() / 2);
+    return { cx: mid.x + tx, anchorY: mid.y + ty };
+  }
+  const bbox = el.getBBox();
+  return { cx: bbox.x + tx + bbox.width / 2, anchorY: bbox.y + ty + bbox.height };
+}
+
+// Build the charcoal income badges. Deliberately off-palette: never an ownership /
+// asset / license color, so a point-in-time disclosure figure can't be misread as
+// structure. Each badge hangs from its target (a node or an edge), positioned from
+// `srcSvg`'s geometry but appended to `dest` — a separate overlay <svg> stacked
+// above the portrait layer, so badges are never occluded by portraits. Returns the
+// layer group (starts hidden until +Income is on).
+function injectIncomeBadges(
+  srcSvg: SVGSVGElement,
+  dest: SVGSVGElement,
+  badges: IncomeBadge[],
+  badgeEls: IncomeBadgeElMap,
+): SVGGElement {
+  badgeEls.clear();
+  const g = document.createElementNS(SVG_NS, "g") as SVGGElement;
+  g.setAttribute("id", "income-layer");
+  g.setAttribute("pointer-events", "none");
+  g.style.opacity = "0";
+
+  // Rects are sized in a second pass: the text must be in the DOM before its
+  // rendered width can be measured, so we collect each badge's pieces here and
+  // fit the rect to the wider of the two lines once `g` is attached.
+  const pending: {
+    rect: SVGRectElement;
+    text: SVGTextElement;
+    sub: SVGTextElement | null;
+    cx: number;
+    y: number;
+    height: number;
+    padX: number;
+    minWidth: number;
+  }[] = [];
+
+  for (const badge of badges) {
+    const anchor = badgeAnchor(srcSvg, badge.target);
+    if (!anchor) continue;
+    const { cx, anchorY: bottom } = anchor;
+
+    const fontSize = badge.kind === "total" ? 22 : 20;
+    const suffixSize = fontSize * 0.5;
+    const subSize = fontSize * 0.62;
+    const padX = 12;
+    const padY = 7;
+    // A second line (badgeLabel) adds the sub-line plus a small inter-line gap.
+    const lineGap = 4;
+    const subBand = badge.badgeLabel ? subSize + lineGap : 0;
+    const height = fontSize + padY * 2 + subBand;
+    const y = bottom + 12;
+
+    const group = document.createElementNS(SVG_NS, "g") as SVGGElement;
+    group.setAttribute("class", `income-badge income-badge-${badge.kind} income-badge-on-${badge.target.type}`);
+    group.setAttribute("data-income-for", incomeBadgeKey(badge.target));
+
+    // Callout notch pointing up at the node.
+    const notch = document.createElementNS(SVG_NS, "rect");
+    notch.setAttribute("class", "income-badge-rect");
+    notch.setAttribute("x", String(cx - 5));
+    notch.setAttribute("y", String(y - 3));
+    notch.setAttribute("width", "10");
+    notch.setAttribute("height", "10");
+    notch.setAttribute("transform", `rotate(45 ${cx} ${y + 2})`);
+
+    const rect = document.createElementNS(SVG_NS, "rect");
+    rect.setAttribute("class", "income-badge-rect");
+    rect.setAttribute("y", String(y));
+    rect.setAttribute("height", String(height));
+    rect.setAttribute("rx", "7");
+
+    const text = document.createElementNS(SVG_NS, "text") as SVGTextElement;
+    text.setAttribute("class", "income-badge-text");
+    text.setAttribute("x", String(cx));
+    // Center the amount in the band above the (optional) second line.
+    text.setAttribute("y", String(y + (height - subBand) / 2));
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("dominant-baseline", "central");
+    text.setAttribute("font-size", String(fontSize));
+
+    const amt = document.createElementNS(SVG_NS, "tspan");
+    amt.textContent = badge.label;
+    text.appendChild(amt);
+    if (badge.suffix) {
+      const suf = document.createElementNS(SVG_NS, "tspan");
+      suf.setAttribute("class", "income-badge-suffix");
+      suf.setAttribute("dx", "5");
+      suf.setAttribute("font-size", String(suffixSize));
+      suf.textContent = badge.suffix;
+      text.appendChild(suf);
+    }
+
+    group.appendChild(notch);
+    group.appendChild(rect);
+    group.appendChild(text);
+
+    let sub: SVGTextElement | null = null;
+    if (badge.badgeLabel) {
+      sub = document.createElementNS(SVG_NS, "text") as SVGTextElement;
+      sub.setAttribute("class", "income-badge-sub");
+      sub.setAttribute("x", String(cx));
+      sub.setAttribute("y", String(y + padY + fontSize + lineGap + subSize / 2));
+      sub.setAttribute("text-anchor", "middle");
+      sub.setAttribute("dominant-baseline", "central");
+      sub.setAttribute("font-size", String(subSize));
+      sub.textContent = badge.badgeLabel;
+      group.appendChild(sub);
+    }
+    g.appendChild(group);
+    badgeEls.set(incomeBadgeKey(badge.target), group);
+    pending.push({ rect, text, sub, cx, y, height, padX, minWidth: badge.kind === "total" ? 92 : 60 });
+  }
+
+  dest.appendChild(g);
+
+  // Second pass — now the text is in the DOM, size each rect to the wider of its
+  // two lines with equal side padding, so the padding reads the same on every badge.
+  for (const p of pending) {
+    const amtW = p.text.getComputedTextLength();
+    const subW = p.sub ? p.sub.getComputedTextLength() : 0;
+    const width = Math.max(p.minWidth, Math.max(amtW, subW) + p.padX * 2);
+    p.rect.setAttribute("x", String(p.cx - width / 2));
+    p.rect.setAttribute("width", String(width));
+  }
+
+  return g;
+}
+
 interface Props {
   svgContent: string;
   selectedNodeId: string | null;
@@ -260,6 +411,9 @@ interface Props {
   edgeLabels: EdgeLabel[];
   enabledCategories: Set<EdgeCategory>;
   nodeIds: Set<string>;
+  incomeBadges: IncomeBadge[];
+  incomeOn: boolean;
+  spotlightTarget: IncomeTarget | null;
   onNodeClick: (id: string | null) => void;
   onRegisterPanTo: (fn: (id: string) => void) => void;
 }
@@ -273,6 +427,9 @@ export const DiagramCanvas = memo(function DiagramCanvas({
   edgeLabels,
   enabledCategories,
   nodeIds,
+  incomeBadges,
+  incomeOn,
+  spotlightTarget,
   onNodeClick,
   onRegisterPanTo,
 }: Props) {
@@ -281,6 +438,17 @@ export const DiagramCanvas = memo(function DiagramCanvas({
   const panZoomRef = useRef<ReturnType<typeof svgPanZoom> | null>(null);
   const portraitDivs = useRef<Map<string, HTMLDivElement>>(new Map());
   const edgeEls = useRef<EdgeElMap>(new Map());
+  const incomeLayerRef = useRef<SVGGElement | null>(null);
+  const incomeBadgeEls = useRef<IncomeBadgeElMap>(new Map());
+  // The income badges live in a separate overlay <svg> stacked above the portrait
+  // layer (so portraits never occlude them); its badge group is transform-synced to
+  // the main pan/zoom viewport each frame so they still track and scale with the map.
+  const incomeOverlayRef = useRef<SVGSVGElement>(null);
+  const mainViewportRef = useRef<SVGGraphicsElement | null>(null);
+  // Read current income badges inside the [svgContent] effect without making it a
+  // dep (which would tear down and re-init pan-zoom). Data loads once with the SVG.
+  const incomeBadgesRef = useRef<IncomeBadge[]>(incomeBadges);
+  incomeBadgesRef.current = incomeBadges;
 
   // Clicking an arrow or its label opens the panel for its shared-label group's
   // common node: the single source of a fan-out (one source → many targets), the
@@ -322,6 +490,21 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       div.style.width = `${r.width}px`;
       div.style.height = `${r.height}px`;
     }
+
+    // Keep the income overlay locked to the main viewport: map main content coords
+    // → overlay coords via screen space (content→screen ∘ screen→overlay). Badges
+    // are authored in content coords, so this makes them pan/zoom with the map.
+    const vp = mainViewportRef.current;
+    const overlay = incomeOverlayRef.current;
+    const group = incomeLayerRef.current;
+    if (vp && overlay && group) {
+      const m = vp.getScreenCTM();
+      const o = overlay.getScreenCTM();
+      if (m && o) {
+        const t = o.inverse().multiply(m);
+        group.setAttribute("transform", `matrix(${t.a},${t.b},${t.c},${t.d},${t.e},${t.f})`);
+      }
+    }
   };
 
   // ── Inject SVG + labels + init pan-zoom ────────────────────────────────────
@@ -351,6 +534,21 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       zoomScaleSensitivity: 0.3,
       onUpdatedCTM: updatePortraits,
     });
+
+    // svgPanZoom wraps the SVG's children in a `.svg-pan-zoom_viewport` group whose
+    // transform carries the pan/zoom. Income badges live in a separate overlay <svg>
+    // (above portraits) and are synced to that viewport in updatePortraits. Injecting
+    // after init lets badgeAnchor read the geometry it needs from the main SVG.
+    mainViewportRef.current = svgEl.querySelector(".svg-pan-zoom_viewport") as SVGGraphicsElement | null;
+    incomeLayerRef.current?.remove();
+    if (incomeOverlayRef.current) {
+      incomeLayerRef.current = injectIncomeBadges(
+        svgEl as SVGSVGElement,
+        incomeOverlayRef.current,
+        incomeBadgesRef.current,
+        incomeBadgeEls.current,
+      );
+    }
 
     onRegisterPanTo((id: string) => {
       const el = container.querySelector(`[id="${CSS.escape(id)}"]`) as SVGGraphicsElement | null;
@@ -521,10 +719,42 @@ export const DiagramCanvas = memo(function DiagramCanvas({
     }
   }, [enabledCategories, edgeLabels, svgContent]);
 
+  // ── Income overlay: fade the charcoal badge layer in/out with the toggle ─────
+  useEffect(() => {
+    const g = incomeLayerRef.current;
+    if (!g) return;
+    g.style.transition = "opacity .35s ease";
+    g.style.opacity = incomeOn ? "1" : "0";
+  }, [incomeOn, svgContent]);
+
+  // ── Spotlight: hovering a ledger row emphasizes its target (node or edge) + badge ──
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    container.querySelectorAll(".node-spotlight").forEach((el) => el.classList.remove("node-spotlight"));
+    container.querySelectorAll(".income-edge-hi").forEach((el) => el.classList.remove("income-edge-hi"));
+    for (const div of portraitDivs.current.values()) div.classList.remove("portrait-spotlight");
+    for (const badge of incomeBadgeEls.current.values()) badge.classList.remove("income-badge-hi");
+
+    if (spotlightTarget) {
+      const el = container.querySelector(`[id="${CSS.escape(spotlightTarget.id)}"]`);
+      if (spotlightTarget.type === "edge") {
+        el?.classList.add("income-edge-hi");
+      } else {
+        el?.classList.add("node-spotlight");
+        container.querySelector(`[data-label-for="${CSS.escape(spotlightTarget.id)}"]`)?.classList.add("node-spotlight");
+        portraitDivs.current.get(spotlightTarget.id)?.classList.add("portrait-spotlight");
+      }
+      incomeBadgeEls.current.get(`${spotlightTarget.type}:${spotlightTarget.id}`)?.classList.add("income-badge-hi");
+    }
+  }, [spotlightTarget, svgContent]);
+
   return (
     <div class="diagram-wrapper">
       <div ref={containerRef} class="diagram-container" />
       <div ref={portraitLayerRef} class="portrait-layer" aria-hidden="true" />
+      <svg ref={incomeOverlayRef} class="income-overlay" aria-hidden="true" />
     </div>
   );
 });

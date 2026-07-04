@@ -1,10 +1,17 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'preact/hooks'
-import type { DiagramData, EdgeLabel, LabelNode, PortraitNode } from './types'
+import type { Citation, DiagramData, Edge, EdgeLabel, EntityCitation, IncomeItem, LabelNode, Node, PortraitNode } from './types'
 import { ALL_EDGE_CATEGORIES, type EdgeCategory } from './edgeCategories'
+import { formatIncomeAmount, formatRange, itemRange, sumRanges, type IncomeBadge, type IncomeTarget } from './income'
+import { markdownToPlainText } from './markdown'
+
+// Fiscal-year note shown on each income bubble.
+const FY_NOTE = 'FY2025'
 import { DiagramCanvas } from './components/DiagramCanvas'
 import { SidePanel } from './components/SidePanel'
 import { SearchBar } from './components/SearchBar'
 import { EdgeFilters } from './components/EdgeFilters'
+import { IncomeControls } from './components/IncomeControls'
+import { IncomeLedger, type LedgerGroup } from './components/IncomeLedger'
 import './app.css'
 
 export function App() {
@@ -15,6 +22,8 @@ export function App() {
   const [enabledCategories, setEnabledCategories] = useState<Set<EdgeCategory>>(
     () => new Set(ALL_EDGE_CATEGORIES.filter(c => c !== 'family')),
   )
+  const [incomeOn, setIncomeOn] = useState(false)
+  const [spotlightTarget, setSpotlightTarget] = useState<IncomeTarget | null>(null)
 
   // Ref to the pan-to-node function exposed by DiagramCanvas
   const panToRef = useRef<((id: string) => void) | null>(null)
@@ -36,15 +45,19 @@ export function App() {
 
   const nodeIds = useMemo(() => new Set((data?.nodes ?? []).map(n => n.id)), [data])
 
-  const portraitNodes: PortraitNode[] = (data?.nodes ?? [])
+  // These feed the memoized DiagramCanvas, so their identity must be stable across
+  // renders that don't change `data` — otherwise a frequent re-render (e.g. ledger
+  // hover updating spotlightNodeId) would re-run the canvas's portrait/label rebuild
+  // effects and make the images blink.
+  const portraitNodes: PortraitNode[] = useMemo(() => (data?.nodes ?? [])
     .filter((n): n is typeof n & { image_path: string } => Boolean(n.image_path))
-    .map(n => ({ id: n.id, label: n.label, image_path: n.image_path! }))
+    .map(n => ({ id: n.id, label: n.label, image_path: n.image_path! })), [data])
 
-  const labelNodes: LabelNode[] = (data?.nodes ?? [])
+  const labelNodes: LabelNode[] = useMemo(() => (data?.nodes ?? [])
     .filter(n => n.label != null && !n.hide_label)
-    .map(n => ({ id: n.id, label: n.label, type: n.type }))
+    .map(n => ({ id: n.id, label: n.label, type: n.type, label_x: n.label_x, label_y: n.label_y })), [data])
 
-  const edgeLabels: EdgeLabel[] = (data?.edges ?? []).map(e => ({
+  const edgeLabels: EdgeLabel[] = useMemo(() => (data?.edges ?? []).map(e => ({
     id: e.id,
     source: e.source,
     target: e.target,
@@ -53,7 +66,7 @@ export function App() {
     label_y: e.label_y,
     category: e.category,
     label_via: e.label_via,
-  }))
+  })), [data])
 
   const categoryCounts = useMemo(() => {
     const counts = Object.fromEntries(ALL_EDGE_CATEGORIES.map(c => [c, 0])) as Record<EdgeCategory, number>
@@ -63,8 +76,88 @@ export function App() {
     return counts
   }, [data])
 
+  // ── Income snapshot (financial-disclosure overlay) ──────────────────────────
+  const income = useMemo(() => {
+    const snapshot = data?.income_snapshots?.[0] ?? null
+    if (!data || !snapshot) {
+      return { snapshot: null, groups: [] as LedgerGroup[], total: null, badges: [] as IncomeBadge[], filerName: null }
+    }
+
+    const nodeById = new Map(data.nodes.map(n => [n.id, n]))
+    const citationMap = new Map(data.citations.map(c => [c.id, c]))
+    const citesByItem = new Map<string, { ec: EntityCitation; citation: Citation }[]>()
+    for (const ec of data.entity_citations) {
+      if (ec.entity_type !== 'income') continue
+      const citation = citationMap.get(ec.citation_id)
+      if (!citation) continue
+      const list = citesByItem.get(ec.entity_id)
+      if (list) list.push({ ec, citation })
+      else citesByItem.set(ec.entity_id, [{ ec, citation }])
+    }
+
+    const edgeById = new Map(data.edges.map(e => [e.id, e]))
+    const items = data.income_items.filter(i => i.snapshot_id === snapshot.id)
+
+    // The target a line item renders on: its edge if set, else its node.
+    const targetOf = (item: IncomeItem): IncomeTarget =>
+      item.edge_id ? { type: 'edge', id: item.edge_id } : { type: 'node', id: item.node_id ?? '' }
+
+    // Group items by target, preserving first-seen order. A target can carry
+    // several items; the ledger lists them with a sum, and that sum is what the
+    // target's map badge displays.
+    const byTarget = new Map<string, { target: IncomeTarget; items: IncomeItem[] }>()
+    for (const item of items) {
+      const target = targetOf(item)
+      const key = `${target.type}:${target.id}`
+      const bucket = byTarget.get(key)
+      if (bucket) bucket.items.push(item)
+      else byTarget.set(key, { target, items: [item] })
+    }
+
+    const groups: LedgerGroup[] = [...byTarget.entries()].map(([key, { target, items: targetItems }]) => {
+      const entries = targetItems.map(item => ({
+        item,
+        amountLabel: formatIncomeAmount(item),
+        citations: citesByItem.get(item.id) ?? [],
+      }))
+      const sum = sumRanges(targetItems.map(itemRange))
+      const edge: Edge | undefined = target.type === 'edge' ? edgeById.get(target.id) : undefined
+      const node: Node | undefined = target.type === 'node' ? nodeById.get(target.id) : undefined
+      // For an edge target, the source node anchors the dot color and the click target.
+      const edgeSource = edge ? nodeById.get(edge.source) : undefined
+      const edgeTarget = edge ? nodeById.get(edge.target) : undefined
+      const selectId = target.type === 'node' ? target.id : edge?.source ?? ''
+      return { key, target, node, edge, edgeSource, edgeTarget, selectId, entries, sum, sumLabel: formatRange(sum) }
+    })
+
+    const total = sumRanges(groups.map(g => g.sum))
+
+    const badges: IncomeBadge[] = groups.map(g => ({
+      target: g.target,
+      label: g.sumLabel,
+      suffix: FY_NOTE,
+      badgeLabel: g.entries.find(e => e.item.badge_label)?.item.badge_label ?? undefined,
+      kind: 'source' as const,
+    }))
+    if (snapshot.filer_id) {
+      badges.push({ target: { type: 'node', id: snapshot.filer_id }, label: formatRange(total), suffix: `${FY_NOTE} total`, kind: 'total' })
+    }
+
+    const filerName = snapshot.filer_id
+      ? markdownToPlainText(nodeById.get(snapshot.filer_id)?.label ?? '') || null
+      : null
+
+    return { snapshot, groups, total, badges, filerName }
+  }, [data])
+
   const handleNodeSelect = useCallback((id: string | null) => {
     setSelectedNodeId(id)
+  }, [])
+
+  const handleLedgerSelect = useCallback((id: string) => {
+    setSelectedNodeId(id)
+    setSpotlightTarget(null)
+    panToRef.current?.(id)
   }, [])
 
   const handleSearchSelect = useCallback((id: string) => {
@@ -112,6 +205,9 @@ export function App() {
           edgeLabels={edgeLabels}
           enabledCategories={enabledCategories}
           nodeIds={nodeIds}
+          incomeBadges={income.badges}
+          incomeOn={incomeOn}
+          spotlightTarget={incomeOn && !selectedNode ? spotlightTarget : null}
           onNodeClick={handleNodeSelect}
           onRegisterPanTo={registerPanTo}
         />
@@ -122,6 +218,25 @@ export function App() {
             counts={categoryCounts}
             onToggle={handleToggleCategory}
             onSetAll={handleSetAllCategories}
+          />
+        )}
+
+        {income.snapshot && (
+          <IncomeControls
+            on={incomeOn}
+            onToggle={setIncomeOn}
+            snapshot={income.snapshot}
+            filerName={income.filerName}
+          />
+        )}
+
+        {incomeOn && income.snapshot && !selectedNode && (
+          <IncomeLedger
+            snapshot={income.snapshot}
+            groups={income.groups}
+            total={income.total}
+            onHoverTarget={setSpotlightTarget}
+            onSelectNode={handleLedgerSelect}
           />
         )}
 

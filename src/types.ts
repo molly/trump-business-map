@@ -6,7 +6,7 @@ export interface Node {
   id: string
   label: string
   type: NodeType
-  parent: string | null
+  parents: string[]
   description: string | null
   url: string | null
   image_path: string | null
@@ -19,6 +19,8 @@ export interface Node {
   notes: string | null
   read_more: string | null
   hide_label: number
+  label_x: number | null
+  label_y: number | null
 }
 
 export interface Edge {
@@ -69,7 +71,7 @@ export interface Citation {
 
 export interface EntityCitation {
   citation_id: string
-  entity_type: 'node' | 'edge'
+  entity_type: 'node' | 'edge' | 'income'
   entity_id: string
   context: string | null
   // A quote specific to this use of the citation; overrides the shared
@@ -77,11 +79,39 @@ export interface EntityCitation {
   quote: string | null
 }
 
+export interface IncomeSnapshot {
+  id: string
+  filer_id: string
+  title: string | null
+  doc_label: string | null
+  doc_link: string | null
+  doc_date: string | null
+  as_of: string | null
+  caveat: string | null
+}
+
+export interface IncomeItem {
+  id: string
+  snapshot_id: string
+  // Exactly one of node_id / edge_id is set: the target the badge renders on.
+  node_id: string | null
+  edge_id: string | null
+  amount_low: number | null
+  amount_high: number | null
+  amount_label: string | null
+  source_label: string | null
+  // Short second line shown under the amount on the map badge.
+  badge_label: string | null
+  sort_order: number | null
+}
+
 export interface DiagramData {
   nodes: Node[]
   edges: Edge[]
   citations: Citation[]
   entity_citations: EntityCitation[]
+  income_snapshots: IncomeSnapshot[]
+  income_items: IncomeItem[]
 }
 
 export interface PortraitNode {
@@ -94,4 +124,6 @@ export interface LabelNode {
   id: string
   label: string
   type: NodeType
+  label_x: number | null
+  label_y: number | null
 }

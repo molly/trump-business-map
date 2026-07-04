@@ -48,7 +48,7 @@ function formatCitationText(citation: Citation): string {
   return parts.join(", ");
 }
 
-function CitationLink({
+export function CitationLink({
   citation,
   context,
   quote,
@@ -179,8 +179,9 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
   // label) is stored as a root edge plus members whose `label_via` points to it.
   // We render such a group as a single connection item listing every other node.
   //
-  // A node also inherits the edges of its ancestor group nodes (chained via
-  // `parent`): a relationship attached to "Eric Trump and Donald Trump Jr."
+  // A node also inherits the edges of its ancestor group nodes (reached via
+  // `parents`, which may fan out to several groups): a relationship attached to
+  // "Eric Trump and Donald Trump Jr."
   // shows on each member's panel, tagged with the group it comes from. The edge's
   // "self" endpoint is therefore the node itself or whichever ancestor group it
   // touches, and direction/other-node are computed relative to that endpoint.
@@ -188,27 +189,50 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
     const nodeById = new Map(data.nodes.map((n) => [n.id, n]));
     const unknownIds = new Set(data.nodes.filter((n) => n.type === "unknown").map((n) => n.id));
 
-    // Children index, used to expand a group into its non-group leaf members.
+    // Children index, used to expand a group into its non-group leaf members. A
+    // node may belong to several groups, so it lands under each of its parents.
     const childrenOf = new Map<string, Node[]>();
     for (const n of data.nodes) {
-      if (!n.parent) continue;
-      const list = childrenOf.get(n.parent);
-      if (list) list.push(n);
-      else childrenOf.set(n.parent, [n]);
+      for (const p of n.parents) {
+        const list = childrenOf.get(p);
+        if (list) list.push(n);
+        else childrenOf.set(p, [n]);
+      }
     }
-    const leavesOf = (groupId: string): Node[] =>
-      (childrenOf.get(groupId) ?? []).flatMap((n) => (n.type === "group" ? leavesOf(n.id) : [n]));
+    // A group's leaf members, deduped (a diamond in the membership DAG can reach
+    // the same leaf via two paths).
+    const leavesOf = (groupId: string): Node[] => {
+      const seen = new Map<string, Node>();
+      const walk = (id: string) => {
+        for (const n of childrenOf.get(id) ?? []) {
+          if (n.type === "group") walk(n.id);
+          else if (!seen.has(n.id)) seen.set(n.id, n);
+        }
+      };
+      walk(groupId);
+      return [...seen.values()];
+    };
 
-    // The node plus its unbroken chain of group ancestors. Value is the group an
-    // edge is inherited from (null = the node's own edge); index gives sort depth.
+    // The node plus all its group ancestors — following every parent, since a node
+    // may belong to multiple groups (a DAG, not a single chain). Value is the group
+    // an edge is inherited from (null = the node's own edge); depth (BFS level) is a
+    // sort key so nearer groups rank above farther ones.
     const provOf = new Map<string, Node | null>([[node.id, null]]);
     const depthOf = new Map<string, number>([[node.id, 0]]);
     let depth = 1;
-    let anc = node.parent ? nodeById.get(node.parent) : undefined;
-    while (anc && anc.type === "group") {
-      provOf.set(anc.id, anc);
-      depthOf.set(anc.id, depth++);
-      anc = anc.parent ? nodeById.get(anc.parent) : undefined;
+    let frontier = node.parents;
+    while (frontier.length) {
+      const next: string[] = [];
+      for (const id of frontier) {
+        if (depthOf.has(id)) continue; // already reached at a shallower depth
+        const anc = nodeById.get(id);
+        if (!anc || anc.type !== "group") continue;
+        provOf.set(anc.id, anc);
+        depthOf.set(anc.id, depth);
+        next.push(...anc.parents);
+      }
+      frontier = next;
+      depth++;
     }
 
     // The endpoint of an edge that belongs to "us": the node itself if directly
@@ -304,7 +328,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
       .sort((a, b) => compare(a.primary, b.primary));
 
     return { list, selfOf };
-  }, [data.edges, data.nodes, node.id, node.parent]);
+  }, [data.edges, data.nodes, node.id, node.parents]);
 
   const nodeCitations = useMemo(() => {
     const citationMap = new Map(data.citations.map((c) => [c.id, c]));

@@ -870,16 +870,423 @@
   border: 1px solid var(--color-chip-border);
 }
 
+/* ── Income snapshot layer ───────────────────────────────────────────────────── */
+
+/* Off-palette charcoal, deliberately NOT a structural (ownership/asset) color, so
+   a point-in-time disclosure figure can't be misread as an ongoing relationship. */
+:root {
+  --income-ink: #23272e;
+  --income-accent: #6ee7a8;
+  --income-green: #16803a;
+}
+
+.income-controls {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.income-seg {
+  display: inline-flex;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.income-seg button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6b6b;
+  padding: 5px 13px;
+  border-radius: 6px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+
+.income-seg button.active {
+  background: var(--income-ink);
+  color: #fff;
+}
+
+.income-stamp {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--income-ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  animation: panel-in 0.2s ease;
+}
+
+.income-stamp-clock {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--income-accent);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.income-stamp-clock::before,
+.income-stamp-clock::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.4px;
+  background: var(--income-accent);
+  transform-origin: bottom;
+}
+
+.income-stamp-clock::before {
+  height: 5px;
+  transform: translate(-50%, -100%);
+}
+
+.income-stamp-clock::after {
+  height: 3.5px;
+  transform: translate(-50%, -100%) rotate(90deg);
+}
+
+.income-stamp-text {
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+}
+
+.income-stamp-a {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.income-stamp-b {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Overlay SVG that holds the income badges, stacked above the portrait layer so a
+   badge (e.g. on an edge whose midpoint crosses a portrait) is never occluded. Its
+   badge group is transform-synced to the main pan/zoom viewport in updatePortraits. */
+.income-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ── Income badges (in the overlay SVG, synced to the map's pan/zoom) ─────────── */
+
+.income-badge-rect {
+  fill: var(--income-ink);
+}
+
+.income-badge-text {
+  fill: #fff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.income-badge-suffix {
+  font-weight: 700;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.income-badge-sub {
+  fill: #fff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.income-badge-total .income-badge-rect {
+  fill: var(--income-ink);
+  stroke: var(--income-accent);
+  stroke-width: 1.5;
+}
+
+.income-badge {
+  transition: filter 0.2s ease;
+}
+
+.income-badge-hi {
+  filter: drop-shadow(0 0 6px rgba(110, 231, 168, 0.9));
+}
+
+/* ── Spotlight (hovering a ledger row) ───────────────────────────────────────── */
+
+.node-spotlight {
+  filter: drop-shadow(0 0 6px rgba(35, 39, 46, 0.85));
+}
+
+.node-label.node-spotlight {
+  filter: none;
+}
+
+.portrait-overlay.portrait-spotlight {
+  filter: drop-shadow(0 0 6px rgba(35, 39, 46, 0.85));
+}
+
+/* Edge-targeted income: spotlight the edge path itself. `!important` overrides the
+   inline stroke the highlight/category effects set, and is cleanly removed on leave. */
+.income-edge-hi {
+  stroke: var(--income-ink) !important;
+  stroke-width: 3 !important;
+  opacity: 1 !important;
+}
+
+/* ── Income ledger (right-side, source of record) ────────────────────────────── */
+
+.income-ledger {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100%;
+  background: #fbfbfa;
+  border-left: 1px solid #ececec;
+  overflow-y: auto;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  animation: panel-in 0.18s ease;
+}
+
+.income-ledger-head {
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid #ececec;
+}
+
+.income-ledger-head h3 {
+  font-size: 14px;
+  margin: 7px 0 2px;
+  color: #111;
+}
+
+.income-ledger-dt {
+  font-size: 11.5px;
+  color: #888;
+}
+
+.income-ledger-dt a {
+  color: #888;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.income-ledger-dt a:hover {
+  color: #666;
+}
+
+.income-ledger-filed {
+  font-size: 11px;
+  color: #a2a2a2;
+  margin-top: 3px;
+}
+
+.income-ledger-body {
+  padding: 6px 10px 10px;
+}
+
+.income-lrow {
+  border-radius: 9px;
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.income-lrow:hover {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.income-lrow-main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.income-lrow-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--color-chip-border);
+  flex-shrink: 0;
+}
+
+.income-lrow-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.income-lrow-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.income-lrow-src {
+  font-size: 11px;
+  color: #8a8a8a;
+  margin-top: 1px;
+}
+
+.income-lrow-arrow {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.income-lrow-amt {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--income-green);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Multi-entry node: clickable header, then its line items with a sum below. */
+.income-lrow-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 10px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.income-lentries {
+  padding: 0 10px 8px 32px;
+}
+
+.income-lentry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+.income-lentry-src {
+  color: #6b7280;
+  min-width: 0;
+}
+
+.income-lentry-amt {
+  font-weight: 700;
+  color: var(--income-green);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.income-lentry-sum {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #ececec;
+}
+
+.income-lentry-sum .income-lentry-src {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.income-lentry-sum .income-lentry-amt {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.income-lentry .income-lrow-cites {
+  flex-basis: 100%;
+  padding: 2px 0 0;
+}
+
+.income-lrow-cites {
+  padding: 0 10px 8px 32px;
+}
+
+.income-ledger-foot {
+  margin-top: auto;
+  padding: 13px 18px;
+  border-top: 1px solid #ececec;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.income-ledger-foot-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.income-ledger-foot-tot {
+  font-size: 17px;
+  font-weight: 800;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+}
+
+.income-ledger-cav {
+  font-size: 10.5px;
+  color: #a2a2a2;
+  font-style: italic;
+  padding: 12px 18px 16px;
+  line-height: 1.45;
+}
+
 /* ── Mobile ──────────────────────────────────────────────────────────────────── */
 
 @media (max-width: 640px) {
-  .side-panel {
+  .side-panel,
+  .income-ledger {
     width: 100%;
     border-left: none;
     border-top: 1px solid #e5e5e5;
     height: 50%;
     top: auto;
     bottom: 0;
+  }
+
+  .income-controls {
+    top: 8px;
   }
 
   .topbar-title {

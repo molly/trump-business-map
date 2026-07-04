@@ -31,11 +31,24 @@ def normalize_node(node):
     return node
 
 
+# node_id -> [parent_id, ...]. A node may belong to several group nodes.
+parents_by_node = {}
+for row in conn.execute("SELECT node_id, parent_id FROM node_parents"):
+    parents_by_node.setdefault(row["node_id"], []).append(row["parent_id"])
+
+
+def attach_parents(node):
+    node["parents"] = parents_by_node.get(node["id"], [])
+    return node
+
+
 data = {
-    "nodes": [normalize_node(n) for n in fetch_all("SELECT * FROM nodes")],
+    "nodes": [attach_parents(normalize_node(n)) for n in fetch_all("SELECT * FROM nodes")],
     "edges": fetch_all("SELECT * FROM edges"),
     "citations": fetch_all("SELECT * FROM citations"),
     "entity_citations": fetch_all("SELECT * FROM entity_citations"),
+    "income_snapshots": fetch_all("SELECT * FROM income_snapshots"),
+    "income_items": fetch_all("SELECT * FROM income_items ORDER BY sort_order"),
 }
 
 conn.close()
