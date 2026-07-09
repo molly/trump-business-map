@@ -642,7 +642,7 @@
   text-underline-offset: 2px;
 }
 
-.citation-text-btn .citation-text {
+.citation-text-btn .citation-text-full {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;

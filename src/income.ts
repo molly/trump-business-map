@@ -21,20 +21,24 @@ export function sumRanges(ranges: AmountRange[]): AmountRange {
   return { low, high, isRange: high !== low };
 }
 
-// Compact USD, e.g. $57.4M, $8.2M, $100K, $950. One decimal, trailing .0 dropped.
+// Compact USD, e.g. $1.37B, $57.4M, $8.2M, $100K, $950. Billions carry two
+// decimals for resolution, smaller tiers one. Trailing zeros dropped.
 export function formatDollars(n: number): string {
   const abs = Math.abs(n);
-  const trim = (x: number) => String(Math.round(x * 10) / 10);
-  if (abs >= 1_000_000) return `$${trim(n / 1_000_000)}M`;
-  if (abs >= 1_000) return `$${trim(n / 1_000)}K`;
+  const trim = (x: number, dp: number) => String(Math.round(x * 10 ** dp) / 10 ** dp);
+  if (abs >= 1_000_000_000) return `$${trim(n / 1_000_000_000, 2)}B`;
+  if (abs >= 1_000_000) return `$${trim(n / 1_000_000, 1)}M`;
+  if (abs >= 1_000) return `$${trim(n / 1_000, 1)}K`;
   return `$${Math.round(n)}`;
 }
 
-// A range renders as "$50K–$100K"; an exact figure as a single "$8.2M".
+// A range renders as "$50K–$100K"; an exact figure as a single "$8.2M". A range
+// whose bounds round to the same compact figure collapses to that single figure.
 export function formatRange(range: AmountRange): string {
-  return range.isRange
-    ? `${formatDollars(range.low)}–${formatDollars(range.high)}`
-    : formatDollars(range.low);
+  const low = formatDollars(range.low);
+  if (!range.isRange) return low;
+  const high = formatDollars(range.high);
+  return low === high ? low : `${low}–${high}`;
 }
 
 // Display amount for one line item: an explicit `amount_label` wins, else the

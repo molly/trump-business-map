@@ -70,7 +70,22 @@ def copy_labels_to_ids(svg_text):
         return element.replace('<path', f'<path id="{label}"', 1)
     return re.sub(r'<path\b[^/]*/>', replace_path, svg_text, flags=re.DOTALL)
 
+def masks_to_clippaths(svg_text):
+    """Rewrite <mask>/mask="..." to <clipPath>/clip-path="...".
+
+    Inkscape saves the no-photo avatar placeholders (a person silhouette clipped
+    to a circle) as luminance <mask>s, which WebKit/CoreSVG renders as fully
+    transparent — the silhouette disappears. A clipPath clips the same shape and
+    renders everywhere. We can't fix this in base.svg because every Inkscape save
+    reverts clip→mask and renumbers the mask id, so convert at build time instead.
+    This project uses masks only for these circular clips; if a real luminance
+    mask is ever needed, this blanket conversion must become selective.
+    """
+    svg_text = svg_text.replace('<mask', '<clipPath').replace('</mask>', '</clipPath>')
+    svg_text = svg_text.replace('maskUnits=', 'clipPathUnits=')
+    return re.sub(r'\bmask="url\(#([^)]+)\)"', r'clip-path="url(#\1)"', svg_text)
+
 svg_text = SVG_PATH.read_text()
-svg_out = copy_labels_to_ids(svg_text)
+svg_out = masks_to_clippaths(copy_labels_to_ids(svg_text))
 (PUBLIC_DIR / "diagram.svg").write_text(svg_out)
 print(f"✓ {PUBLIC_DIR / 'diagram.svg'}")

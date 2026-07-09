@@ -26,26 +26,16 @@ function formatDate(iso: string): string {
   });
 }
 
-function formatDateRange(start: string | null, end: string | null): string | null {
-  if (start && end) return `${formatDate(start)} – ${formatDate(end)}`;
-  if (start) return `Since ${formatDate(start)}`;
-  if (end) return `Until ${formatDate(end)}`;
+function formatDateRange(start: string | null, end: string | null, note?: string | null): string | null {
+  if (start && end) return `${note ? `${note}: ` : ""}${formatDate(start)} – ${formatDate(end)}`;
+  // A note replaces the "Since"/"Until" framing, mirroring how node dates render.
+  if (start) return note ? `${note}: ${formatDate(start)}` : `Since ${formatDate(start)}`;
+  if (end) return note ? `${note}: ${formatDate(end)}` : `Until ${formatDate(end)}`;
   return null;
 }
 
 function parseMarkdown(text: string): string {
   return marked.parse(text, { async: false }) as string;
-}
-
-function formatCitationText(citation: Citation): string {
-  const parts: string[] = [];
-  if (citation.author) parts.push(citation.author);
-  if (citation.title) parts.push(citation.title);
-  else if (citation.url) parts.push(citation.url);
-  if (citation.work) parts.push(citation.work);
-  if (citation.publisher) parts.push(citation.publisher);
-  if (citation.date_published) parts.push(formatDate(citation.date_published));
-  return parts.join(", ");
 }
 
 export function CitationLink({
@@ -76,7 +66,7 @@ export function CitationLink({
   }, [isOpen]);
 
   if (!citation.url) return null;
-  const label = formatCitationText(citation);
+  const title = citation.title || citation.url;
 
   const show = () => {
     if (hideTimer.current) clearTimeout(hideTimer.current);
@@ -100,7 +90,13 @@ export function CitationLink({
         <span class="citation-arrow">↗</span>
       </a>
       <button class="citation-text-btn" onClick={() => (isOpen ? hide() : show())}>
-        <span class="citation-text">{label}</span>
+        <span class="citation-text-full">
+          {citation.author && <>{citation.author}, </>}
+          <span class="citation-text">{title}</span>
+          {citation.work && <>, {citation.work}</>}
+          {citation.publisher && <>, {citation.publisher}</>}
+          {citation.date_published && <>, {formatDate(citation.date_published)}</>}
+        </span>
       </button>
       {isOpen && tooltipPos && createPortal(
         <div
@@ -112,7 +108,7 @@ export function CitationLink({
         >
           {citation.author && <>{citation.author}, </>}
           <a class="citation-tooltip-title" href={citation.url} target="_blank" rel="noopener noreferrer">
-            {label}
+            {title}
           </a>
           {citation.work && (
             <>
@@ -305,6 +301,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
         e.description,
         e.date_start,
         e.date_end,
+        e.date_note,
         self,
       ]);
     };
@@ -375,7 +372,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
           // The primary carries the relationship's shared date range / description,
           // shown once below the node list. A member that differs (e.g. its own
           // start date) shows that inline under its own node instead.
-          const primaryDateRange = formatDateRange(primary.date_start, primary.date_end);
+          const primaryDateRange = formatDateRange(primary.date_start, primary.date_end, primary.date_note);
 
           // Merge citations across every member, keeping each source once.
           const seen = new Set<string>();
@@ -413,7 +410,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                 const otherId = m.source === edgeGroups.selfOf(m) ? m.target : m.source;
                 const other = nodeMap.get(otherId);
                 if (other?.type === "unknown") return null;
-                const memberDateRange = formatDateRange(m.date_start, m.date_end);
+                const memberDateRange = formatDateRange(m.date_start, m.date_end, m.date_note);
                 const showDate = memberDateRange && memberDateRange !== primaryDateRange;
                 const showDesc = m.description && m.description !== primary.description;
                 return (

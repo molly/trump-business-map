@@ -3,6 +3,7 @@ export type NodeType =
   | "business"
   | "intermediary"
   | "external"
+  | "holding"
   | "group"
   | "generic-group"
   | "product"
@@ -24,4 +25,5 @@ export const NODE_TYPES: Record<NodeType, NodeTypeConfig> = {
   product: { label: "Product", color: "#cfe4ff", textColor: "#1e40af", labelStyle: "entity" },
   unknown: { label: "Unknown", color: "#ced4db", textColor: "#374151", labelStyle: "person" },
   external: { label: "External company", color: "#ffd9d9", textColor: "#374151", labelStyle: "entity" },
+  holding: { label: "Holding", color: "#ffdda6", textColor: "#374151", labelStyle: "entity" },
 };

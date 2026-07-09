@@ -300,14 +300,19 @@ function injectIncomeBadges(
   // rendered width can be measured, so we collect each badge's pieces here and
   // fit the rect to the wider of the two lines once `g` is attached.
   const pending: {
+    group: SVGGElement;
     rect: SVGRectElement;
     text: SVGTextElement;
     sub: SVGTextElement | null;
     cx: number;
+    anchorY: number;
     y: number;
     height: number;
     padX: number;
     minWidth: number;
+    left: number;
+    right: number;
+    top: number;
   }[] = [];
 
   for (const badge of badges) {
@@ -384,7 +389,11 @@ function injectIncomeBadges(
     }
     g.appendChild(group);
     badgeEls.set(incomeBadgeKey(badge.target), group);
-    pending.push({ rect, text, sub, cx, y, height, padX, minWidth: badge.kind === "total" ? 92 : 60 });
+    pending.push({
+      group, rect, text, sub, cx, anchorY: bottom, y, height, padX,
+      minWidth: badge.kind === "total" ? 92 : 60,
+      left: 0, right: 0, top: y,
+    });
   }
 
   dest.appendChild(g);
@@ -395,8 +404,50 @@ function injectIncomeBadges(
     const amtW = p.text.getComputedTextLength();
     const subW = p.sub ? p.sub.getComputedTextLength() : 0;
     const width = Math.max(p.minWidth, Math.max(amtW, subW) + p.padX * 2);
-    p.rect.setAttribute("x", String(p.cx - width / 2));
+    p.left = p.cx - width / 2;
+    p.right = p.cx + width / 2;
+    p.rect.setAttribute("x", String(p.left));
     p.rect.setAttribute("width", String(width));
+  }
+
+  // Third pass — resolve overlaps. Badges hang at fixed anchor points, so two
+  // near targets can collide. Place them top-down and push any that overlaps an
+  // already-placed badge below it, then drop a thin stem from the anchor to the
+  // shifted badge so it still reads as belonging to its target.
+  const GAP = 6;
+  const HMARGIN = 4;
+  const placed: { left: number; right: number; top: number; bottom: number }[] = [];
+  for (const p of [...pending].sort((a, b) => a.y - b.y || a.left - b.left)) {
+    let top = p.y;
+    for (let guard = 0; guard < pending.length; guard++) {
+      let bumped = false;
+      for (const q of placed) {
+        const hOverlap = p.left < q.right + HMARGIN && p.right > q.left - HMARGIN;
+        const vOverlap = top < q.bottom + GAP && top + p.height > q.top;
+        if (hOverlap && vOverlap) {
+          top = q.bottom + GAP;
+          bumped = true;
+        }
+      }
+      if (!bumped) break;
+    }
+    p.top = top;
+    placed.push({ left: p.left, right: p.right, top, bottom: top + p.height });
+  }
+
+  for (const p of pending) {
+    const dy = p.top - p.y;
+    if (dy < 0.5) continue;
+    p.group.setAttribute("transform", `translate(0 ${dy})`);
+    // Stem from the anchor down to the shifted badge's top. Drawn behind every
+    // badge (prepended) so it's occluded where it passes under other badges.
+    const stem = document.createElementNS(SVG_NS, "rect");
+    stem.setAttribute("class", "income-badge-rect income-badge-stem");
+    stem.setAttribute("x", String(p.cx - 1.5));
+    stem.setAttribute("y", String(p.anchorY));
+    stem.setAttribute("width", "3");
+    stem.setAttribute("height", String(p.top - p.anchorY));
+    g.insertBefore(stem, g.firstChild);
   }
 
   return g;
