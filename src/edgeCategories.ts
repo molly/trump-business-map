@@ -1,4 +1,4 @@
-export type EdgeCategory = "family" | "control" | "deals" | "holdings" | "legal";
+export type EdgeCategory = "family" | "control" | "deals" | "holdings" | "legal" | "political";
 
 export interface EdgeCategoryConfig {
   label: string;
@@ -14,6 +14,7 @@ export const EDGE_CATEGORIES: Record<EdgeCategory, EdgeCategoryConfig> = {
   deals: { label: "Deals", description: "Issuance, operation, money flows, licensing, and partnerships." },
   holdings: { label: "Holdings", description: "Treasuries and token ownership." },
   legal: { label: "Legal & regulatory", description: "Legal and regulatory actions and outcomes." },
+  political: { label: "Political", description: "Political appointments and contributions." },
   family: { label: "Family", description: "Familial relationships between people." },
 };
 

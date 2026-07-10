@@ -11,9 +11,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "og": "node scripts/og.mjs",
     "tests": "for f in tests/test_*.py; do python \"$f\" || exit 1; done && python tests/list_uncited_edges.py"
   },
   "dependencies": {
+    "@fontsource/libre-franklin": "^5.2.8",
+    "@fontsource/newsreader": "^5.2.10",
+    "@fontsource/roboto": "^5.2.10",
     "marked": "^18.0.2",
     "preact": "^10.29.1",
     "svg-pan-zoom": "^3.6.2"
@@ -22,6 +26,7 @@
     "@preact/preset-vite": "^2.10.5",
     "@types/node": "^24.12.2",
     "@types/svg-pan-zoom": "^3.3.0",
+    "playwright": "^1.61.1",
     "typescript": "~6.0.2",
     "vite": "^8.0.10"
   }

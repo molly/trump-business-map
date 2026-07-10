@@ -32,7 +32,12 @@ CREATE TABLE node_parents (
 CREATE TABLE edges (
     id              TEXT PRIMARY KEY,  -- convention: sourceid-targetid[-n]
     source          TEXT NOT NULL REFERENCES nodes(id),
-    target          TEXT NOT NULL REFERENCES nodes(id),
+    -- Normally a node id. When target_type = 'edge', target is an edge id: a
+    -- relationship pointing at another relationship (drawn in base.svg as a path
+    -- landing on that edge; SidePanel renders the far end as a named relationship).
+    target          TEXT NOT NULL,
+    target_type     TEXT NOT NULL DEFAULT 'node',  -- "node" or "edge"
+    target_label    TEXT,              -- sidebar text for the far end when target_type='edge'
     label           TEXT,
     label_to        TEXT,              -- label shown from source's perspective
     label_from      TEXT,              -- label shown from target's perspective
@@ -43,7 +48,8 @@ CREATE TABLE edges (
     date_note       TEXT,              -- e.g. "announced", "approximately"
     label_x         REAL,              -- explicit label position (SVG coords)
     label_y         REAL,
-    CHECK(directionality IN ('forward', 'none', 'bidirectional'))
+    CHECK(directionality IN ('forward', 'none', 'bidirectional')),
+    CHECK(target_type IN ('node', 'edge'))
 );
 
 CREATE TABLE citations (

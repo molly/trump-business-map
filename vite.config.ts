@@ -54,5 +54,6 @@ function prepareData(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [preact(), prepareData()],
-  base: "/trump-business-map/",
+  // Served at the root of map.citationneeded.news.
+  base: "/",
 });

@@ -4,6 +4,8 @@ export type NodeType =
   | "intermediary"
   | "external"
   | "holding"
+  | "agency"
+  | "political"
   | "group"
   | "generic-group"
   | "product"
@@ -26,4 +28,8 @@ export const NODE_TYPES: Record<NodeType, NodeTypeConfig> = {
   unknown: { label: "Unknown", color: "#ced4db", textColor: "#374151", labelStyle: "person" },
   external: { label: "External company", color: "#ffd9d9", textColor: "#374151", labelStyle: "entity" },
   holding: { label: "Holding", color: "#ffdda6", textColor: "#374151", labelStyle: "entity" },
+  // Label lives in the logo art; not drawn on the map (see injectSvgLabels), only
+  // exposed as the node's accessible name and shown in the side panel / legend.
+  agency: { label: "Agency", color: "#d8dee9", textColor: "#374151", labelStyle: "entity" },
+  political: { label: "Political", color: "#ffd6f5", textColor: "#9d174d", labelStyle: "entity" },
 };

@@ -26,7 +26,14 @@ export interface Node {
 export interface Edge {
   id: string
   source: string
+  // A target is normally another node, but may be another edge (target_type
+  // 'edge'): a relationship that points at a relationship. `target` then holds
+  // an edge id and the SidePanel renders the other end as a named relationship.
   target: string
+  target_type: 'node' | 'edge'
+  // Sidebar text for the far end when target_type is 'edge'; falls back to the
+  // target edge's endpoint names when null.
+  target_label: string | null
   label: string | null
   label_to: string | null
   label_from: string | null

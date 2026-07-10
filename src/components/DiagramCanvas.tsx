@@ -12,11 +12,27 @@ const FONT_SIZE_PORTRAIT = 12;
 const FONT_SIZE_GROUP = 16;
 const FONT_SIZE_ENTITY = 20;
 
+// Sum every translate() from the element up through its ancestors, stopping at
+// the <svg> root. getBBox() reports coordinates in the element's local space, so
+// a node whose offset lives on a wrapping <g transform> (e.g. an Inkscape
+// copy/paste) needs the ancestor translates added back to land in root coords.
 function getElementTranslate(el: Element): [number, number] {
-  const t = el.getAttribute("transform");
-  if (!t) return [0, 0];
-  const m = t.match(/translate\s*\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
-  return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+  let tx = 0;
+  let ty = 0;
+  for (
+    let cur: Element | null = el;
+    cur && cur.nodeName !== "svg";
+    cur = cur.parentElement
+  ) {
+    const t = cur.getAttribute("transform");
+    if (!t) continue;
+    const m = t.match(/translate\s*\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+    if (m) {
+      tx += parseFloat(m[1]);
+      ty += parseFloat(m[2]);
+    }
+  }
+  return [tx, ty];
 }
 
 // A "word" is a run of non-space text that may span style boundaries (e.g.
@@ -117,12 +133,24 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     text.setAttribute("class", `node-label label-${node.type}`);
     text.setAttribute("data-label-for", node.id);
     text.setAttribute("text-anchor", "middle");
-    text.setAttribute("font-family", "system-ui, 'Segoe UI', Roboto, sans-serif");
+    text.setAttribute("font-family", "'Libre Franklin', system-ui, 'Segoe UI', Roboto, sans-serif");
     text.setAttribute("font-weight", "500");
     text.setAttribute("fill", "#1a1a1a");
     text.setAttribute("pointer-events", "none");
 
     if (node.type === "unknown") continue;
+
+    // An agency's name is baked into its logo art, so we don't draw a text label.
+    // Expose the name to assistive tech via a <title> on the node element (SVG's
+    // accessible-name mechanism) instead of rendering it visibly.
+    if (node.type === "agency") {
+      if (!pathEl.querySelector(":scope > title")) {
+        const title = document.createElementNS(SVG_NS, "title");
+        title.textContent = markdownToPlainText(node.label);
+        pathEl.insertBefore(title, pathEl.firstChild);
+      }
+      continue;
+    }
 
     const labelStyle = NODE_TYPES[node.type]?.labelStyle;
     const runs = inlineMarkdownToRuns(node.label);
@@ -167,6 +195,47 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
   }
 
   svgEl.appendChild(g);
+}
+
+// One-shot framing used by the OG-image page: fit the pan/zoom view to the union
+// bounding box of the given node ids, offset from center by a fraction of the
+// viewport (so the featured cluster sits to the right of the overlay card). Static
+// — no interaction happens afterward, so we don't sync svg-pan-zoom's own state
+// beyond its public zoom()/pan() calls.
+function fitViewToNodes(
+  pz: ReturnType<typeof svgPanZoom>,
+  svgEl: SVGSVGElement,
+  view: { nodeIds: string[]; padding?: number; offsetXFrac?: number; offsetYFrac?: number },
+) {
+  const { nodeIds, padding = 1.4, offsetXFrac = 0, offsetYFrac = 0 } = view;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  let found = false;
+  for (const id of nodeIds) {
+    const el = svgEl.querySelector(`[id="${CSS.escape(id)}"]`) as SVGGraphicsElement | null;
+    if (!el) continue;
+    const bb = el.getBBox();
+    const [tx, ty] = getElementTranslate(el);
+    minX = Math.min(minX, bb.x + tx);
+    minY = Math.min(minY, bb.y + ty);
+    maxX = Math.max(maxX, bb.x + bb.width + tx);
+    maxY = Math.max(maxY, bb.y + bb.height + ty);
+    found = true;
+  }
+  if (!found) return;
+  const w = maxX - minX;
+  const h = maxY - minY;
+  const cx = minX + w / 2;
+  const cy = minY + h / 2;
+  const sizes = pz.getSizes();
+  const vw = sizes.width;
+  const vh = sizes.height;
+  const baseZoom = sizes.realZoom / pz.getZoom();
+  pz.zoom(Math.min(vw / (w * padding), vh / (h * padding)) / baseZoom);
+  const rz = pz.getSizes().realZoom;
+  pz.pan({ x: vw * (0.5 + offsetXFrac) - cx * rz, y: vh * (0.5 + offsetYFrac) - cy * rz });
 }
 
 const EDGE_COLOR_DIM = "#777";
@@ -224,7 +293,7 @@ function injectEdgeLabels(svgEl: SVGSVGElement, edges: EdgeLabel[], elMap: EdgeE
       textEl.setAttribute("x", String(x));
       textEl.setAttribute("y", String(y));
       textEl.setAttribute("text-anchor", "middle");
-      textEl.setAttribute("font-family", "system-ui, 'Segoe UI', Roboto, sans-serif");
+      textEl.setAttribute("font-family", "'Libre Franklin', system-ui, 'Segoe UI', Roboto, sans-serif");
       textEl.setAttribute("font-size", "14");
       textEl.setAttribute("font-weight", "500");
       textEl.setAttribute("fill", EDGE_COLOR_DIM);
@@ -467,6 +536,8 @@ interface Props {
   spotlightTarget: IncomeTarget | null;
   onNodeClick: (id: string | null) => void;
   onRegisterPanTo: (fn: (id: string) => void) => void;
+  // One-shot framing for the OG-image page; omit for the normal fit-and-center view.
+  initialView?: { nodeIds: string[]; padding?: number; offsetXFrac?: number; offsetYFrac?: number };
 }
 
 export const DiagramCanvas = memo(function DiagramCanvas({
@@ -483,6 +554,7 @@ export const DiagramCanvas = memo(function DiagramCanvas({
   spotlightTarget,
   onNodeClick,
   onRegisterPanTo,
+  initialView,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const portraitLayerRef = useRef<HTMLDivElement>(null);
@@ -600,6 +672,8 @@ export const DiagramCanvas = memo(function DiagramCanvas({
         incomeBadgeEls.current,
       );
     }
+
+    if (initialView) fitViewToNodes(panZoomRef.current, svgEl as SVGSVGElement, initialView);
 
     onRegisterPanTo((id: string) => {
       const el = container.querySelector(`[id="${CSS.escape(id)}"]`) as SVGGraphicsElement | null;

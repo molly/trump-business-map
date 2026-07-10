@@ -27,15 +27,24 @@ function formatDate(iso: string): string {
 }
 
 function formatDateRange(start: string | null, end: string | null, note?: string | null): string | null {
-  if (start && end) return `${note ? `${note}: ` : ""}${formatDate(start)} – ${formatDate(end)}`;
+  if (start && end) return `${note ? `${note} ` : ""}${formatDate(start)} – ${formatDate(end)}`;
   // A note replaces the "Since"/"Until" framing, mirroring how node dates render.
-  if (start) return note ? `${note}: ${formatDate(start)}` : `Since ${formatDate(start)}`;
-  if (end) return note ? `${note}: ${formatDate(end)}` : `Until ${formatDate(end)}`;
+  if (start) return note ? `${note} ${formatDate(start)}` : `Since ${formatDate(start)}`;
+  if (end) return note ? `${note} ${formatDate(end)}` : `Until ${formatDate(end)}`;
   return null;
 }
 
 function parseMarkdown(text: string): string {
   return marked.parse(text, { async: false }) as string;
+}
+
+// Whitespace-insensitive text key, used to decide whether two edges carry "the
+// same" description/label. Two grouped edges may hold the same prose but differ
+// by an accidental newline (e.g. \n\n\n vs \n\n between paragraphs); comparing
+// raw strings would then show the description twice — once per member and once
+// as the group's shared description.
+function textKey(s: string | null): string {
+  return s ? s.replace(/\s+/g, " ").trim() : "";
 }
 
 export function CitationLink({
@@ -161,6 +170,22 @@ function NodeChip({ type, imagePath }: { type: string; imagePath?: string | null
   return <span class="node-type-square" style={color ? `background:${color}` : undefined} aria-hidden="true" />;
 }
 
+// The two endpoint nodes of an edge, rendered as "A–B" — used when a connection's
+// far end is another edge (a relationship pointing at a relationship).
+function RelationshipEnds({ edge, nodeMap }: { edge: Edge; nodeMap: Map<string, Node> }) {
+  const a = nodeMap.get(edge.source);
+  const b = nodeMap.get(edge.target);
+  const label = (n: Node | undefined, fallback: string) =>
+    n?.label ? <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(n.label) }} /> : <span>{fallback}</span>;
+  return (
+    <>
+      {label(a, edge.source)}
+      {"–"}
+      {label(b, edge.target)}
+    </>
+  );
+}
+
 export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
   const panelRef = useRef<HTMLElement>(null);
   const [activeTooltipId, setActiveTooltipId] = useState<string | null>(null);
@@ -223,8 +248,16 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
         if (depthOf.has(id)) continue; // already reached at a shallower depth
         const anc = nodeById.get(id);
         if (!anc || anc.type !== "group") continue;
-        provOf.set(anc.id, anc);
         depthOf.set(anc.id, depth);
+        // A group whose only leaf member is this node contributes no inherited
+        // edges: its relationships describe the group as a whole (e.g. a
+        // collective ownership stake), so attributing them to the sole modeled
+        // member would overstate that member's share. Still traverse upward —
+        // a higher group may have other members to genuinely share edges with.
+        const leaves = leavesOf(anc.id);
+        if (!(leaves.length === 1 && leaves[0].id === node.id)) {
+          provOf.set(anc.id, anc);
+        }
         next.push(...anc.parents);
       }
       frontier = next;
@@ -245,6 +278,8 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
     // a node's own edges.
     const inheritRank = (e: Edge) => depthOf.get(selfOf(e)!) ?? 0;
     const familyRank = (e: Edge) => (e.category === "family" ? 0 : 1);
+    // Legal & regulatory connections sink below every other category.
+    const legalRank = (e: Edge) => (e.category === "legal" ? 1 : 0);
     // Direction relative to the self endpoint: incoming first, then outgoing.
     const dirRank = (e: Edge) => {
       if (e.directionality === "none") return 3;
@@ -259,6 +294,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
     const compare = (a: Edge, b: Edge) => {
       if (inheritRank(a) !== inheritRank(b)) return inheritRank(a) - inheritRank(b);
       if (familyRank(a) !== familyRank(b)) return familyRank(a) - familyRank(b);
+      if (legalRank(a) !== legalRank(b)) return legalRank(a) - legalRank(b);
       if (dirRank(a) !== dirRank(b)) return dirRank(a) - dirRank(b);
       if (groupRank(a) !== groupRank(b)) return groupRank(a) - groupRank(b);
       const aUnknown = unknownIds.has(otherOf(a)) ? 0 : 1;
@@ -298,7 +334,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
         e.directionality,
         isSource,
         e.category,
-        e.description,
+        textKey(e.description),
         e.date_start,
         e.date_end,
         e.date_note,
@@ -349,6 +385,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
   }, [data.citations, data.entity_citations]);
 
   const nodeMap = useMemo(() => new Map(data.nodes.map((n) => [n.id, n])), [data.nodes]);
+  const edgeMap = useMemo(() => new Map(data.edges.map((e) => [e.id, e])), [data.edges]);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Escape") onClose();
@@ -408,23 +445,45 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
               )}
               {members.map((m) => {
                 const otherId = m.source === edgeGroups.selfOf(m) ? m.target : m.source;
-                const other = nodeMap.get(otherId);
+                // The far end is normally a node, but may be another edge
+                // (target_type 'edge') — a relationship pointing at a
+                // relationship. Render that as a named, clickable relationship
+                // resolving to one of the target edge's endpoint nodes.
+                const relEdge = m.target_type === "edge" ? edgeMap.get(otherId) : undefined;
+                const other = relEdge ? undefined : nodeMap.get(otherId);
                 if (other?.type === "unknown") return null;
                 const memberDateRange = formatDateRange(m.date_start, m.date_end, m.date_note);
                 const showDate = memberDateRange && memberDateRange !== primaryDateRange;
-                const showDesc = m.description && m.description !== primary.description;
+                const showDesc = m.description && textKey(m.description) !== textKey(primary.description);
                 return (
                   <div key={m.id} class="connection-member">
-                    <div class="connection-main">
-                      <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
-                      <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
-                        {other?.label ? (
-                          <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(other.label) }} />
-                        ) : (
-                          otherId
-                        )}
-                      </button>
-                    </div>
+                    {relEdge ? (
+                      <div class="connection-main">
+                        <span class="connection-rel-square" aria-hidden="true">
+                          ⇄
+                        </span>
+                        <button class="connection-node" onClick={() => onNodeSelect(relEdge.source)}>
+                          {m.target_label ? (
+                            <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(m.target_label) }} />
+                          ) : (
+                            <>
+                              the <RelationshipEnds edge={relEdge} nodeMap={nodeMap} /> relationship
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    ) : (
+                      <div class="connection-main">
+                        <NodeChip type={other?.type ?? "business"} imagePath={other?.image_path} />
+                        <button class="connection-node" onClick={() => onNodeSelect(otherId)}>
+                          {other?.label ? (
+                            <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(other.label) }} />
+                          ) : (
+                            otherId
+                          )}
+                        </button>
+                      </div>
+                    )}
                     {showDate && <div class="connection-date-range">{memberDateRange}</div>}
                     {showDesc && (
                       <div
@@ -494,10 +553,10 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
           {(node.date_start || node.date_end || node.url) && (
             <div class="panel-meta">
               {node.date_start && (
-                <span>{node.date_note && !node.date_end ? `${node.date_note}: ` : ""}{formatDate(node.date_start)}</span>
+                <span>{node.date_note && !node.date_end ? `${node.date_note} ` : ""}{formatDate(node.date_start)}</span>
               )}
               {node.date_end && (
-                <span>{node.date_note ? `${node.date_note}: ` : "Dissolved: "}{formatDate(node.date_end)}</span>
+                <span>{node.date_note ? `${node.date_note} ` : "Dissolved: "}{formatDate(node.date_end)}</span>
               )}
               {node.url && (
                 <a href={node.url} target="_blank" rel="noopener noreferrer">
