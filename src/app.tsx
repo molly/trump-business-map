@@ -46,6 +46,10 @@ export function App() {
   );
   const [incomeOn, setIncomeOn] = useState(false);
   const [spotlightTarget, setSpotlightTarget] = useState<IncomeTarget | null>(null);
+  // Which bottom sheet the mobile toolbar has open (desktop leaves this null).
+  const [mobileSheet, setMobileSheet] = useState<"filters" | "legend" | null>(null);
+  // Desktop-only: collapse the legend to just its header (ignored in the mobile sheet).
+  const [legendCollapsed, setLegendCollapsed] = useState(false);
 
   // Ref to the pan-to-node function exposed by DiagramCanvas
   const panToRef = useRef<((id: string) => void) | null>(null);
@@ -221,7 +225,7 @@ export function App() {
   }, []);
 
   return (
-    <div class="app">
+    <div class={mobileSheet ? `app sheet-${mobileSheet}` : "app"}>
       <div class="cn-topbar">
         <div class="cn-topbar-contents">
           <span>
@@ -287,7 +291,16 @@ export function App() {
           />
         )}
 
-        <div class="legend" aria-label="Legend">
+        <div class={legendCollapsed ? "legend collapsed" : "legend"} aria-label="Legend">
+          <button
+            type="button"
+            class="legend-header"
+            aria-expanded={!legendCollapsed}
+            onClick={() => setLegendCollapsed((c) => !c)}
+          >
+            <span class="legend-caret" aria-hidden="true">{legendCollapsed ? "▸" : "▾"}</span>
+            Legend
+          </button>
           {NODE_LEGEND.map(({ type, label }) => (
             <div class="legend-item" key={type}>
               <span class="legend-swatch" style={{ background: NODE_TYPES[type].color }} aria-hidden="true" />
@@ -315,6 +328,43 @@ export function App() {
             onNodeSelect={handleNodeSelect}
             onClose={() => setSelectedNodeId(null)}
           />
+        )}
+
+        {data && (
+          <>
+            {mobileSheet && <div class="mobile-scrim" onClick={() => setMobileSheet(null)} />}
+            <nav class="mobile-toolbar" aria-label="Map controls">
+              <button
+                type="button"
+                class={mobileSheet === "filters" ? "mobile-tbtn active" : "mobile-tbtn"}
+                aria-pressed={mobileSheet === "filters"}
+                onClick={() => setMobileSheet((s) => (s === "filters" ? null : "filters"))}
+              >
+                <svg class="mobile-tbtn-ic" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M2.5 4h13l-5 6v4.2l-3 1.6V10l-5-6Z" fill="currentColor" />
+                </svg>
+                Filters
+              </button>
+              <button
+                type="button"
+                class={mobileSheet === "legend" ? "mobile-tbtn active" : "mobile-tbtn"}
+                aria-pressed={mobileSheet === "legend"}
+                onClick={() => setMobileSheet((s) => (s === "legend" ? null : "legend"))}
+              >
+                <svg class="mobile-tbtn-ic" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <g fill="currentColor">
+                    <rect x="2" y="3" width="3" height="3" rx="0.6" />
+                    <rect x="7" y="3.7" width="9" height="1.6" rx="0.8" opacity="0.55" />
+                    <rect x="2" y="7.5" width="3" height="3" rx="0.6" />
+                    <rect x="7" y="8.2" width="9" height="1.6" rx="0.8" opacity="0.55" />
+                    <rect x="2" y="12" width="3" height="3" rx="0.6" />
+                    <rect x="7" y="12.7" width="9" height="1.6" rx="0.8" opacity="0.55" />
+                  </g>
+                </svg>
+                Legend
+              </button>
+            </nav>
+          </>
         )}
       </main>
     </div>

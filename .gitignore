@@ -26,3 +26,4 @@ public/diagram.svg
 *.njsproj
 *.sln
 *.sw?
+DEPLOY.md

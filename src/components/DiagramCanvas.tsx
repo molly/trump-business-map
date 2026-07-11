@@ -679,17 +679,32 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       const el = container.querySelector(`[id="${CSS.escape(id)}"]`) as SVGGraphicsElement | null;
       if (!el || !panZoomRef.current) return;
       const bbox = el.getBBox();
-      const cx = bbox.x + bbox.width / 2;
-      const cy = bbox.y + bbox.height / 2;
+      // getBBox is in the element's local space, before its own translate; add the
+      // accumulated translate to get the center in the pan/zoom viewport's space
+      // (same correction fitViewToNodes makes), or panning lands at the wrong spot.
+      const [tx, ty] = getElementTranslate(el);
+      const cx = bbox.x + tx + bbox.width / 2;
+      const cy = bbox.y + ty + bbox.height / 2;
       const sizes = panZoomRef.current.getSizes();
       const { width: vw, height: vh } = sizes;
 
-      const targetZoom = Math.min(2, Math.max(0.5, Math.min(vw / (bbox.width * 3), vh / (bbox.height * 3))));
-      panZoomRef.current.zoom(targetZoom);
+      // `vw / (bbox.width * 3)` is a *realZoom* (screen px per SVG unit), but .zoom()
+      // takes a zoom *level*, where realZoom = level × base. `base` is the fit-to-
+      // viewport scale, tiny on small screens — so convert before zooming, otherwise
+      // the map zooms way out on mobile.
+      const base = sizes.realZoom / panZoomRef.current.getZoom();
+      const targetRealZoom = Math.min(2, Math.max(0.5, Math.min(vw / (bbox.width * 3), vh / (bbox.height * 3))));
+      panZoomRef.current.zoom(targetRealZoom / base);
       const newRealZoom = panZoomRef.current.getSizes().realZoom;
+      // Center the node in the map area the detail panel doesn't cover: it opens as a
+      // bottom sheet on mobile (bias the target up) and a ~360px right column on
+      // desktop (bias it left), so the selected node isn't hidden behind the panel.
+      const isMobile = vw <= 640;
+      const targetX = isMobile ? vw / 2 : (vw - 360) / 2;
+      const targetY = isMobile ? vh * 0.22 : vh / 2;
       panZoomRef.current.pan({
-        x: vw / 2 - cx * newRealZoom,
-        y: vh / 2 - cy * newRealZoom,
+        x: targetX - cx * newRealZoom,
+        y: targetY - cy * newRealZoom,
       });
       updatePortraits();
     });
@@ -744,24 +759,70 @@ export const DiagramCanvas = memo(function DiagramCanvas({
     const container = containerRef.current;
     if (!container || !svgContent) return;
 
-    const onClick = (e: MouseEvent) => {
-      let el: Element | null = e.target as Element;
-      while (el && el !== container) {
-        const id = (el as HTMLElement).id;
-        if (id && nodeIds.has(id)) {
-          onNodeClick(id);
+    // Walk up from an element to the container, returning the node it belongs to.
+    const nodeAt = (el: Element | null): string | null => {
+      for (let cur = el; cur && cur !== container; cur = cur.parentElement) {
+        const id = (cur as HTMLElement).id;
+        if (id && nodeIds.has(id)) return id;
+      }
+      return null;
+    };
+
+    // Walk up from an element, returning the panel node of the edge it belongs to.
+    // An edge label carries data-edge-for; the arrow path carries the edge id.
+    const edgeNodeAt = (el: Element | null): string | null => {
+      for (let cur = el; cur && cur !== container; cur = cur.parentElement) {
+        const id = (cur as HTMLElement).id;
+        const edgeId = cur.getAttribute?.("data-edge-for") ?? (id && edgePanelNode.has(id) ? id : null);
+        if (edgeId) return edgePanelNode.get(edgeId) ?? null;
+      }
+      return null;
+    };
+
+    // Select what's under a point. Edge arrows/labels are painted on top of nodes, so
+    // the topmost element can be an edge overlapping a node — check every element at
+    // the point and let a node win over an overlapping edge.
+    const selectAtPoint = (x: number, y: number) => {
+      const els = document.elementsFromPoint(x, y).filter((el) => container.contains(el));
+      for (const el of els) {
+        const nodeId = nodeAt(el);
+        if (nodeId) {
+          onNodeClick(nodeId);
           return;
         }
-        // An edge: the label carries data-edge-for, the arrow path carries the edge
-        // id. Either way, open its shared-label group's common node.
-        const edgeId = el.getAttribute?.("data-edge-for") ?? (id && edgePanelNode.has(id) ? id : null);
-        if (edgeId) {
-          onNodeClick(edgePanelNode.get(edgeId) ?? null);
+      }
+      for (const el of els) {
+        const edgeNode = edgeNodeAt(el);
+        if (edgeNode) {
+          onNodeClick(edgeNode);
           return;
         }
-        el = el.parentElement;
       }
       onNodeClick(null);
+    };
+
+    const onClick = (e: MouseEvent) => selectAtPoint(e.clientX, e.clientY);
+
+    // svg-pan-zoom preventDefaults the touch events it consumes, so the browser never
+    // synthesizes a click on tap. Detect a tap ourselves — a single touch that ends
+    // near where it started (not a pan) — and select whatever is under the finger.
+    let tapStart: { x: number; y: number; t: number } | null = null;
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        tapStart = null;
+        return;
+      }
+      const t = e.touches[0];
+      tapStart = { x: t.clientX, y: t.clientY, t: Date.now() };
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const start = tapStart;
+      tapStart = null;
+      if (!start || e.changedTouches.length !== 1) return;
+      const t = e.changedTouches[0];
+      const moved = Math.hypot(t.clientX - start.x, t.clientY - start.y);
+      if (moved > 10 || Date.now() - start.t > 500) return; // a pan or long-press, not a tap
+      selectAtPoint(t.clientX, t.clientY);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -774,9 +835,13 @@ export const DiagramCanvas = memo(function DiagramCanvas({
     };
 
     container.addEventListener("click", onClick);
+    container.addEventListener("touchstart", onTouchStart, { passive: true });
+    container.addEventListener("touchend", onTouchEnd);
     container.addEventListener("keydown", onKeyDown);
     return () => {
       container.removeEventListener("click", onClick);
+      container.removeEventListener("touchstart", onTouchStart);
+      container.removeEventListener("touchend", onTouchEnd);
       container.removeEventListener("keydown", onKeyDown);
     };
   }, [svgContent, nodeIds, edgePanelNode, onNodeClick]);

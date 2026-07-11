@@ -52,6 +52,9 @@ function formatFiled(iso: string): string {
 // clicking opens that node's detail panel.
 export function IncomeLedger({ snapshot, groups, total, onHoverTarget, onSelectNode }: Props) {
   const [activeTooltipId, setActiveTooltipId] = useState<string | null>(null);
+  // The ledger can collapse to just its header while the income overlay — and its
+  // on-map badges — stays on, so the map can be read without the panel covering it.
+  const [collapsed, setCollapsed] = useState(false);
 
   const renderCites = (entryId: string, cites: LedgerEntry["citations"]) =>
     cites.length > 0 && (
@@ -70,10 +73,25 @@ export function IncomeLedger({ snapshot, groups, total, onHoverTarget, onSelectN
     );
 
   return (
-    <aside class="income-ledger" role="complementary" aria-label={snapshot.title ?? "Income"}>
+    <aside
+      class={collapsed ? "income-ledger collapsed" : "income-ledger"}
+      role="complementary"
+      aria-label={snapshot.title ?? "Income"}
+    >
       <div class="income-ledger-head">
-        {snapshot.title && <h3>{snapshot.title}</h3>}
-        {snapshot.doc_label && (
+        <div class="income-ledger-head-top">
+          {snapshot.title && <h3>{snapshot.title}</h3>}
+          <button
+            type="button"
+            class="income-ledger-collapse"
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand income panel" : "Collapse income panel"}
+            onClick={() => setCollapsed((c) => !c)}
+          >
+            <span class="income-ledger-caret" aria-hidden="true">{collapsed ? "▴" : "▾"}</span>
+          </button>
+        </div>
+        {!collapsed && snapshot.doc_label && (
           <div class="income-ledger-dt">
             {snapshot.doc_link ? (
               <a href={snapshot.doc_link} target="_blank" rel="noopener noreferrer">
@@ -84,12 +102,12 @@ export function IncomeLedger({ snapshot, groups, total, onHoverTarget, onSelectN
             )}
           </div>
         )}
-        {snapshot.doc_date && (
+        {!collapsed && snapshot.doc_date && (
           <div class="income-ledger-filed">Filed {formatFiled(snapshot.doc_date)}</div>
         )}
       </div>
 
-      <div class="income-ledger-body">
+      {!collapsed && <div class="income-ledger-body">
         {groups.map((group) => {
           const { key, target, node, edge, edgeSource, edgeTarget, selectId, entries, sumLabel } = group;
           const colorNode = node ?? edgeSource;
@@ -161,14 +179,16 @@ export function IncomeLedger({ snapshot, groups, total, onHoverTarget, onSelectN
             </div>
           );
         })}
-      </div>
+      </div>}
 
-      <div class="income-ledger-foot">
-        <span class="income-ledger-foot-lbl">Total reported</span>
-        <span class="income-ledger-foot-tot">{total ? formatRange(total) : "—"}</span>
-      </div>
+      {!collapsed && (
+        <div class="income-ledger-foot">
+          <span class="income-ledger-foot-lbl">Total reported</span>
+          <span class="income-ledger-foot-tot">{total ? formatRange(total) : "—"}</span>
+        </div>
+      )}
 
-      {snapshot.caveat && <div class="income-ledger-cav">{snapshot.caveat}</div>}
+      {!collapsed && snapshot.caveat && <div class="income-ledger-cav">{snapshot.caveat}</div>}
     </aside>
   );
 }

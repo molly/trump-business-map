@@ -109,6 +109,9 @@
   inset: 0;
   background: #f5f5f4;
   cursor: grab;
+  /* Claim all touch gestures for svg-pan-zoom so mobile browsers don't hijack
+     pinch/drag for native page zoom and scroll. */
+  touch-action: none;
 }
 
 .diagram-container:active {
@@ -223,7 +226,7 @@
 }
 
 .edge-filters-caret {
-  font-size: 10px;
+  font-size: 13px;
   color: #9ca3af;
 }
 
@@ -294,6 +297,41 @@
   color: #374151;
   pointer-events: none;
   backdrop-filter: blur(2px);
+}
+
+/* The legend is pointer-events:none so it doesn't block the map; the header opts
+   back in so it can be clicked to collapse. */
+.legend-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111;
+  pointer-events: auto;
+}
+
+.legend-caret {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.legend.collapsed {
+  gap: 0;
+}
+
+.legend.collapsed .legend-header {
+  margin-bottom: 0;
+}
+
+.legend.collapsed .legend-item {
+  display: none;
 }
 
 .legend-item {
@@ -990,6 +1028,7 @@
   font-weight: 600;
   color: #6b6b6b;
   padding: 5px 13px;
+  white-space: nowrap;
   border-radius: 6px;
   transition:
     background 0.18s,
@@ -1157,10 +1196,44 @@
   border-bottom: 1px solid #ececec;
 }
 
+.income-ledger.collapsed {
+  height: auto;
+}
+
+.income-ledger.collapsed .income-ledger-head {
+  border-bottom: none;
+}
+
+.income-ledger-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .income-ledger-head h3 {
   font-size: 14px;
   margin: 7px 0 2px;
   color: #111;
+}
+
+.income-ledger.collapsed .income-ledger-head h3 {
+  margin: 0;
+}
+
+.income-ledger-collapse {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  margin: 0;
+  color: #6b7280;
+  line-height: 1;
+}
+
+.income-ledger-caret {
+  font-size: 13px;
 }
 
 .income-ledger-dt {
@@ -1352,28 +1425,250 @@
   line-height: 1.45;
 }
 
-/* ── Mobile ──────────────────────────────────────────────────────────────────── */
+/* ── Mobile bottom toolbar + sheets ──────────────────────────────────────────── */
+
+/* Toolbar and mobile-only sheet chrome are hidden on desktop. */
+.mobile-toolbar {
+  display: none;
+}
 
 @media (max-width: 640px) {
-  .side-panel,
-  .income-ledger {
-    width: 100%;
-    border-left: none;
-    border-top: 1px solid #e5e5e5;
-    height: 50%;
-    top: auto;
-    bottom: 0;
-  }
-
-  .income-controls {
-    top: 8px;
+  /* Stack the header on mobile: title on its own row, search full-width below,
+     instead of dropping the title to fit both on one line. */
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    gap: 8px 12px;
   }
 
   .topbar-title {
-    display: none;
+    flex-basis: 100%;
+    font-size: 16px;
   }
 
   .search-container {
     max-width: none;
+  }
+
+  /* Fixed toolbar pinned to the bottom of the map area. The grey background
+     shows through the 1px gaps as dividers between buttons. */
+  .mobile-toolbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 22;
+    display: flex;
+    gap: 1px;
+    background: #d3d3d1;
+    border-top: 1px solid #cfcfcd;
+  }
+
+  .mobile-tbtn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 54px;
+    padding: 6px 4px;
+    border: none;
+    background: #fff;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4a4a48;
+    cursor: pointer;
+  }
+
+  .mobile-tbtn-ic {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .mobile-tbtn.active {
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  /* Dimmed backdrop behind an open sheet; tapping it closes the sheet. */
+  .mobile-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 28;
+    background: rgba(20, 22, 28, 0.34);
+  }
+
+  /* Filters and legend become square-cornered bottom sheets sitting on top of
+     the toolbar. Hidden until the matching toolbar button opens them. */
+  .edge-filters,
+  .legend {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 54px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: 56vh;
+    margin: 0;
+    padding: 0 16px 16px;
+    overflow-y: auto;
+    background: #fff;
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    border-radius: 0;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
+    backdrop-filter: none;
+    pointer-events: auto;
+    z-index: 30;
+    display: none;
+  }
+
+  /* Flat drag handle — no rounding. */
+  .edge-filters::before,
+  .legend::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 3px;
+    margin: 8px auto 12px;
+    background: #d0d0cd;
+  }
+
+  .app.sheet-filters .edge-filters {
+    display: block;
+  }
+
+  .app.sheet-legend .legend {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  /* In the mobile sheet the legend is never collapsed — the header is just a title,
+     the caret is meaningless, and items always show even if collapsed on desktop. */
+  .legend-header {
+    font-size: 14px;
+    color: #1a1a1a;
+    pointer-events: none;
+  }
+
+  .legend-caret {
+    display: none;
+  }
+
+  .legend.collapsed .legend-item {
+    display: flex;
+  }
+
+  /* Roomier tap targets inside the filters sheet. */
+  .edge-filters {
+    font-size: 14px;
+  }
+
+  .edge-filters-list {
+    margin-top: 4px;
+    gap: 0;
+  }
+
+  .edge-filter-item {
+    padding: 11px 0;
+  }
+
+  .edge-filter-item + .edge-filter-item {
+    border-top: 1px solid #f0f0ee;
+  }
+
+  .edge-filter-item input {
+    width: 18px;
+    height: 18px;
+  }
+
+  .edge-filter-count,
+  .edge-filters-all {
+    font-size: 13px;
+  }
+
+  /* Income ledger sits above the toolbar; the detail panel covers it. */
+  .income-ledger {
+    width: 100%;
+    top: auto;
+    bottom: 54px;
+    height: 52%;
+    border-left: none;
+    border-top: 1px solid #e5e5e5;
+    border-radius: 0;
+    overflow-y: auto;
+    z-index: 18;
+  }
+
+  .side-panel {
+    width: 100%;
+    top: auto;
+    bottom: 0;
+    height: 64%;
+    border-left: none;
+    border-top: 1px solid #e5e5e5;
+    border-radius: 0;
+    z-index: 25;
+    animation: sheet-up 0.2s ease;
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Income keeps its own dedicated "Structure / + Income" toggle up top, separate
+     from the two sheet-opening buttons in the bottom toolbar. Stack the snapshot
+     stamp below the toggle so it can't squeeze the toggle into wrapping. */
+  .income-controls {
+    top: 8px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ── Comfortable touch targets (~44px) ─────────────────────────────────────── */
+
+  /* font-size ≥ 16px also stops iOS from auto-zooming the page on focus. */
+  .search-input {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .search-result {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  /* Negative margins keep the layout tight while the padding grows the hit area. */
+  .panel-close {
+    font-size: 24px;
+    padding: 8px 12px;
+    margin: -6px -6px -6px 0;
+  }
+
+  .income-ledger-collapse {
+    padding: 10px 12px;
+    margin: -6px -6px -6px 0;
+  }
+
+  .income-ledger-caret {
+    font-size: 15px;
+  }
+
+  .edge-filters-all {
+    padding: 6px 8px;
+    margin: -6px -8px;
   }
 }

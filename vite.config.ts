@@ -12,18 +12,24 @@ const isTrigger = (file: string) =>
   TRIGGERS.some((name) => basename(file).startsWith(name));
 
 function prepareData(): Plugin {
+  // Regenerate public/data.json + public/diagram.svg. Throws on any failure so a
+  // broken data step can never silently ship a dist without them (which would make
+  // the app fetch the SPA-fallback HTML and blow up on JSON.parse).
   const run = () => {
-    const result = spawnSync("python", ["prepare_data.py"], {
+    const result = spawnSync("python3", ["prepare_data.py"], {
       stdio: "inherit",
     });
+    if (result.error) {
+      throw new Error(`Could not run prepare_data.py: ${result.error.message} (is python3 installed?)`);
+    }
     if (result.status !== 0) {
-      console.error("prepare_data.py failed");
+      throw new Error(`prepare_data.py exited with code ${result.status}`);
     }
   };
 
   return {
     name: "prepare-data",
-    // Runs for both `dev` and `build`.
+    // Runs for both `dev` and `build`. In `build` a throw here fails the build.
     buildStart() {
       run();
     },
@@ -39,8 +45,14 @@ function prepareData(): Plugin {
         // Debounce: an atomic save fires unlink+add in quick succession.
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
-          run();
-          server.ws.send({ type: "full-reload" });
+          // Keep the dev server alive on a transient regen failure (e.g. a DB
+          // mid-write); the build path still throws hard.
+          try {
+            run();
+            server.ws.send({ type: "full-reload" });
+          } catch (err) {
+            console.error(err instanceof Error ? err.message : err);
+          }
         }, 100);
       };
 
