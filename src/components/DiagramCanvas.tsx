@@ -242,6 +242,101 @@ const EDGE_COLOR_DIM = "#777";
 const EDGE_COLOR_LIT = "#000";
 const EDGE_OPACITY_OFF = 0.15;
 
+// svg-pan-zoom's built-in touch support only does single-finger pan and double-tap —
+// it has no pinch. This customEventsHandler replaces the library's touch listeners
+// (via haltEventListeners) with our own single-finger pan + two-finger pinch-zoom,
+// working in the SVG's user space like the library's own wheel/drag handlers do.
+function touchGestures(afterUpdate: () => void) {
+  let instance: ReturnType<typeof svgPanZoom> | null = null;
+  let svg: SVGSVGElement | null = null;
+
+  // A touch point in SVG user coordinates (client px → svg space; the root svg's
+  // screen CTM is constant under pan/zoom, so this stays consistent across a gesture).
+  const toSvg = (clientX: number, clientY: number) => {
+    const p = svg!.createSVGPoint();
+    p.x = clientX;
+    p.y = clientY;
+    return p.matrixTransform(svg!.getScreenCTM()!.inverse());
+  };
+  const dist = (a: Touch, b: Touch) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+
+  let lastPan: { x: number; y: number } | null = null; // single-finger pan, svg coords
+  let lastDist = 0; // pinch: last finger distance (client px)
+  let lastMid: { x: number; y: number } | null = null; // pinch midpoint, client px
+
+  const onStart = (e: TouchEvent) => {
+    if (e.touches.length === 1) {
+      const s = toSvg(e.touches[0].clientX, e.touches[0].clientY);
+      lastPan = { x: s.x, y: s.y };
+      lastDist = 0;
+      lastMid = null;
+    } else if (e.touches.length === 2) {
+      lastPan = null;
+      lastDist = dist(e.touches[0], e.touches[1]);
+      lastMid = {
+        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+        y: (e.touches[0].clientY + e.touches[1].clientY) / 2,
+      };
+    }
+  };
+
+  const onMove = (e: TouchEvent) => {
+    if (!instance) return;
+    if (e.touches.length === 1 && lastPan) {
+      e.preventDefault();
+      const s = toSvg(e.touches[0].clientX, e.touches[0].clientY);
+      instance.panBy({ x: s.x - lastPan.x, y: s.y - lastPan.y });
+      lastPan = { x: s.x, y: s.y };
+      afterUpdate();
+    } else if (e.touches.length === 2 && lastDist && lastMid) {
+      e.preventDefault();
+      const d = dist(e.touches[0], e.touches[1]);
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      // Zoom about the fingers' midpoint, then pan so the map tracks the midpoint drift.
+      instance.zoomAtPointBy(d / lastDist, toSvg(midX, midY));
+      const before = toSvg(lastMid.x, lastMid.y);
+      const after = toSvg(midX, midY);
+      instance.panBy({ x: after.x - before.x, y: after.y - before.y });
+      lastDist = d;
+      lastMid = { x: midX, y: midY };
+      afterUpdate();
+    }
+  };
+
+  const onEnd = (e: TouchEvent) => {
+    // Re-seat whichever gesture continues with the remaining fingers.
+    if (e.touches.length === 1) {
+      const s = toSvg(e.touches[0].clientX, e.touches[0].clientY);
+      lastPan = { x: s.x, y: s.y };
+      lastDist = 0;
+      lastMid = null;
+    } else if (e.touches.length === 0) {
+      lastPan = null;
+      lastDist = 0;
+      lastMid = null;
+    }
+  };
+
+  return {
+    haltEventListeners: ["touchstart", "touchend", "touchmove", "touchleave", "touchcancel"],
+    init(options: { svgElement: SVGSVGElement; instance: ReturnType<typeof svgPanZoom> }) {
+      instance = options.instance;
+      svg = options.svgElement;
+      svg.addEventListener("touchstart", onStart, { passive: false });
+      svg.addEventListener("touchmove", onMove, { passive: false });
+      svg.addEventListener("touchend", onEnd);
+      svg.addEventListener("touchcancel", onEnd);
+    },
+    destroy() {
+      svg?.removeEventListener("touchstart", onStart);
+      svg?.removeEventListener("touchmove", onMove);
+      svg?.removeEventListener("touchend", onEnd);
+      svg?.removeEventListener("touchcancel", onEnd);
+    },
+  };
+}
+
 type EdgeElMap = Map<string, { path: SVGPathElement; text: SVGTextElement | null }>;
 
 function wrapLabel(text: string, maxChars = 14): string[] {
@@ -656,6 +751,7 @@ export const DiagramCanvas = memo(function DiagramCanvas({
       maxZoom: 12,
       zoomScaleSensitivity: 0.3,
       onUpdatedCTM: updatePortraits,
+      customEventsHandler: touchGestures(updatePortraits),
     });
 
     // svgPanZoom wraps the SVG's children in a `.svg-pan-zoom_viewport` group whose
