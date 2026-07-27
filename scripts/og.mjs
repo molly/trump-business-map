@@ -20,7 +20,7 @@ const url = new URL("og.html", base).href;
 
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
   page.on("pageerror", (err) => console.error("[og page error]", err.message));
   await page.goto(url, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__OG_READY__ === true, { timeout: 30_000 });
@@ -28,7 +28,7 @@ try {
   const card = await page.$(".og-root");
   if (!card) throw new Error(".og-root not found on the page");
   await card.screenshot({ path: OUT });
-  console.log(`Wrote ${OUT} (${WIDTH}×${HEIGHT} @2x)`);
+  console.log(`Wrote ${OUT} (${WIDTH}×${HEIGHT})`);
 } finally {
   await browser.close();
   await server.close();
