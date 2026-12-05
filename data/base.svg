@@ -279,26 +279,6 @@
     </marker>
     <marker
        style="overflow:visible"
-       id="marker18041-48"
-       refX="5.4129186"
-       refY="-0.023061393"
-       orient="auto-start-reverse"
-       inkscape:stockid="Arrow2"
-       markerWidth="11.861809"
-       markerHeight="10.873646"
-       viewBox="0 0 7.7 5.6"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="none"
-       markerUnits="userSpaceOnUse">
-      <path
-         transform="scale(0.7)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
-         id="path18039-5" />
-    </marker>
-    <marker
-       style="overflow:visible"
        id="marker18041-42"
        refX="5.4129186"
        refY="-0.023061393"
@@ -377,6 +357,86 @@
          style="fill:context-stroke;fill-rule:evenodd;stroke:none"
          id="path18039-1" />
     </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-98"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-6" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-90"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-23" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-3"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-65" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker18041-48"
+       refX="5.4129186"
+       refY="-0.023061393"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow2"
+       markerWidth="11.861809"
+       markerHeight="10.873646"
+       viewBox="0 0 7.7 5.6"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="none"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path18039-5" />
+    </marker>
   </defs>
   <sodipodi:namedview
      id="namedview1030"
@@ -388,13 +448,13 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="1.8934897"
-     inkscape:cx="4094.2922"
-     inkscape:cy="514.13008"
-     inkscape:window-width="2560"
-     inkscape:window-height="1387"
+     inkscape:zoom="1.447863"
+     inkscape:cx="1469.0617"
+     inkscape:cy="1197.6272"
+     inkscape:window-width="1512"
+     inkscape:window-height="916"
      inkscape:window-x="0"
-     inkscape:window-y="25"
+     inkscape:window-y="38"
      inkscape:window-maximized="0"
      inkscape:current-layer="layer2"
      showguides="false" />
@@ -430,12 +490,11 @@
        inkscape:label="eric-donjr"
        transform="translate(3179.1826,787.48839)" />
     <path
-       d="m 207.47,822.37 c 0,70.37 -102.94,127.42 -229.9,127.42 -126.98,0 -229.92,-57.06 -229.92,-127.43 0,-70.38 102.94,-127.43 229.9,-127.43 126.98,0 229.92,57.05 229.92,127.43 z"
+       d="m 3985.0931,1775.9598 c 0,70.37 -102.94,127.42 -229.9,127.42 -126.98,0 -229.92,-57.06 -229.92,-127.43 0,-70.38 102.94,-127.43 229.9,-127.43 126.98,0 229.92,57.05 229.92,127.43 z"
        fill-opacity="0.05"
        id="path590"
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       inkscape:label="witkoff-family"
-       transform="translate(3179.1826,787.48839)" />
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#000000;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       inkscape:label="witkoff-family" />
     <path
        d="m 1369.2711,2246.4553 c 0,107.8768 -52.063,195.3341 -116.2743,195.3341 -64.2215,0 -116.2845,-87.4726 -116.2845,-195.3494 0,-107.8921 52.063,-195.3494 116.2743,-195.3494 64.2215,0 116.2845,87.4573 116.2845,195.3494 z"
        fill-opacity="0.05"
@@ -446,12 +505,12 @@
        id="path142764"
        style="display:inline;opacity:1;fill-opacity:0.05;stroke:#000000;stroke-width:0.999999;stroke-dasharray:15, 4.99998;stop-color:#000000"
        inkscape:label="third-parties-1"
-       d="m 4239.5514,1728.2164 a 165.75468,84.94731 0 0 1 -165.7546,84.9472 165.75468,84.94731 0 0 1 -165.7548,-84.9472 165.75468,84.94731 0 0 1 165.7548,-84.9474 165.75468,84.94731 0 0 1 165.7546,84.9474 z" />
+       d="m 5091.9053,1778.23 a 165.75468,84.94731 0 0 1 -165.7546,84.9472 165.75468,84.94731 0 0 1 -165.7548,-84.9472 165.75468,84.94731 0 0 1 165.7548,-84.9474 165.75468,84.94731 0 0 1 165.7546,84.9474 z" />
     <path
        id="path142764-5"
        style="display:inline;fill-opacity:0.05;stroke:#000000;stroke-width:0.999999;stroke-dasharray:15, 4.99998;stop-color:#000000"
        inkscape:label="third-parties-2"
-       d="m 4331.4426,1728.2163 a 172.81394,84.94731 0 0 1 -172.8139,84.9472 172.81394,84.94731 0 0 1 -172.8141,-84.9472 172.81394,84.94731 0 0 1 172.8141,-84.9474 172.81394,84.94731 0 0 1 172.8139,84.9474 z" />
+       d="m 5183.7965,1778.2299 a 172.81394,84.94731 0 0 1 -172.8139,84.9472 172.81394,84.94731 0 0 1 -172.8141,-84.9472 172.81394,84.94731 0 0 1 172.8141,-84.9474 172.81394,84.94731 0 0 1 172.8139,84.9474 z" />
   </g>
   <g
      transform="translate(3163.0959,781.83153)"
@@ -573,34 +632,30 @@
        inkscape:label="hayden-davis"
        transform="translate(3179.1826,787.48839)" />
     <path
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m 158,830.13 c 0,32.48 -26.34,58.8 -58.82,58.8 -32.48,0 -58.8,-26.32 -58.8,-58.8 0,-32.47 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.33 58.8,58.8 z"
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 3935.6231,1783.7198 c 0,32.48 -26.34,58.8 -58.82,58.8 -32.48,0 -58.8,-26.32 -58.8,-58.8 0,-32.47 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.33 58.8,58.8 z"
        id="path12796"
-       inkscape:label="steve-witkoff"
-       transform="translate(3179.1826,787.48839)" />
-    <path
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m 26.53,835.15 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.82,-26.33 -58.82,-58.8 0,-32.48 26.34,-58.8 58.82,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
-       id="path12794"
-       inkscape:label="zach-witkoff"
-       transform="translate(3179.1826,787.48839)" />
-    <path
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m -119.4,826.3 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.81,-26.32 -58.81,-58.8 0,-32.48 26.3,-58.8 58.8,-58.8 32.47,0 58.8,26.32 58.8,58.8 z"
-       id="path12792"
-       inkscape:label="alex-witkoff"
-       transform="translate(3179.1826,787.48839)" />
+       inkscape:label="steve-witkoff" />
     <path
        style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 3626.267,1742.9439 c 0,32.48 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.32 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 3804.1531,1788.7398 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.82,-26.33 -58.82,-58.8 0,-32.48 26.34,-58.8 58.82,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       id="path12794"
+       inkscape:label="zach-witkoff" />
+    <path
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 3658.2231,1779.8898 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.81,-26.32 -58.81,-58.8 0,-32.48 26.3,-58.8 58.8,-58.8 32.47,0 58.8,26.32 58.8,58.8 z"
+       id="path12792"
+       inkscape:label="alex-witkoff" />
+    <path
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 4478.6209,1792.9575 c 0,32.48 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.32 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path12800"
        inkscape:label="zak-folkman" />
     <path
-       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m 308.48439,955.45551 c 0,32.5 -26.32,58.81999 -58.8,58.81999 -32.48,0 -58.8,-26.31999 -58.8,-58.79999 0,-32.5 26.32,-58.82 58.8,-58.82 32.48,0 58.8,26.33 58.8,58.8 z"
+       style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 4340.0209,1792.9575 c 0,32.5 -26.32,58.82 -58.8,58.82 -32.48,0 -58.8,-26.32 -58.8,-58.8 0,-32.5 26.32,-58.82 58.8,-58.82 32.48,0 58.8,26.33 58.8,58.8 z"
        id="path12798"
-       inkscape:label="chase-herro"
-       transform="translate(3179.1826,787.48839)" />
+       inkscape:label="chase-herro" />
     <path
        style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
        d="m 2778.8811,2218.5442 c 0,32.48 -26.34,58.8 -58.82,58.8 -32.48,0 -58.8,-26.32 -58.8,-58.8 0,-32.47 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.33 58.8,58.8 z"
@@ -611,12 +666,6 @@
        d="m 1310.6626,2358.4884 c 0,32.48 -26.33,58.8 -58.8,58.8 -32.5,0 -58.82,-26.32 -58.82,-58.8 0,-32.48 26.33,-58.8 58.8,-58.8 32.5,0 58.82,26.32 58.82,58.8 z"
        id="path12788"
        inkscape:label="justin-sun" />
-    <path
-       style="display:inline;font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.04421769;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#000000"
-       d="m 1836.8,1258.02 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
-       id="path12802"
-       inkscape:label="andrei-grachev"
-       transform="translate(3179.1826,787.48839)" />
     <g
        id="g85804-9"
        transform="translate(588.2111,41.6803)"
@@ -723,22 +772,27 @@
     </g>
     <path
        style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 5004.3001,1281.1289 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 6296.654,1331.1425 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path215942"
        inkscape:label="tahnoon" />
     <path
+       style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000"
+       d="m 6508.0197,1331.1425 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       id="path215942-9"
+       inkscape:label="nahyan" />
+    <path
        style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 4802.5562,1344.504 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 6094.9101,1394.5176 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path218048"
        inkscape:label="martin-edelman" />
     <path
        style="font-variation-settings:normal;display:inline;opacity:1;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 4636.7248,1344.504 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 5929.0787,1394.5176 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path226181"
        inkscape:label="peng-xiao" />
     <g
        id="g226187"
-       transform="translate(3174.354,-818.6343)">
+       transform="translate(4466.7079,-768.62072)">
       <path
          d="m 1313.3676,2164.3683 c 0,5.8498 -0.837,11.5043 -2.3978,16.8504 -7.2842,24.9493 -30.332,43.1796 -57.6322,43.1796 -33.15,0 -60.03,-26.88 -60.03,-60.03 0,-33.15 26.88,-60.03 60.03,-60.03 33.15,0 60.03,26.88 60.03,60.03 z"
          stroke="#000000"
@@ -762,6 +816,12 @@
      inkscape:groupmode="layer"
      id="layer4"
      inkscape:label="Nodes">
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.999991;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 5627.7317,2090.6822 c -168.034,-9.8063 -549.0556,106.522 -789.8187,178.9598"
+       id="path10195"
+       inkscape:label="corey-caplan-world-liberty-financial-inc"
+       sodipodi:nodetypes="cc" />
     <path
        d="M-385.22 20.62a6 6 0 0 1 6-6h148a6 6 0 0 1 6 6v148a6 6 0 0 1-6 6h-148a6 6 0 0 1-6-6z"
        stroke="#000"
@@ -875,7 +935,7 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="cloud-peak-law" />
     <path
-       d="m 4237.9007,2197.4237 a 4.3366391,7.5646428 0 0 1 4.3367,-7.5645 h 120.4645 a 4.3366391,7.5646428 0 0 1 4.3366,7.5645 v 72.0154 a 4.3366391,7.5646428 0 0 1 -4.3366,7.5648 h -120.4573 a 4.3366391,7.5646428 0 0 1 -4.3367,-7.5648 z"
+       d="m 5090.2546,2247.4373 a 4.3366391,7.5646428 0 0 1 4.3367,-7.5645 h 120.4645 a 4.3366391,7.5646428 0 0 1 4.3366,7.5645 v 72.0154 a 4.3366391,7.5646428 0 0 1 -4.3366,7.5648 h -120.4573 a 4.3366391,7.5646428 0 0 1 -4.3367,-7.5648 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffd9d9"
@@ -883,7 +943,7 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="bitgo" />
     <path
-       d="m 4026.942,1692.2084 a 5.7113203,7.5646428 0 0 1 5.7114,-7.5645 h 158.6509 a 5.7113203,7.5646428 0 0 1 5.7112,7.5645 v 72.0154 a 5.7113203,7.5646428 0 0 1 -5.7112,7.5648 h -158.6414 a 5.7113203,7.5646428 0 0 1 -5.7114,-7.5648 z"
+       d="m 4879.2959,1742.222 a 5.7113203,7.5646428 0 0 1 5.7114,-7.5645 h 158.6509 a 5.7113203,7.5646428 0 0 1 5.7112,7.5645 v 72.0154 a 5.7113203,7.5646428 0 0 1 -5.7112,7.5648 h -158.6414 a 5.7113203,7.5646428 0 0 1 -5.7114,-7.5648 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffd9d9"
@@ -969,35 +1029,35 @@
        style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#cfe4ff;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
        inkscape:label="trump-watches" />
     <path
-       d="m 3111.5126,1828.4106 a 6,4.4622421 0 0 1 6,-4.4622 h 148 a 6,4.4622421 0 0 1 6,4.4622 v 80.3204 a 6,4.4622421 0 0 1 -6,4.4622 h -148 a 6,4.4622421 0 0 1 -6,-4.4622 z"
+       d="m 3803.8428,1981.8839 a 6,4.4622421 0 0 1 6,-4.4622 h 148 a 6,4.4622421 0 0 1 6,4.4622 v 80.3204 a 6,4.4622421 0 0 1 -6,4.4622 h -148 a 6,4.4622421 0 0 1 -6,-4.4622 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
        id="path332"
-       style="opacity:1;stroke:#000000;stroke-opacity:1;fill:#ffd9d9;fill-opacity:1"
+       style="opacity:1;fill:#ffd9d9;fill-opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="wc-digital-fi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041);marker-end:url(#marker18041)"
-       d="m 3278.1226,1676.4184 c 0.7299,73.2595 -87.1099,90.1368 -86.14,146.53"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3876.5631,1842.5198 c 0.7299,73.2595 6.3098,78.5087 7.2797,134.9019"
        id="path80196"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-wc-digital-fi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
-       d="m 3170.7362,1737.0465 c 51.0476,8.1738 45.3773,29.0208 33.0383,51.3578"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 3812.9562,1899.3237 c 22.4691,44.101 62.3903,4.5562 69.0813,38.6598"
        id="path80198"
        sodipodi:nodetypes="cc"
        inkscape:label="witkoff-family-wc-digital-fi-llc" />
     <path
-       d="m 3348.7811,1934.1684 a 7.4692011,4.5224422 0 0 1 7.4693,-4.5225 h 184.2403 a 7.4692011,4.5224422 0 0 1 7.4692,4.5225 v 81.4039 a 7.4692011,4.5224422 0 0 1 -7.4692,4.5225 h -184.2403 a 7.4692011,4.5224422 0 0 1 -7.4693,-4.5225 z"
+       d="m 4201.135,1984.182 a 7.4692011,4.5224422 0 0 1 7.4693,-4.5225 h 184.2403 a 7.4692011,4.5224422 0 0 1 7.4692,4.5225 v 81.4039 a 7.4692011,4.5224422 0 0 1 -7.4692,4.5225 h -184.2403 a 7.4692011,4.5224422 0 0 1 -7.4693,-4.5225 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
        id="path310"
-       style="opacity:1;stroke:#000000;stroke-opacity:1;fill:#ffd9d9;fill-opacity:1"
+       style="opacity:1;fill:#ffd9d9;fill-opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="axiom-management-llc" />
     <path
-       d="m 3614.9166,1933.2027 a 6.8750448,4.3142047 0 0 1 6.875,-4.3142 h 169.5845 a 6.8750448,4.3142047 0 0 1 6.875,4.3142 v 77.6557 a 6.8750448,4.3142047 0 0 1 -6.875,4.3142 h -169.5845 a 6.8750448,4.3142047 0 0 1 -6.875,-4.3142 z"
+       d="m 4467.2705,1983.2163 a 6.8750448,4.3142047 0 0 1 6.875,-4.3142 H 4643.73 a 6.8750448,4.3142047 0 0 1 6.875,4.3142 v 77.6557 a 6.8750448,4.3142047 0 0 1 -6.875,4.3142 h -169.5845 a 6.8750448,4.3142047 0 0 1 -6.875,-4.3142 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
@@ -1005,7 +1065,7 @@
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="wlf-holdco-llc" />
     <path
-       d="m 3904.7326,1462.4609 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
+       d="m 4757.0865,1512.4745 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
@@ -1013,7 +1073,7 @@
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="dt-marks-defi-llc" />
     <path
-       d="m 4240.289,1880.0172 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
+       d="m 5092.6429,1930.0308 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
@@ -1021,34 +1081,31 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="dt-marks-sc-llc" />
     <path
-       d="M834.56 494.32a6 6 0 0 1 6-6h185.2a6 6 0 0 1 6 6v88.58a6 6 0 0 1-6 6h-185.2a6 6 0 0 1-6-6z"
+       d="m 4866.0965,1331.822 a 6,6 0 0 1 6,-6 h 185.2 a 6,6 0 0 1 6,6 v 88.58 a 6,6 0 0 1 -6,6 h -185.2 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
        id="path392"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3179.1826,787.48839)"
        inkscape:label="dt-marks-defi-member-corp" />
     <path
-       d="m 603.7,1413.45 a 6,6 0 0 1 6,-6 h 206.66 a 6,6 0 0 1 6,6 v 76 a 6,6 0 0 1 -6,6 H 609.7 a 6,6 0 0 1 -6,-6 z"
+       d="m 4619.1498,2245.2951 a 6,6 0 0 1 6,-6 h 206.66 a 6,6 0 0 1 6,6 v 76 a 6,6 0 0 1 -6,6 h -206.66 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#9be7a1"
        id="path16"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="world-liberty-financial-inc" />
     <path
-       d="m 429.7,1690.77 a 6,6 0 0 1 6,-6 h 195.83 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 H 435.7 a 6,6 0 0 1 -6,-6 z"
+       d="m 4445.1498,2522.6151 a 6,6 0 0 1 6,-6 h 195.83 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 h -195.83 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#cfe4ff"
        id="path100"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="wlf-protocol" />
     <path
-       d="m 4034.8459,2472.6015 a 6,6 0 0 1 6,-6 h 148 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 h -148 a 6,6 0 0 1 -6,-6 z"
+       d="m 4887.1998,2522.6151 a 6,6 0 0 1 6,-6 h 148 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 h -148 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#cfe4ff"
@@ -1056,16 +1113,15 @@
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="wlfi" />
     <path
-       d="m 650.73,1690.77 a 6,6 0 0 1 6,-6 h 195.82 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 H 656.73 a 6,6 0 0 1 -6,-6 z"
+       d="m 4666.1798,2522.6151 a 6,6 0 0 1 6,-6 h 195.82 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 h -195.82 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#cfe4ff"
        id="path86"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="wlf-governance-platform" />
     <path
-       d="m 4222.4696,2341.8317 a 6,6 0 0 1 6,-6 h 148 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 h -148 a 6,6 0 0 1 -6,-6 z"
+       d="m 5074.8235,2391.8453 a 6,6 0 0 1 6,-6 h 148 a 6,6 0 0 1 6,6 v 108 a 6,6 0 0 1 -6,6 h -148 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#cfe4ff"
@@ -1073,7 +1129,7 @@
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="usd1" />
     <path
-       d="m 4078.6482,2012.0321 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
+       d="m 4931.0021,2062.0457 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
@@ -1110,7 +1166,7 @@
        style="font-variation-settings:normal;vector-effect:none;fill:#e3fae3;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
        inkscape:label="cic-ventures-llc" />
     <path
-       d="m 4428.1916,1677.376 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
+       d="m 5280.5455,1727.3896 a 6,4.0325 0 0 1 6,-4.0325 h 148 a 6,4.0325 0 0 1 6,4.0325 v 72.585 a 6,4.0325 0 0 1 -6,4.0325 h -148 a 6,4.0325 0 0 1 -6,-4.0325 z"
        stroke="#000"
        stroke-width="2"
        fill="#e3fae3"
@@ -1206,7 +1262,7 @@
        inkscape:label="tmtg-tmtg-treasury"
        sodipodi:nodetypes="cc" />
     <path
-       d="m 3581.606,2701.8639 a 7.3435341,5.132491 0 0 1 7.3435,-5.1324 h 215.5327 a 7.3435341,5.132491 0 0 1 7.3436,5.1324 v 88.4671 a 7.3435341,5.132491 0 0 1 -7.3436,5.1325 H 3588.974 a 7.3435341,5.132491 0 0 1 -7.3435,-5.1325 z"
+       d="m 4433.96,2751.8775 a 7.3435341,5.132491 0 0 1 7.3434,-5.1324 h 215.5327 a 7.3435341,5.132491 0 0 1 7.3436,5.1324 v 88.4671 a 7.3435341,5.132491 0 0 1 -7.3436,5.1325 h -215.5082 a 7.3435341,5.132491 0 0 1 -7.3435,-5.1325 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffdda6"
@@ -1246,7 +1302,7 @@
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="trump-media-group-cro-strategy-inc-treasury" />
     <path
-       d="m 1711.0359,1296.8949 a 6,4.5634387 0 0 1 6,-4.5634 h 176.1 a 6,4.5634387 0 0 1 6,4.5634 v 78.6433 a 6,4.5634387 0 0 1 -6,4.5634 h -176.1 a 6,4.5634387 0 0 1 -6,-4.5634 z"
+       d="m 1725.7384,1294.8274 a 6,4.5634387 0 0 1 6,-4.5634 h 176.1 a 6,4.5634387 0 0 1 6,4.5634 v 78.6433 a 6,4.5634387 0 0 1 -6,4.5634 h -176.1 a 6,4.5634387 0 0 1 -6,-4.5634 z"
        stroke="#000000"
        stroke-width="2"
        fill="#ffdda6"
@@ -1254,13 +1310,12 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="american-bitcoin-treasury" />
     <path
-       d="m -1435.68,374.84 a 6,6 0 0 1 6,-6 h 143.35 a 6,6 0 0 1 6,6 v 75.4 a 6,6 0 0 1 -6,6 h -143.35 a 6,6 0 0 1 -6,-6 z"
+       d="m 1727.4158,1156.6715 a 6.63225,6 0 0 1 6.6323,-6 h 158.4555 a 6.63225,6 0 0 1 6.6322,6 v 75.4 a 6.63225,6 0 0 1 -6.6322,6 h -158.4555 a 6.63225,6 0 0 1 -6.6323,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#9be7a1"
        id="path246"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="american-bitcoin" />
     <path
        d="m 1780.6676,636.29025 a 6,6 0 0 1 6,-6 h 143.35 a 6,6 0 0 1 6,6 v 40.35 a 6,6 0 0 1 -6,6 h -143.36 a 6,6 0 0 1 -6,-6 z"
@@ -1294,6 +1349,15 @@
        id="path682"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
        inkscape:label="gryphon-digital-mining" />
+    <path
+       d="m 1447.2359,1265.1497 c 0,-2.9794 2.4355,-5.3947 5.4399,-5.3947 h 156.3493 c 3.0044,0 5.4399,2.4153 5.4399,5.3947 v 66.8307 c 0,2.9794 -2.4356,5.3946 -5.4399,5.3946 h -29.6882 -126.6611 c -3.0043,0 -5.4399,-2.4152 -5.4399,-5.3946 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#ffd9d9"
+       id="path682-4"
+       style="stroke:#000000;stroke-opacity:1"
+       inkscape:label="falconx"
+       sodipodi:nodetypes="cccccccccc" />
     <path
        d="m 1446.3325,1051.1484 a 9.3520666,8.0703223 0 0 1 9.3521,-8.0703 h 146.0792 a 9.3520666,8.0703223 0 0 1 9.3521,8.0703 v 59.9894 a 9.3520666,8.0703223 0 0 1 -9.3521,8.0703 H 1455.669 a 9.3520666,8.0703223 0 0 1 -9.3521,-8.0703 z"
        stroke="#000"
@@ -1379,56 +1443,36 @@
        transform="translate(3163.0959,781.83153)"
        inkscape:label="designers-manager" />
     <path
-       d="m 4754.6245,2197.9539 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
-       stroke="#000"
-       stroke-width="2"
-       fill="#ffd9d9"
-       id="path558-6-9-8"
-       style="stroke:#000000;stroke-opacity:1"
-       inkscape:label="falcon-finance" />
-    <path
-       d="m 4974.5628,2197.7094 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
-       stroke="#000"
-       stroke-width="2"
-       fill="#ffd9d9"
-       id="path558-6-9-8-7"
-       style="stroke:#000000;stroke-opacity:1"
-       inkscape:label="dwf-labs" />
-    <path
-       d="m 1178.95,104.96 a 6,6 0 0 1 6,-6 h 143.36 a 6,6 0 0 1 6,6 v 75.4 a 6,6 0 0 1 -6,6 h -143.35 a 6,6 0 0 1 -6,-6 z"
+       d="m 5194.3996,897.6197 a 7.8056214,8.8883665 0 0 1 7.8056,-8.88837 h 186.5023 a 7.8056214,8.8883665 0 0 1 7.8056,8.88837 v 111.6972 a 7.8056214,8.8883665 0 0 1 -7.8056,8.8882 h -186.4893 a 7.8056214,8.8883665 0 0 1 -7.8056,-8.8882 z"
        stroke="#000"
        stroke-width="2"
        fill="#9be7a1"
        id="path808"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="alt5-sigma" />
     <path
-       d="m 1162.58,282.13 a 6,6 0 0 1 6,-6 h 176.1 a 6,6 0 0 1 6,6 v 103.42 a 6,6 0 0 1 -6,6 h -176.1 a 6,6 0 0 1 -6,-6 z"
+       d="m 5201.4063,1106.9621 a 6,6 0 0 1 6,-6 h 176.1 a 6,6 0 0 1 6,6 v 103.42 a 6,6 0 0 1 -6,6 h -176.1 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffdda6"
        id="path810"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="alt5-sigma-treasury" />
     <path
-       d="m 1394.2,104.96 a 6,6 0 0 1 6,-6 h 143.37 a 6,6 0 0 1 6,6 v 75.4 a 6,6 0 0 1 -6,6 H 1400.2 a 6,6 0 0 1 -6,-6 z"
+       d="m 5593.261,936.80511 a 6,6 0 0 1 6,-6 h 143.37 a 6,6 0 0 1 6,6 v 75.39999 a 6,6 0 0 1 -6,6 h -143.37 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#9be7a1"
        id="path836"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="metaplanet" />
     <path
-       d="m 1372.66,282.13 a 6,6 0 0 1 6,-6 h 176.1 a 6,6 0 0 1 6,6 v 103.42 a 6,6 0 0 1 -6,6 h -176.1 a 6,6 0 0 1 -6,-6 z"
+       d="m 5571.721,1113.9751 a 6,6 0 0 1 6,-6 h 176.1 a 6,6 0 0 1 6,6 v 103.42 a 6,6 0 0 1 -6,6 h -176.1 a 6,6 0 0 1 -6,-6 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffdda6"
        id="path844"
        style="opacity:1;stroke:#000000;stroke-opacity:1"
-       transform="translate(3163.0959,781.83153)"
        inkscape:label="metaplanet-treasury" />
     <path
        d="m -2709.48,61.27 a 6,6 0 0 1 6,-6 h 209.75 a 6,6 0 0 1 6,6 v 209.75 a 6,6 0 0 1 -6,6 h -209.75 a 6,6 0 0 1 -6,-6 z"
@@ -1514,7 +1558,7 @@
        style="display:inline;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
        inkscape:label="cumberland-drw" />
     <path
-       d="m 4759.1229,1462.8711 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
+       d="m 6051.4768,1512.8847 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffd9d9"
@@ -1522,7 +1566,7 @@
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="g42" />
     <path
-       d="m 4969.5497,1462.8711 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
+       d="m 6261.9036,1512.8847 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffd9d9"
@@ -1531,33 +1575,52 @@
        inkscape:label="mgx" />
     <path
        style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000"
-       d="m 5385.9173,1284.2624 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 6804.0881,1333.7762 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path215942-8"
        inkscape:label="changpeng-zhao" />
     <path
        style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000"
-       d="m 5593.8912,1284.2624 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 7012.062,1333.7762 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path215942-8-2"
        inkscape:label="yi-he" />
     <path
        style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000"
-       d="m 5752.3288,1284.2624 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       d="m 7170.4996,1333.7762 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
        id="path237182"
        inkscape:label="richard-teng" />
     <path
-       d="m 5297.6108,1463.3709 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
+       d="m 6715.7816,1512.8847 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
        stroke="#000"
        stroke-width="2"
        fill="#ffd9d9"
        id="path215946-1"
        style="stroke:#000000;stroke-opacity:1"
        inkscape:label="binance" />
+    <path
+       d="m 315.48138,1379.6916 a 4.3139535,4.1548212 0 0 1 4.31396,-4.1548 H 478.9227 a 4.3139535,4.1548212 0 0 1 4.31395,4.1548 v 58.7007 a 4.3139535,4.1548212 0 0 1 -4.31395,4.1548 H 319.78814 a 4.3139535,4.1548212 0 0 1 -4.31395,-4.1548 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#ffd9d9"
+       id="path686-5-4"
+       style="display:inline;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
+       inkscape:label="blockchain-com" />
   </g>
   <g
      inkscape:groupmode="layer"
      id="layer2"
      inkscape:label="Arrows"
      style="display:inline;stroke-width:1;stroke-dasharray:none">
+    <path
+       style="fill:none;stroke:#000000;stop-color:#000000;marker-end:url(#marker18041)"
+       d="m 1615.465,1280.5079 110.9508,-64.9232"
+       id="path64958"
+       inkscape:label="falconx-american-bitcoin" />
+    <path
+       style="fill:none;stroke:#000000;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 483.23666,1409.042 c 332.54125,-10.8844 818.48734,7.6288 1507.64614,65.2938"
+       id="path45210"
+       inkscape:label="blockchain-com-tmtg"
+       sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
        d="m 2026.9423,1967.2934 -48.5244,46.7696"
@@ -1679,13 +1742,13 @@
        sodipodi:nodetypes="csc" />
     <path
        style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 3245.5,1568.846 c -10.5674,-25.2622 -67.8324,-29.4969 -86.5163,-3.7679"
+       d="m 3843.9405,1734.9474 c -10.5674,-25.2622 -67.8324,-29.4969 -86.5163,-3.7679"
        id="path31806"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-zach-witkoff" />
     <path
        style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000;stop-opacity:1"
-       d="m 3245.5,1568.846 c -10.5674,-41.7622 -199.5719,-53.6924 -226.2558,-10.9634"
+       d="m 3843.9405,1734.9474 c -10.5674,-41.7622 -199.5719,-53.6924 -226.2558,-10.9634"
        id="path31912"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-alex-witkoff" />
@@ -1926,231 +1989,232 @@
        inkscape:label="cic-ventures-llc-45footwear-llc" />
     <path
        id="path81903"
-       style="display:inline;stroke-width:1;stroke-dasharray:none;opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       style="display:inline;opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
        inkscape:label="chase-herro-axiom-management-llc"
-       d="m 3445.4826,1928.3584 c -0.3733,-44.0145 28.4544,-57.3532 28.0027,-97.8012 m 92.3973,-29.1523 1e-4,20.2145 c 0,4.6457 -2.7595,8.3857 -6.1872,8.3857 h -124.0056 c -3.4277,0 -6.1872,-3.74 -6.1872,-8.3857 v -20.2144" />
+       d="m 4297.8365,1978.372 c -0.3733,-44.0145 28.4544,-57.3532 28.0027,-97.8012 m 92.3973,-29.1523 1e-4,20.2145 c 0,4.6457 -2.7595,8.3857 -6.1872,8.3857 h -124.0056 c -3.4277,0 -6.1872,-3.74 -6.1872,-8.3857 v -20.2144" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 2946.8126,1411.5284 c 327.0954,4.2185 616.033,116.106 955.31,106.86"
+       d="m 2946.8126,1411.5284 c 327.0954,4.2185 1469.9969,129.008 1809.2739,119.762"
        id="path95335"
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-llc-dt-marks-defi-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="M 2957.9618,255.95737 C 3495.95,461.7454 3861.9828,846.36469 3984.7326,1458.4284"
+       d="M 2957.9618,255.95737 C 3495.95,461.7454 4659.6989,895.37829 4782.4487,1507.442"
        id="path100856"
        sodipodi:nodetypes="cc"
        inkscape:label="certain-trump-family-members-dt-marks-defi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3063.2226,1225.7184 c 338.8784,0.4471 661.1107,114.5948 947.9,100.35"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 3063.2226,1225.7184 c 338.8784,0.4471 1515.0846,185.727 1801.8739,171.4822"
        id="path105064"
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-managing-member-corp-dt-marks-defi-member-corp" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4111.8626,1377.3884 c 0.032,34.7905 -82.4003,49.0516 -91.83,78.52"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4964.2165,1427.402 c 0.032,34.7905 -82.4003,49.0516 -91.83,78.52"
        id="path106005"
        sodipodi:nodetypes="cc"
        inkscape:label="dt-marks-defi-member-corp-dt-marks-defi-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3972.0799,1540.0784 c -144.2784,157.3766 -144.2784,177.95 -216.0335,388.8101"
+       d="m 4824.4338,1590.092 c -144.2784,157.3766 -144.2784,177.95 -216.0335,388.8101"
        id="path107495"
        sodipodi:nodetypes="cc"
        inkscape:label="dt-marks-defi-llc-wlf-holdco-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3826,2278.2665 c 0.238,96.2756 -128.6067,109.7819 -129.2891,188.335"
+       d="m 4678.3539,2328.2801 c 0.238,96.2756 -128.6067,109.7819 -129.2891,188.335"
        id="path113020"
        sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-wlf-protocol" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3673,2467.9676 2.1213,-452.795"
+       d="m 4525.3539,2517.9812 2.1213,-452.795"
        id="path115530"
        inkscape:label="wlf-protocol-wlf-holdco-llc"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3950.5829,2278.2815 c 29.8575,94.0778 160.5371,94.8392 164.263,188.32"
+       d="m 4802.9368,2328.2951 c 29.8575,94.0778 160.5371,94.8392 164.263,188.32"
        id="path116827"
        inkscape:label="world-liberty-financial-inc-wlfi"
        sodipodi:nodetypes="cc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3876.5959,2278.2815 c -0.4442,53.6136 44.5553,121.2674 41.14,188.32"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4728.9498,2328.2951 c -0.4442,53.6136 44.5553,121.2674 41.14,188.32"
        id="path117387"
        sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-wlf-governance-platform" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4194.8459,2472.6015 c 107.6237,-4.6328 214.7363,13.236 251.7042,-76.7698 132.4639,-322.5098 -108.5595,-905.4087 -381.0292,-882.5152"
+       d="m 5047.1998,2617.1148 c 107.6237,-4.6328 210.1637,-20.2637 247.1316,-110.2695 132.4639,-322.5098 -103.9869,-966.4087 -376.4566,-943.5152"
        id="path118744"
        sodipodi:nodetypes="csc"
        inkscape:label="wlfi-dt-marks-defi-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="M 4434.2279,1894.4786 C 4351.6815,1677.5944 4342.5069,1412.2969 4223.095,1171.3267 3977.0003,674.71388 3346.8661,363.87157 3005.5056,242.1252"
+       d="M 4666.7798,2237.7951 C 4745.297,1301.6827 3845.7102,643.03741 3028.5526,351.64728"
        id="path118872"
-       sodipodi:nodetypes="csc"
+       sodipodi:nodetypes="cc"
        inkscape:label="wlfi-certain-trump-family-members" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3876.1259,2189.2815 c 21.3757,-220.2137 -59.0749,-464.3228 108.6067,-650.2031"
+       d="m 4728.4798,2239.2951 c 21.3757,-220.2137 -59.0749,-464.3228 108.6067,-650.2031"
        id="path121496"
        inkscape:label="world-liberty-financial-inc-dt-marks-defi-llc"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4236.9007,2249.129 c -46.9343,32.4033 -46.4624,112.7702 -15.4311,123.9205"
+       d="m 5089.2546,2299.1426 c -46.9343,32.4033 -46.4624,112.7702 -15.4311,123.9205"
        id="path125228"
        inkscape:label="bitgo-usd1"
        sodipodi:nodetypes="cc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4302.4696,2335.8317 v -58.8278"
+       style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 5154.8235,2385.8453 v -58.8278"
        id="path127013"
        inkscape:label="usd1-bitgo-1" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4383.4696,2373.0495 c 14.607,-42.2427 33.8406,-84.6725 -15.4311,-124.332"
+       d="m 5235.8235,2423.0631 c 14.607,-42.2427 33.8406,-84.6725 -15.4311,-124.332"
        id="path127015"
        inkscape:label="usd1-bitgo-2"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0.0509804;stroke:#000000;stroke-width:0.999999;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4246.289,1956.6347 -85.2098,50.4022"
+       d="m 5098.6429,2006.6483 -85.2098,50.4022"
        id="path133592"
        inkscape:label="dt-marks-sc-llc-stablecoin-holdco-llc"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.0509804;stroke:#000000;stroke-width:0.999999;stroke-dasharray:15, 5;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4084.6482,2088.6496 c -15.8297,55.173 -46.0735,74.5944 -99.1923,106.6319"
+       d="m 4937.0021,2138.6632 c -15.8297,55.173 -46.0735,74.5944 -99.1923,106.6319"
        id="path134417"
        inkscape:label="stablecoin-holdco-llc-world-liberty-financial-inc"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.0509804;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
-       d="m 4238.6482,2048.3246 c 122.452,67.3428 170.8112,149.9707 160.7977,266.9677"
+       d="m 5091.0021,2098.3382 c 122.452,67.3428 170.8112,149.9707 160.7977,266.9677"
        id="path135235"
        sodipodi:nodetypes="cc"
        inkscape:label="usd1-stablecoin-holdco-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.0509804;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3985.4559,2271.2815 237.0137,124.5502"
+       style="opacity:1;fill:none;fill-opacity:0.0509804;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4837.8098,2300.3598 237.0137,145.4855"
        id="path138008"
-       inkscape:label="world-liberty-financial-inc-usd1" />
+       inkscape:label="world-liberty-financial-inc-usd1"
+       sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3914.7201,1752.0855 c -69.8951,46.2438 -106.1514,112.2354 -140.3146,175.803"
+       d="m 4767.074,1802.0991 c -69.8951,46.2438 -106.1514,112.2354 -140.3146,175.803"
        id="path142779"
        inkscape:label="third-parties-1-wlf-holdco-llc"
        sodipodi:nodetypes="cc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041);marker-end:url(#marker18041)"
-       d="m 3547.9599,1934.1684 c 105.1466,-226.8263 229.0037,-326.2889 356.7727,-399.1225"
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4391.9224,1977.6811 c 105.1466,-226.8263 237.3951,-356.0805 365.1641,-428.9141"
        id="path148535"
        sodipodi:nodetypes="cc"
        inkscape:label="dt-marks-defi-llc-axiom-management-group-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3827.5098,1583.5495 c -82.9515,59.594 16.8478,374.0852 -13.0839,604.232"
+       d="m 4757.0865,1585.0595 c -62.375,71.352 -48.4343,430.0117 -44.0519,654.2356"
        id="path149567"
        sodipodi:nodetypes="cc"
        inkscape:label="dt-marks-defi-llc-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
-       d="m 3191.5126,1913.1932 c 86.3572,212.9595 256.8579,330.5304 575.2833,343.1583"
+       d="m 3847.4519,2066.3216 c 86.3572,212.9595 453.2725,204.3456 771.6979,216.9735"
        id="path151178"
        sodipodi:nodetypes="cc"
        inkscape:label="wc-digital-fi-llc-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3479.3706,2203.1182 c -72.8627,-37.373 -83.1796,-108.3391 -104.6202,-182.0234"
+       d="m 4373.2708,2273.8459 c -68.8703,-2.7148 -77.4183,-129.0532 -98.8589,-202.7375"
        id="path151180"
        sodipodi:nodetypes="cc"
        inkscape:label="axiom-management-llc-world-liberty-financial-inc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
-       d="m 3151,1913.1932 c 105.933,288.8015 402.0413,398.2539 399.2959,554.7744 -5.1906,295.9282 435.2044,193.5767 490.55,118.6339"
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 3821.3976,2067.6665 c 93.2591,429.5 498.81,849.1954 1071.8022,568.9486"
        id="path152205"
-       sodipodi:nodetypes="csc"
+       sodipodi:nodetypes="cc"
        inkscape:label="wlfi-wc-digital-fi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
-       d="m 3402.753,2019.7702 c 5.7341,108.0013 24.1002,249.4967 69.7238,299.9773"
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 4231.8555,2070.1084 c 5.7341,108.0013 -116.5586,479.445 -40.495,557.2879"
        id="path152207"
        sodipodi:nodetypes="cc"
        inkscape:label="wlfi-axiom-management-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3000.9826,1672.5884 c -29.6912,462.7759 371.5446,573.698 763.2133,594.1431"
+       d="m 3745.3531,1847.5398 c -29.6912,462.7759 481.128,440.2195 872.7967,460.6646"
        id="path153807"
        sodipodi:nodetypes="cc"
        inkscape:label="alex-witkoff-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
-       d="m 3123.9553,1676.9184 c -81.6311,59.9119 -118.2208,135.1271 -97.8854,218.3647"
+       d="m 3599.4231,1838.6898 c 17.4998,95.8391 156.6731,155.2966 180.2325,218.0993"
        id="path153809"
        sodipodi:nodetypes="cc"
        inkscape:label="zach-witkoff-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
-       d="m 3240.012,1662.1957 c -170.809,53.5866 -219.8783,139.6335 -213.9421,233.0874"
+       d="m 3838.4525,1828.2971 c -64.9871,51.3135 -89.2113,129.0941 -69.5751,203.6074"
        id="path153811"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 2696.3811,561.97312 c 632.4757,103.73128 888.1149,524.19268 935.1412,888.12858 35.7442,276.6241 75.9739,465.1385 75.0616,478.7868"
+       d="m 2607.8719,579.40256 c -42.5041,23.20368 42.5083,8.32986 70.7837,8.16234 651.3553,-3.85898 1088.8103,625.7075 1377.4628,1112.6775 122.8757,207.2969 319.2286,242.322 411.1521,296.9499"
        id="path145083"
-       sodipodi:nodetypes="csc"
+       sodipodi:nodetypes="cssc"
        inkscape:label="eric-trump-wlf-holdco-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 2940.2479,523.99093 c 657.2482,375.71312 942.2584,937.13197 893.3168,1665.15587"
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="M 2940.2479,523.99093 C 3597.4961,899.70405 4745.6531,1511.1206 4696.7115,2239.1445"
        id="path158891"
        sodipodi:nodetypes="cc"
        inkscape:label="trump-sons-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
-       d="m 2663.5709,211.44096 c -1.5162,52.99 88.4503,103.55593 157.2899,136.17541 104.9861,45.64657 147.2092,86.62929 170.4806,136.44804 13.9571,29.87895 21.0667,81.70605 33.1194,90.35592"
+       d="m 2663.5709,211.44096 c -1.5162,52.99 88.4503,103.55593 157.2899,136.17541 104.9861,45.64657 147.2092,86.62929 170.4806,136.44804 13.9571,29.87895 25.6585,82.10005 37.7112,90.74992"
        id="path160783"
        sodipodi:nodetypes="ccsc"
        inkscape:label="donald-trump-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
-       d="m 3435.6899,1830.0051 c -106.8187,75.5923 -369.0849,176.9925 -307.4297,230.6863"
+       d="m 4288.0438,1880.0187 c -106.8187,75.5923 -423.8412,269.4256 -362.186,323.1194"
        id="path161366"
        sodipodi:nodetypes="cc"
        inkscape:label="chase-herro-world-liberty-financial-inc" />
     <path
        id="path161950"
-       style="display:inline;stroke-width:1;stroke-dasharray:none;opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
+       style="display:inline;opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
        inkscape:label="zak-folkman-axiom-management-llc"
-       d="m 3445.4826,1928.3584 c -0.3733,-44.0145 28.4544,-57.3532 28.0027,-97.8012 m 92.3973,-29.1523 1e-4,20.2145 c 0,4.6457 -2.7595,8.3857 -6.1872,8.3857 h -124.0056 c -3.4277,0 -6.1872,-3.74 -6.1872,-8.3857 v -20.2144" />
+       d="m 4297.8365,1978.372 c -0.3733,-44.0145 28.4544,-57.3532 28.0027,-97.8012 m 92.3973,-29.1523 1e-4,20.2145 c 0,4.6457 -2.7595,8.3857 -6.1872,8.3857 h -124.0056 c -3.4277,0 -6.1872,-3.74 -6.1872,-8.3857 v -20.2144" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
-       d="m 3435.6899,1830.0051 c -106.8187,75.5923 -369.0849,176.9925 -307.4297,230.6863"
+       d="m 4288.0438,1880.0187 c -106.8187,75.5923 -423.8412,269.4256 -362.186,323.1194"
        id="path162532"
        sodipodi:nodetypes="cc"
        inkscape:label="zak-folkman-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
-       d="m 3240.1617,1914.1932 c 91.2497,220.7319 273.3245,303.9517 526.6472,333.5568"
+       d="m 3883.8428,2066.6665 c 91.2884,220.6317 539.0289,117.6211 734.0084,205.7327"
        id="path165906"
        sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-wc-digital-fi-llc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3535.7326,2195.9489 c -82.1892,-29.8077 -114.1841,-109.2771 -116.1642,-176.1787"
+       style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4478.6962,2238.7445 c -51.0708,-12.001 -177.0697,-100.963 -179.0498,-167.8646"
        id="path168830"
        sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-axiom-management-llc" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.05;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
-       d="m 3910.7326,1539.0784 c -250.5977,272.5015 -457.552,584.0374 -375,656.8705"
+       d="m 4756.0865,1570.1798 c -178.4645,228.085 -509.5007,590.1122 -277.3903,668.5647"
        id="path168832"
        sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-dt-marks-defi-llc-2" />
@@ -2168,47 +2232,47 @@
        inkscape:label="djt-revocable-trust-cic-ventures-llc" />
     <path
        style="fill:#e3fae3;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4187.8279,1813.6635 -49.1797,193.3361"
+       d="m 5040.1818,1863.6771 -49.1797,193.3361"
        id="path9132"
        sodipodi:nodetypes="cc"
        inkscape:label="third-parties-2-stablecoin-holdco-llc" />
     <path
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4032.6629,1771.7886 -120.9723,416.4929"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4885.0168,1821.8022 -120.9723,416.4929"
        id="path21277"
        inkscape:label="aryam-investment-1-world-liberty-financial-inc" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:15, 5.00001;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4111.9836,1771.7886 -0,235.211"
+       d="m 4964.3375,1821.8022 v 235.211"
        id="path23665"
        inkscape:label="aryam-investment-1-stablecoin-holdco-llc"
        sodipodi:nodetypes="cc" />
     <path
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:15, 5;stroke-dashoffset:0;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4026.9515,1764.2238 -235.5754,164.6647"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:15, 5;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
+       d="M 4879.3054,1814.2374 4643.73,1978.9021"
        id="path23667"
        inkscape:label="aryam-investment-1-wlf-holdco-llc" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4434.1916,1753.9935 c -2.421,48.1263 10.4132,96.7308 -33.9026,126.0237"
+       d="m 5286.5455,1804.0071 c -2.421,48.1263 10.4132,96.7308 -33.9026,126.0237"
        id="path30865"
        inkscape:label="dt-marks-sc-member-corp-dt-marks-sc-llc"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3063.2219,1203.4957 c 1356.504,-145.5342 1291.6131,157.1133 1370.9697,469.8478"
+       d="m 3063.2219,1203.4957 c 1356.504,-145.5342 1614.508,-3.7557 1693.8646,308.9788"
        id="path32116"
        sodipodi:nodetypes="cc"
        inkscape:label="dttm-operations-managing-member-corp-dt-marks-sc-llc" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 2959.8868,248.26113 c 488.4837,169.4 1374.1591,591.6008 1419.0151,1627.72357"
+       d="m 2959.8868,248.26113 c 366.5423,127.11225 1539.5337,383.15377 2074.2329,961.57707 177.8839,192.4301 201.3257,457.5101 212.5232,716.1601"
        id="path35628"
-       sodipodi:nodetypes="cc"
+       sodipodi:nodetypes="csc"
        inkscape:label="certain-trump-family-members-dt-marks-sc-llc" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 2947.3126,1399.6508 c 239.0087,-8.6924 826.4863,-44.5003 1165.05,57.5455 201.9009,60.8546 267.8921,256.52 253.281,418.7884"
+       d="m 2946.8062,1434.1194 c 277.8187,-10.1859 853.7065,114.0097 1310.6629,202.5766 286.6718,55.5624 566.4652,220.5346 835.1738,329.6273"
        id="path38235"
        sodipodi:nodetypes="csc"
        inkscape:label="dttm-operations-llc-dt-marks-sc-llc" />
@@ -2261,8 +2325,8 @@
        sodipodi:nodetypes="cc"
        inkscape:label="yorkville-america-equities-llc-truth-social-funds" />
     <path
-       style="opacity:1;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3697.1959,2587.8615 -0.48,108.87"
+       style="opacity:1;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4549.5498,2637.8751 -0.48,108.87"
        id="path22981"
        inkscape:label="wlf-protocol-wlfi-treasury" />
     <path
@@ -2291,10 +2355,11 @@
        id="path35316"
        inkscape:label="trump-media-group-cro-strategy-inc-trump-media-group-cro-strategy-inc-treasury" />
     <path
-       style="display:inline;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);stop-color:#000000;marker-end:url(#marker18041)"
+       style="display:inline;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
        d="m 1166.9995,1485.1795 824.5523,0.9598"
        id="path38670-9"
-       inkscape:label="tmtg-crypto-com" />
+       inkscape:label="tmtg-crypto-com"
+       sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:#e6e6e6;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
        d="m 1619.8076,1693.5657 h 91.6819"
@@ -2307,8 +2372,8 @@
        sodipodi:nodetypes="cc"
        inkscape:label="dominari-holdings-llc-american-bitcoin" />
     <path
-       style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 1804.6159,1239.5715 0.47,52.76"
+       style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 1819.4567,1239.3393 0.47,52.76"
        id="path52739"
        inkscape:label="american-bitcoin-american-bitcoin-treasury" />
     <path
@@ -2374,13 +2439,13 @@
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 1283.1236,2308.8446 c 475.2998,-112.9335 977.8134,-168.3786 1449.0296,-182.8018 349.4141,-10.6951 634.3525,152.2225 1040.6427,151.2387"
+       d="m 1283.1236,2308.8446 c 475.2998,-112.9335 977.8134,-168.3786 1449.0296,-182.8018 349.4141,-10.6951 1480.7064,196.2361 1886.9966,195.2523"
        id="path88953"
        sodipodi:nodetypes="csc"
        inkscape:label="justin-sun-world-liberty-financial-inc-1" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 1297.6474,2321.5883 c 475.2998,-112.9335 963.2896,-165.1223 1434.5058,-179.5455 349.4141,-10.6951 1053.3534,241.7972 1057.821,135.2387"
+       d="m 1297.6474,2321.5883 c 475.2998,-112.9335 963.2896,-165.1223 1434.5058,-179.5455 349.4141,-10.6951 1928.559,292.7946 1933.0266,186.2361"
        id="path89715"
        sodipodi:nodetypes="csc"
        inkscape:label="justin-sun-world-liberty-financial-inc-2" />
@@ -2398,19 +2463,19 @@
        inkscape:label="justin-sun-trump-memecoin" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 808.79472,2492.2315 c -8.67828,784.7297 531.20298,835.6978 1218.14298,861.0046 12.0101,0.4424 24.0652,0.8771 36.163,1.3076 750.5994,26.7129 2244.8505,-462.3175 2239.3689,-898.712"
+       d="m 808.79472,2492.2315 c -8.67828,784.7297 531.20298,835.6978 1218.14298,861.0046 12.0101,0.4424 24.0652,0.8771 36.163,1.3076 750.5994,26.7129 3097.2044,-412.3039 3091.7228,-848.6984"
        id="path94924"
        sodipodi:nodetypes="cssc"
        inkscape:label="htx-usd1" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3810.5215,2278.2653 c -15.5102,94.8511 -137.3297,148.759 -204.4227,168.896 -63.0561,18.9255 -46.136,89.2449 -66.7368,154.1313 -146.5099,461.463 -569.4233,734.7927 -1278.4551,647.1656"
+       d="m 4451.1498,2636.6151 c -13.02,334.5594 -1240.3005,712.6307 -2190.2429,611.8431"
        id="path96387"
-       sodipodi:nodetypes="cssc"
+       sodipodi:nodetypes="cc"
        inkscape:label="world-liberty-financial-inc-trump-memecoin" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 2703.2174,118.42419 c 308.6641,-188.396438 853.5649,93.2095 931.8783,297.97742 105.0091,274.56936 -91.898,733.97129 -305.8789,1171.67979"
+       d="m 2703.2174,118.42419 c 308.6641,-188.396438 588.4357,199.6607 666.7491,404.42862 105.0091,274.56936 741.0965,763.85849 527.1156,1201.56699"
        id="path99431"
        sodipodi:nodetypes="csc"
        inkscape:label="donald-trump-steve-witkoff" />
@@ -2445,42 +2510,43 @@
        sodipodi:nodetypes="cc"
        inkscape:label="melania-trump-designers-manager" />
     <path
-       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4419.2559,969.18153 0.47,88.77997"
+       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 5295.0866,1019.6044 0.47,81.3577"
        id="path126165"
        inkscape:label="alt5-sigma-alt5-sigma-treasury" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4635.4659,969.70153 -0.4752,87.54447"
+       d="m 5671.431,1019.7151 -0.4752,87.5445"
        id="path126454"
        sodipodi:nodetypes="cc"
        inkscape:label="metaplanet-metaplanet-treasury" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3606.7798,1699.2135 c 106.3179,-329.8613 191.9756,-678.1163 735.3435,-757.32186"
+       d="m 4459.1337,1749.2271 c 106.3179,-329.8613 191.9756,-678.1163 735.3435,-757.32188"
        id="path127846"
        sodipodi:nodetypes="cc"
        inkscape:label="zak-folkman-alt5-sigma" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3181.2828,1574.9209 c 357.0231,-374.5797 721.501,-596.94781 1160.7681,-650.42937"
+       d="M 3745.3531,1729.9398 C 4102.3762,1355.3601 4755.1377,1027.9867 5194.4048,974.5051"
        id="path131060"
        sodipodi:nodetypes="cc"
        inkscape:label="zach-witkoff-alt5-sigma" />
     <path
-       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
-       d="M 2707.1587,553.47542 4341.0343,913.43681"
+       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
+       d="M 2707.1587,553.47542 5194.3998,936.80511"
        id="path135178"
-       inkscape:label="eric-trump-alt5-sigma" />
+       inkscape:label="eric-trump-alt5-sigma"
+       sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4342.0559,962.19153 c -84.33,189.93997 53.6664,808.04767 -10.1133,826.45457 -332.0067,95.8176 -360.6941,240.2854 -389.8989,400.9352"
+       d="m 5194.6424,999.39313 c -169.6876,29.91877 53.4338,820.85967 -10.3459,839.26657 -332.0067,95.8176 -360.6941,240.2854 -389.8989,400.9352"
        id="path135972"
        inkscape:label="alt5-sigma-world-liberty-financial-inc"
        sodipodi:nodetypes="csc" />
     <path
-       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
-       d="M 2716.6816,538.96189 C 3356.1147,652.9051 4634.9809,749.55664 4634.9809,880.79153"
+       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 2716.6817,538.96191 c 693.3929,114.23474 2954.2646,260.27256 2954.2646,391.84323"
        id="path139286"
        sodipodi:nodetypes="cc"
        inkscape:label="eric-trump-metaplanet" />
@@ -2498,33 +2564,21 @@
        inkscape:label="sec-tron" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3985.4559,2224.9618 c 258.3934,-124.0485 514.6906,-95.2885 770.317,-7.7772"
+       d="m 4835.4934,2326.0313 c 189.1556,148.719 573.8999,489.9162 800.6624,611.5724"
        id="path115268"
        inkscape:label="world-liberty-financial-inc-falcon-finance"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041-42);stop-color:#000000"
-       d="m 3987.751,2253.7569 c 133.647,-57.2414 398.1598,-105.51 483.0856,-66.3372 230.0666,106.1204 434.5231,236.6338 564.7601,90.8368"
+       d="m 4837.5482,2316.1586 c 203.6516,200.4565 697.5977,512.6264 798.6032,585.563"
        id="path118734-2"
-       sodipodi:nodetypes="csc"
+       sodipodi:nodetypes="cc"
        inkscape:label="dwf-labs-world-liberty-financial-inc-2" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4957.1826,2104.3084 c -2.5758,63.8369 98.7079,37.3403 98.7133,85.5831"
-       id="path112592"
-       sodipodi:nodetypes="cc"
-       inkscape:label="andrei-grachev-dwf-labs" />
-    <path
-       style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041-48);stop-color:#000000"
-       d="m 4957.1826,2104.3084 c 2.5758,63.8369 -98.7079,37.3403 -98.7133,85.5831"
-       id="path112592-0"
-       sodipodi:nodetypes="cc"
-       inkscape:label="andrei-grachev-falcon-finance" />
-    <path
-       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 3985.4559,2233.2815 c 133.647,-57.2414 398.1598,-105.51 483.0856,-66.3372 230.0666,106.1204 427.4783,191.6328 543.1005,110.0677"
+       style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4826.7467,2327.2951 c 224.7839,141.9086 859.785,886.5591 1034.6919,653.4846"
        id="path118734"
-       sodipodi:nodetypes="csc"
+       sodipodi:nodetypes="cc"
        inkscape:label="dwf-labs-world-liberty-financial-inc-1" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stop-color:#000000;marker-end:url(#marker18041)"
@@ -2545,7 +2599,7 @@
        inkscape:label="donald-trump-jr-polymarket" />
     <path
        style="opacity:1;fill:none;fill-opacity:0.168627;stroke:#000000;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 3706.5839,2015.1726 c 0,54.6528 -1.2326,177.2633 57.612,194.1189"
+       d="m 4558.9378,2065.1862 c 0,54.6528 -1.2326,177.2633 57.612,194.1189"
        id="path109587"
        sodipodi:nodetypes="cc"
        inkscape:label="wlf-holdco-llc-world-liberty-financial-inc" />
@@ -2569,7 +2623,7 @@
        inkscape:label="sec-crypto-com" />
     <path
        style="opacity:1;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 1274.3332,2304.1365 c 339.2113,-111.6557 625.7614,-120.0061 986.548,-176.365 205.5369,-32.1072 72.5194,-366.0029 257.7018,-461.5157 516.0504,-266.1667 1312.323,-457.4339 1822.4511,-712.11391"
+       d="m 1274.3332,2304.1365 c 339.2113,-111.6557 625.7614,-120.0061 986.548,-176.365 205.5369,-32.1072 100.9694,-408.37 257.7018,-461.5157 527.47,-178.8575 2178.1285,-601.9886 2674.8168,-711.19011"
        id="path154603"
        sodipodi:nodetypes="cssc"
        inkscape:label="justin-sun-alt5-sigma" />
@@ -2664,7 +2718,7 @@
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 1520.661,477.18357 c 46.0007,-1.05625 92.3442,275.56623 -19.3033,420.20796 -374.5642,474.10467 114.6728,480.04307 488.1935,554.26567"
+       d="m 1520.661,477.18357 c 46.0007,-1.05625 92.3442,275.56623 -19.3033,420.20796 -374.5642,474.10467 34.8685,521.15377 488.1935,554.26567"
        id="path199534"
        sodipodi:nodetypes="ccc"
        inkscape:label="cumberland-drw-tmtg" />
@@ -2712,143 +2766,148 @@
        inkscape:label="cftc-crypto-com-2" />
     <path
        style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041-6);stop-color:#000000"
-       d="m 4944.9521,1367.3835 c -2.5758,63.8369 98.7079,37.3403 98.7133,85.5831"
+       d="m 6237.306,1417.3971 c -2.5758,63.8369 98.7079,37.3403 98.7133,85.5831"
        id="path112592-9"
        sodipodi:nodetypes="cc"
        inkscape:label="tahnoon-mgx" />
     <path
        style="display:inline;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041-48-0);stop-color:#000000"
-       d="m 4945.5001,1339.9289 -0.548,27.4546 c 2.5758,63.8369 -98.7033,37.3403 -98.7133,85.5831"
+       d="m 6237.854,1389.9425 -0.548,27.4546 c 2.5758,63.8369 -98.7033,37.3403 -98.7133,85.5831"
        id="path112592-0-8"
        sodipodi:nodetypes="cc"
        inkscape:label="tahnoon-g42" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4743.7562,1403.304 c 39.3273,11.2117 69.618,26.8994 82.1242,51.0291"
+       d="m 6036.1101,1453.3176 c 39.3273,11.2117 69.618,26.8994 82.1242,51.0291"
        id="path218854"
        inkscape:label="martin-edelman-g42"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4607.7856,1395.1688 c 71.2427,19.1234 106.8488,38.6558 151.3373,67.7023"
+       d="m 5900.1395,1445.1824 c 71.2427,19.1234 106.8488,38.6558 151.3373,67.7023"
        id="path218856"
        inkscape:label="peng-xiao-g42"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4788.1833,1305.9796 c 44.6199,-36.2499 69.6152,-17.1939 99.7752,-12.693"
+       d="m 6080.5372,1355.9932 c 44.6199,-36.2499 69.6152,-17.1939 99.7752,-12.693"
        id="path221563"
        inkscape:label="martin-edelman-tahnoon"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4785.0443,1385.9658 c 99.6727,3.9508 212.8411,38.9778 232.4113,68.3673"
+       d="m 6077.3982,1435.9794 c 99.6727,3.9508 212.8411,38.9778 232.4113,68.3673"
        id="path222157"
        sodipodi:nodetypes="cc"
        inkscape:label="martin-edelman-mgx" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4813.125,1387.9236 c 37.8973,5.4982 20.8092,40.0074 20.8093,66.4095"
+       d="m 6105.4789,1437.9372 c 37.8973,5.4982 20.8092,40.0074 20.8093,66.4095"
        id="path222159"
        sodipodi:nodetypes="cc"
        inkscape:label="martin-edelman-g42-2" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4577.9248,1403.304 c 319.7119,303.1282 110.6332,517.5036 -592.6853,804.7883"
+       d="m 5900.1395,1445.1824 c -0.1296,304.1981 -355.8117,496.1604 -1062.2532,812.7546"
        id="path223353"
        sodipodi:nodetypes="cc"
        inkscape:label="peng-xiao-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
-       d="m 4714.008,1394.6859 9.5678,255.1717"
+       d="m 6010.5214,1444.6995 -197.25,238.9591"
        id="path223355"
        sodipodi:nodetypes="cc"
        inkscape:label="martin-edelman-world-liberty-financial-inc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 4472.5343,1386.5686 c 83.2904,95.9749 183.873,109.1945 286.5931,112.1846"
+       d="m 5764.8882,1436.5822 c 83.2904,95.9749 183.873,109.1945 286.5931,112.1846"
        id="path226281"
        inkscape:label="fiacc-larkin-g42"
        sodipodi:nodetypes="cc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4427.6916,1405.764 c 545.8712,411.5869 -92.6767,643.9952 -442.0104,795.1108"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 5718.7148,1455.2776 c 107.2019,349.2295 -531.346,644.4952 -880.6797,795.6108"
        id="path226884"
        sodipodi:nodetypes="cc"
        inkscape:label="fiacc-larkin-world-liberty-financial-inc" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041)"
-       d="m 4111.9788,1684.6439 c 8.2529,-92.4973 434.5001,-200.3934 434.1246,-289.958"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 4964.3327,1734.6575 c 8.2529,-92.4973 906.3215,-191.7753 905.946,-281.3399"
        id="path227900"
        sodipodi:nodetypes="cc"
        inkscape:label="peng-xiao-aryam-investment-1" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
-       d="m 4700.3161,1386.2409 -281.0248,111.1036"
+       d="m 5992.67,1436.2545 c -97.6649,53.7435 -121.8912,42.9299 -201.8448,67.2311"
        id="path227902"
        sodipodi:nodetypes="cc"
        inkscape:label="martin-edelman-aryam-investment-1" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 5128.5628,1498.7532 h 168.2765"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 6420.9169,1548.267 h 294.0934"
        id="path235824"
        inkscape:label="mgx-binance" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 4382.4696,2395.8317 c 914.1412,0 830.9147,77.2693 823.7906,-873.56"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 5234.8227,2445.816 c 915.1697,0 1340.9564,116.8393 1333.8242,-852.6287"
        id="path245084"
        sodipodi:nodetypes="cc"
        inkscape:label="usd1-mgx-binance" />
     <path
        style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041-8);stop-color:#000000"
-       d="m 5306.5805,1339.9189 c -9.8586,53.9557 31.11,83.0807 70.5369,115.914"
+       d="m 6724.7513,1389.4327 c -9.8586,53.9557 31.11,83.0807 70.5369,115.914"
        id="path236971"
        inkscape:label="changpeng-zhao-binance"
        sodipodi:nodetypes="cc" />
     <path
        style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041-8);stop-color:#000000"
-       d="m 5535.0912,1343.0624 c 6.8485,66.526 -53.1006,77.4853 -83.8071,112.7705"
+       d="m 6953.262,1392.5762 c 6.8485,66.526 -53.1006,77.4853 -83.8071,112.7705"
        id="path237184"
        inkscape:label="yi-he-binance"
        sodipodi:nodetypes="cc" />
     <path
        style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
-       d="m 5693.5288,1343.0624 c -62.2861,22.3078 -125.8087,26.0673 -186.7515,68.5233"
+       d="m 7111.6996,1392.5762 c -62.2861,22.3078 -125.8087,26.0673 -186.7515,68.5233"
        id="path237186"
        inkscape:label="richard-teng-binance"
        sodipodi:nodetypes="cc" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
-       d="m 5351.8079,1337.6433 c 87.8856,-0.2468 75.362,74.3527 75.7368,119.1911"
+       d="m 6769.9787,1387.1571 c 87.8856,-0.2468 75.362,74.3527 75.7368,119.1911"
        id="path245754"
        sodipodi:nodetypes="cc"
        inkscape:label="changpeng-zhao-binance-2" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="m 5502.1303,1332.9631 c -75.3754,-0.06 -75.8253,55.7953 -74.5196,121.8698"
+       d="m 6920.3011,1382.4769 c -75.3754,-0.06 -75.8253,55.7953 -74.5196,121.8698"
        id="path245754-0"
        sodipodi:nodetypes="cc"
        inkscape:label="yi-he-binance-2" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-start:url(#marker18041);marker-end:url(#marker18041)"
-       d="m 5385.9173,1284.2624 h 90.3739"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
+       d="m 6804.0881,1333.7762 h 90.3739"
        id="path248819"
        inkscape:label="changpeng-zhao-yi-he" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041);marker-start:url(#marker18041)"
-       d="M 2710.9225,132.76516 C 3087.5926,-31.695021 4530.6041,250.8785 5282.3103,1247.8367"
+       style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker18041-98);marker-end:url(#marker18041-98);stop-color:#000000"
+       d="m 6298.5205,1331.1425 h 90.3739"
+       id="path248819-5"
+       inkscape:label="tahnoon-nahyan" />
+    <path
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
+       d="M 2710.9225,132.95155 C 3105.2655,-32.207885 5909.0138,300.51434 6695.9891,1301.7113"
        id="path249862"
        sodipodi:nodetypes="cc"
        inkscape:label="donald-trump-changpeng-zhao" />
     <path
        style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
-       d="M 664.38175,903.20564 C 2683.157,-844.52422 4603.6343,376.14877 5297.6108,1463.3709"
+       d="M 664.37296,898.2985 C 2596.4426,-978.14648 6007.4988,424.201 6721.1216,1505.3467"
        id="path250494"
        sodipodi:nodetypes="cc"
        inkscape:label="sec-binance" />
     <path
-       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;marker-end:url(#marker18041)"
-       d="m 5302.9597,1542.6735 c -425.9984,242.8983 -846.7173,492.9959 -1317.5038,674.8195"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 6281.1305,1592.1873 c -425.9984,242.8983 -986.3683,477.0936 -1443.0954,673.3716"
        id="path254755"
        sodipodi:nodetypes="cc"
        inkscape:label="binance-world-liberty-financial-inc" />
@@ -2871,17 +2930,124 @@
        sodipodi:nodetypes="cc"
        inkscape:label="cftc-kalshi-3" />
     <path
-       style="fill:none;stroke:#000000;stop-color:#000000;marker-end:url(#marker18041);marker-start:url(#marker18041)"
-       d="M 2714.5426,153.12839 C 3115.3887,0 4803.0562,474.42123 4912.6743,1232.3342"
+       style="fill:none;stroke:#000000;marker-start:url(#marker18041);marker-end:url(#marker18041);stop-color:#000000"
+       d="M 2714.5426,153.12839 C 3115.3887,0 6128.2359,514.42953 6237.854,1272.3425"
        id="path3034"
        sodipodi:nodetypes="cc"
        inkscape:label="donald-trump-tahnoon" />
     <path
        style="fill:none;stroke:#000000;marker-start:url(#marker18041);stop-color:#000000"
-       d="M 3334.3033,1599.4542 C 3662.7007,1193.775 3673.9168,262.81521 3991.8081,379.55573"
+       d="M 3911.45,1735.4474 C 4239.8474,1329.7682 3884.6009,206.59824 4206.4115,284.74579"
        id="path3036"
        sodipodi:nodetypes="cc"
        inkscape:label="steve-witkoff-tahnoon" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);marker-end:;stop-color:#000000"
+       d="m 282.84501,682.55635 c -0.91949,403.61235 215.50472,574.70515 467.77633,574.70515"
+       id="path1916"
+       sodipodi:nodetypes="cc"
+       inkscape:label="coinbase-doj" />
+    <path
+       style="font-variation-settings:normal;display:inline;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;stop-color:#000000"
+       d="m 5745.3317,2090.6622 c 0,32.5 -26.32,58.8201 -58.8,58.8201 -32.48,0 -58.8,-26.3201 -58.8,-58.8001 0,-32.5 26.32,-58.82 58.8,-58.82 32.48,0 58.8,26.33 58.8,58.8 z"
+       id="path12798-3"
+       inkscape:label="corey-caplan" />
+    <path
+       d="m 5787.6211,1925.6213 a 7.4692011,4.5224422 0 0 1 7.4693,-4.5225 h 184.2403 a 7.4692011,4.5224422 0 0 1 7.4692,4.5225 v 81.4039 a 7.4692011,4.5224422 0 0 1 -7.4692,4.5225 h -184.2403 a 7.4692011,4.5224422 0 0 1 -7.4693,-4.5225 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#e3fae3"
+       id="path310-8"
+       style="fill:#ffd9d9;fill-opacity:1;stroke:#000000;stroke-opacity:1"
+       inkscape:label="concrete" />
+    <path
+       d="m 5586.9423,2234.5057 a 7.4692011,4.5224422 0 0 1 7.4693,-4.5225 h 184.2403 a 7.4692011,4.5224422 0 0 1 7.4692,4.5225 v 81.4039 a 7.4692011,4.5224422 0 0 1 -7.4692,4.5225 h -184.2403 a 7.4692011,4.5224422 0 0 1 -7.4693,-4.5225 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#e3fae3"
+       id="path310-8-7"
+       style="display:inline;fill:#ffd9d9;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
+       inkscape:label="dolomite" />
+    <path
+       style="display:inline;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041-90);stop-color:#000000"
+       d="m 5686.5317,2149.4823 c 0,54.5023 0,41.0765 0,80.5011"
+       id="path14690"
+       inkscape:label="corey-caplan-dolomite"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="font-variation-settings:normal;display:inline;vector-effect:none;fill:#ced4db;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.0442177;-inkscape-stroke:none;stop-color:#000000"
+       d="m 5897.5095,2749.2761 c 0,32.47 -26.32,58.8 -58.8,58.8 -32.48,0 -58.8,-26.33 -58.8,-58.8 0,-32.48 26.32,-58.8 58.8,-58.8 32.48,0 58.8,26.32 58.8,58.8 z"
+       id="path12802"
+       inkscape:label="andrei-grachev" />
+    <path
+       d="m 5636.1514,2901.7216 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#ffd9d9"
+       id="path558-6-9-8"
+       style="stroke:#000000;stroke-opacity:1"
+       inkscape:label="falcon-finance" />
+    <path
+       d="m 5856.0897,2901.4771 a 5.3398954,7.5382481 0 0 1 5.34,-7.538 h 148.3333 a 5.3398954,7.5382481 0 0 1 5.3398,7.538 v 71.7642 a 5.3398954,7.5382481 0 0 1 -5.3398,7.5384 h -148.3244 a 5.3398954,7.5382481 0 0 1 -5.34,-7.5384 z"
+       stroke="#000"
+       stroke-width="2"
+       fill="#ffd9d9"
+       id="path558-6-9-8-7"
+       style="stroke:#000000;stroke-opacity:1"
+       inkscape:label="dwf-labs" />
+    <path
+       style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041-3);stop-color:#000000"
+       d="m 5838.7095,2808.0761 c -2.5758,63.8369 98.7079,37.3403 98.7133,85.5831"
+       id="path112592"
+       sodipodi:nodetypes="cc"
+       inkscape:label="andrei-grachev-dwf-labs" />
+    <path
+       style="display:inline;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-end:url(#marker18041-48);stop-color:#000000"
+       d="m 5838.7095,2808.0761 c 2.5758,63.8369 -98.7079,37.3403 -98.7133,85.5831"
+       id="path112592-0"
+       sodipodi:nodetypes="cc"
+       inkscape:label="andrei-grachev-falcon-finance" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 5295.9336,1217.5469 c 91.7719,271.3697 177.5996,544.5342 491.7121,748.7752"
+       id="path11837"
+       inkscape:label="alt5-sigma-treasury-concrete"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#000000;stop-color:#000000;marker-end:url(#marker18041)"
+       d="m 5887.2105,2011.5477 c 0,178.8684 -24.9159,263.66 -101.0894,263.66"
+       id="path14683"
+       sodipodi:nodetypes="cc"
+       inkscape:label="concrete-dolomite" />
+    <path
+       style="fill:none;stroke:#000000;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 4837.6877,2279.039 c 256.5673,-68.5535 511.7131,-128.5307 748.7546,-27.3686"
+       id="path15850"
+       sodipodi:nodetypes="cc"
+       inkscape:label="dolomite-world-liberty-financial-inc-1" />
+    <path
+       style="fill:none;stroke:#000000;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 5586.9423,2268.1436 c -254.652,-80.2417 -505.5639,-58.02 -749.1325,15.1515"
+       id="path15852"
+       sodipodi:nodetypes="cc"
+       inkscape:label="dolomite-world-liberty-financial-inc-2" />
+    <path
+       style="display:inline;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-dasharray:none;marker-start:url(#marker18041);stop-color:#000000"
+       d="m 5194.4098,1012.2051 c -122.9782,115.5064 75.9917,828.2892 12.212,846.6961 -332.0067,95.8176 -359.3254,219.7924 -388.5302,380.4422"
+       id="path135972-5"
+       inkscape:label="alt5-sigma-world-liberty-financial-inc-2"
+       sodipodi:nodetypes="csc" />
+    <path
+       style="fill:none;stroke:#000000;marker-end:url(#marker18041);stop-color:#000000"
+       d="m 252.44741,682.05635 c 11.46214,499.06765 138.20905,707.55415 504.17393,707.55415 105.68,0 853.83276,37.3706 1234.26146,73.2105"
+       id="path41609"
+       sodipodi:nodetypes="csc"
+       inkscape:label="coinbase-tmtg" />
+    <path
+       style="fill:none;stroke:#000000;stop-color:#000000;marker-start:url(#marker18041)"
+       d="m 1615.465,1313.6602 110.2734,20.4889"
+       id="path64961"
+       inkscape:label="american-bitcoin-treasury-falconx" />
   </g>
   <g
      inkscape:groupmode="layer"

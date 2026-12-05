@@ -702,6 +702,23 @@
   color: #3b82f6;
 }
 
+.connection-read-more {
+  margin-top: 6px;
+}
+
+.connection-read-more-heading {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  padding-left: 22px;
+}
+
+.connection-read-more .connection-edge-description {
+  margin-top: 1px;
+}
+
 .citation-arrow {
   font-size: 13px;
   font-weight: 700;

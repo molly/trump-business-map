@@ -38,6 +38,7 @@ export interface Edge {
   label_to: string | null
   label_from: string | null
   description: string | null
+  read_more: string | null
   directionality: 'forward' | 'bidirectional' | 'none'
   date_start: string | null
   date_end: string | null

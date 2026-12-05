@@ -65,6 +65,18 @@ function runsToWords(runs: MarkdownRun[]): StyledWord[] {
   return words;
 }
 
+// Split runs into lines at explicit newlines in the label text.
+function splitRunsOnNewlines(runs: MarkdownRun[]): MarkdownRun[][] {
+  const lines: MarkdownRun[][] = [[]];
+  for (const run of runs) {
+    run.text.split("\n").forEach((part, i) => {
+      if (i > 0) lines.push([]);
+      if (part) lines[lines.length - 1].push({ ...run, text: part });
+    });
+  }
+  return lines;
+}
+
 function wrapWords(words: StyledWord[], maxChars: number): StyledWord[][] {
   const lines: StyledWord[][] = [];
   let line: StyledWord[] = [];
@@ -156,10 +168,25 @@ function injectSvgLabels(svgEl: SVGSVGElement, nodes: LabelNode[]) {
     const runs = inlineMarkdownToRuns(node.label);
 
     if (labelStyle === "person") {
+      // Sits above the portrait; explicit newlines stack extra lines upward so the
+      // last line keeps the single-line baseline.
+      const lines = splitRunsOnNewlines(runs);
+      const lineHeight = FONT_SIZE_PORTRAIT * 1.2;
+      const baseY = manualY ?? ry - FONT_SIZE_PORTRAIT * 0.25;
       text.setAttribute("font-size", String(FONT_SIZE_PORTRAIT));
       text.setAttribute("x", String(cx));
-      text.setAttribute("y", String(manualY ?? ry - FONT_SIZE_PORTRAIT * 0.25));
-      appendRuns(text, runs);
+      text.setAttribute("y", String(baseY - (lines.length - 1) * lineHeight));
+      if (lines.length === 1) {
+        appendRuns(text, lines[0]);
+      } else {
+        lines.forEach((line, i) => {
+          const ts = document.createElementNS(SVG_NS, "tspan") as SVGTSpanElement;
+          ts.setAttribute("x", String(cx));
+          ts.setAttribute("dy", i === 0 ? "0" : String(lineHeight));
+          appendRuns(ts, line);
+          text.appendChild(ts);
+        });
+      }
     } else if (labelStyle === "group") {
       text.setAttribute("font-size", String(FONT_SIZE_GROUP));
       text.setAttribute("font-weight", "bold");

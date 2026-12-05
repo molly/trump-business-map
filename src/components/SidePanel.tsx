@@ -186,6 +186,16 @@ function RelationshipEnds({ edge, nodeMap }: { edge: Edge; nodeMap: Map<string, 
   );
 }
 
+// An edge's "Read more" markdown, shown under its description in the connections list.
+function EdgeReadMore({ markdown }: { markdown: string }) {
+  return (
+    <div class="connection-read-more">
+      <div class="connection-read-more-heading">Read more</div>
+      <div class="connection-edge-description" dangerouslySetInnerHTML={{ __html: parseMarkdown(markdown) }} />
+    </div>
+  );
+}
+
 export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
   const panelRef = useRef<HTMLElement>(null);
   const [activeTooltipId, setActiveTooltipId] = useState<string | null>(null);
@@ -335,6 +345,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
         isSource,
         e.category,
         textKey(e.description),
+        textKey(e.read_more),
         e.date_start,
         e.date_end,
         e.date_note,
@@ -455,6 +466,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                 const memberDateRange = formatDateRange(m.date_start, m.date_end, m.date_note);
                 const showDate = memberDateRange && memberDateRange !== primaryDateRange;
                 const showDesc = m.description && textKey(m.description) !== textKey(primary.description);
+                const showReadMore = m.read_more && textKey(m.read_more) !== textKey(primary.read_more);
                 return (
                   <div key={m.id} class="connection-member">
                     {relEdge ? (
@@ -491,6 +503,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                         dangerouslySetInnerHTML={{ __html: parseMarkdown(m.description!) }}
                       />
                     )}
+                    {showReadMore && <EdgeReadMore markdown={m.read_more!} />}
                   </div>
                 );
               })}
@@ -501,6 +514,7 @@ export function SidePanel({ node, data, onNodeSelect, onClose }: Props) {
                   dangerouslySetInnerHTML={{ __html: parseMarkdown(primary.description) }}
                 />
               )}
+              {primary.read_more && <EdgeReadMore markdown={primary.read_more} />}
               {cits.map(({ ec, citation }) => (
                 <CitationLink
                   key={citation.id}

@@ -42,6 +42,7 @@ CREATE TABLE edges (
     label_to        TEXT,              -- label shown from source's perspective
     label_from      TEXT,              -- label shown from target's perspective
     description     TEXT,              -- markdown
+    read_more       TEXT,              -- markdown, shown below description in panel
     directionality  TEXT DEFAULT 'forward',  -- "forward", "bidirectional", "none"
     date_start      TEXT,              -- ISO 8601, nullable
     date_end        TEXT,              -- nullable
